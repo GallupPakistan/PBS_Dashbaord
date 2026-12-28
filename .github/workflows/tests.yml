@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [charts, filters, numbers]
+        part: [charts, filters, numbers, links]
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:

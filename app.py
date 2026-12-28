@@ -1,5 +1,6 @@
 import importlib
 import os
+import re
 import sys
 import threading
 
@@ -512,7 +513,26 @@ def topic_radio(area, name):
                on_change=open_dataset, args=(widget, category))
 
 
-category, dataset = st.session_state.setdefault("topic", ("Crime", CATEGORIES["Crime"][0]))
+def link_name(topic):
+    """The topic's name in a link: "Cyber crime" is ?topic=cyber-crime"""
+    return re.sub(r"[^a-z0-9]+", "-", topic.lower()).strip("-")
+
+
+def opening_topic():
+    """The topic named in the link, so that a page of the website can open the dashboard
+    on its own topic. Without one, or with a name that is not known, the first topic."""
+    asked = st.query_params.get("topic")
+    for category, names in CATEGORIES.items():
+        for name in names:
+            if link_name(name) == asked:
+                return category, name
+    return "Crime", CATEGORIES["Crime"][0]
+
+
+# The link only decides where the dashboard opens. After that, the visitor's choice counts.
+if "topic" not in st.session_state:
+    st.session_state["topic"] = opening_topic()
+category, dataset = st.session_state["topic"]
 st.session_state[f"last_{category}"] = dataset
 st.session_state["nav_category"] = category
 

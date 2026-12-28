@@ -8,6 +8,7 @@ An update goes to `main`, which is the live dashboard, only after a green tick.
 | `test_charts.py` | Every chart in every topic opens on a laptop and on a phone, and has something in it. |
 | `test_filters.py` | Every choice of every filter works (up to 60 for each), and so do charts, filters and topics changed in a random order. |
 | `test_numbers.py` | The numbers are the same as the approved ones in `approved_numbers`, and the national TB totals equal the provinces. |
+| `test_links.py` | A link such as `?topic=cyber-crime` opens the dashboard on that topic, and any other link on the first one. |
 
 They do not check how the page looks.
 
