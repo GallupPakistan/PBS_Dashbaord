@@ -255,6 +255,18 @@ def _plain(text):
     return re.sub(r"[^a-z0-9]+", " ", (text or "").lower()).strip()
 
 
+def _without_choices(title, chosen):
+    """A chart's title without the filter choices already written above it:
+    "Monthly doses: 0-11 months (2022)" becomes "Monthly doses"."""
+    for choice in filter(None, chosen):
+        c = re.escape(choice)
+        title = re.sub(rf" *\({c}\)", "", title)
+        title = re.sub(rf": *{c}(?=$| *\()", "", title)
+        title = re.sub(rf"^{c}: *", "", title)
+    title = title.strip()
+    return title[:1].upper() + title[1:]
+
+
 def _drop_labels(fig, most):
     """Take the figures off a line chart that has too many to read. Each one still
     shows when its point is pointed at or tapped."""
@@ -330,6 +342,8 @@ class ChartPage:
         # places: heading, filter_bar, choices and switch
         self.places, self.body, self.notes, self.phone = places, body, notes, phone
         self.titles, self.numbers, self.boxes = [], [], []
+        self.sheet, self.chosen = None, []  # the Filters panel, on phones
+        self.changed = 0  # filters set to something other than what the chart opens with
         self.numbers_for = []  # filter choices that only the key numbers follow here
         self.switch = 0  # length of the words on the Count / % switch just drawn
         self.current = -1  # -1 = before the first chart
@@ -399,9 +413,29 @@ class ChartPage:
         else:
             self._draw("metric", wording.number_label(label), value, delta, **kwargs)
 
+    def _filter_sheet(self):
+        if self.sheet is None:
+            # A new key each time "Show chart" is tapped, which closes the panel
+            closed = st.session_state.setdefault("lists_closed", 0)
+            self.sheet = self.places["filter_bar"].popover(
+                "Filters", icon=":material/tune:", width="content",
+                key=f"filters|{self.topic}|{self.selected}|{closed}").container(key="filter_sheet")
+            self.boxes_in_sheet = self.sheet.container(key="sheet_boxes", horizontal=True)
+        return self.boxes_in_sheet
+
+    def finish_filters(self):
+        """On phones, write what is chosen beside the Filters button. The name of the
+        container tells the stylesheet to highlight the button, and with which number."""
+        if self.sheet is None:
+            return
+        self.sheet.button("Show chart", key="show_chart", type="primary", width="stretch", on_click=_close_lists)
+        if self.chosen:
+            self.places["filter_bar"].container(key=f"filters_on_{min(self.changed, 9)}").caption(", ".join(self.chosen))
+
     def _filter(self, kind, label, options, kwargs):
-        """One box above the chart for each filter, showing its name and what is chosen now."""
-        bar = self.places["filter_bar"]
+        """One box for each filter, showing its name and what is chosen now. The boxes sit
+        above the chart, or on phones in a panel that one Filters button opens."""
+        bar = self._filter_sheet() if self.phone else self.places["filter_bar"]
         words = kwargs.get("format_func", str)
         if kind == "checkbox":
             return bar.checkbox(label, **kwargs)
@@ -425,10 +459,20 @@ class ChartPage:
         # Kept apart from the tick boxes, because Streamlit forgets those while another chart shows
         st.session_state[key] = chosen
         said = words(chosen[0]) if len(chosen) == 1 else f"{len(chosen)} of {len(options)} chosen"
+        if self.phone:
+            sheet = bar.container(key="tick_list")
+            sheet.markdown(f"*{label}* **{said}**")
+            self._ticks(sheet, key, options, words, chosen)
+            return chosen
         # A new key each time "Show chart" is tapped, which closes the list
         closed = st.session_state.setdefault("lists_closed", 0)
         sheet = bar.popover(f"*{label}* **{said}**", key=f"ticks|{key}|{closed}",
                             width=_box_width(label, [said, "10 of 10 chosen"])).container(key="tick_list")
+        self._ticks(sheet, key, options, words, chosen)
+        sheet.button("Show chart", key="show_chart", type="primary", width="stretch", on_click=_close_lists)
+        return chosen
+
+    def _ticks(self, sheet, key, options, words, chosen):
         buttons = sheet.container(key="tick_buttons", horizontal=True)
         buttons.button("Choose all", key="tick_all", on_click=_set_choice, args=(key, list(options)))
         buttons.button("Clear", key="tick_none", on_click=_set_choice, args=(key, []))
@@ -437,8 +481,6 @@ class ChartPage:
             tick = f"{key}|{option}"
             st.session_state[tick] = option in chosen
             names.checkbox(words(option), key=tick, on_change=_ticked, args=(key, tick, option))
-        sheet.button("Show chart", key="show_chart", type="primary", width="stretch", on_click=_close_lists)
-        return chosen
 
     def _widget(self, kind, label, options, kwargs):
         name = kwargs.get("key") or label
@@ -455,6 +497,7 @@ class ChartPage:
                 self.numbers_for.append(str(kwargs.get("format_func", str)(value)))
             return value
 
+        usual = _default(kind, options, kwargs)
         kwargs = {**kwargs, "key": key}
         if key not in st.session_state and key in self._kept:
             kept = self._kept[key]
@@ -479,7 +522,16 @@ class ChartPage:
             value = self._filter(kind, label, options, kwargs)
         self._kept[key] = value
         if kind == "multiselect" and not value:
-            self.body.info(f"Nothing is chosen. Open “{label}” above the chart and tick at least one.")
+            self.body.info(f"Nothing is chosen. Open {'Filters' if self.phone else f'“{label}” above the chart'} and tick at least one.")
+        if label != "View as":
+            self.changed += sorted(value, key=str) != sorted(usual, key=str) if kind == "multiselect" else value != usual
+            words = kwargs.get("format_func", str)
+            if kind == "multiselect":
+                self.chosen.append(f"{len(value)} of {len(options)} chosen")
+            elif kind != "checkbox":
+                self.chosen.append(str(words(value)))
+            elif value:
+                self.chosen.append(re.sub(r" *[(].*", "", label))
         return value
 
     def _draw(self, name, *args, **kwargs):
@@ -501,6 +553,10 @@ class ChartPage:
             wording.chart(fig)
             chart_colours.apply(fig)
             if _on_phone():
+                title = _without_choices(fig.layout.title.text or "", self.chosen)
+                if self.titles and _plain(title) == _plain(self.titles[-1]):
+                    title = ""  # the box above already names the chart
+                fig.update_layout(title_text=title)
                 unit = (fig.layout.xaxis if _categories(fig, "y") else fig.layout.yaxis).title.text or ""
                 titled = bool(fig.layout.title.text)
                 # Room for the unit, and any title, to the left of the switch?
@@ -586,6 +642,7 @@ def show(topic, render, topic_menu):
         render()
     finally:
         _active.page = None
+    page.finish_filters()
 
     count = len(page.titles)
     if count and selected >= count:  # a filter left this topic with fewer charts

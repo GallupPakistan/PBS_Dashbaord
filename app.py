@@ -146,24 +146,24 @@ st.markdown("""
 
   /* Filters: a box for each, with its name above what is chosen, like the topic box */
   .st-key-filter_bar {gap: 10px; flex-flow: row wrap; align-items: stretch;}
-  .st-key-filter_bar [data-testid="stSelectbox"] {position: relative;}
-  .st-key-filter_bar [data-testid="stSelectbox"] label {position: absolute; left: 13px; top: 6px; z-index: 1; min-height: 0; margin: 0; pointer-events: none;}
-  .st-key-filter_bar [data-testid="stSelectbox"] label p, .st-key-filter_bar [data-testid="stPopover"] button em {font-size: 12px !important; line-height: 16px; font-weight: 500; font-style: normal; color: var(--muted);}
-  .st-key-filter_bar [data-testid="stSelectbox"] [role="group"] {height: 52px; background: #fff; border: 1px solid #A9B4C8; border-radius: 8px; cursor: pointer;}
-  .st-key-filter_bar [data-testid="stSelectbox"] [role="group"]:hover, .st-key-filter_bar [data-testid="stSelectbox"] [role="group"]:has([aria-expanded="true"]) {border-color: var(--navy);}
-  .st-key-filter_bar [data-testid="stSelectbox"] input {height: 100%; padding: 20px 0 4px 12px; font-size: 15px !important; font-weight: 600; color: var(--navy); cursor: pointer; text-overflow: ellipsis; box-sizing: border-box;}
-  .st-key-filter_bar [data-testid="stSelectbox"] button {color: var(--navy);}
-  .st-key-filter_bar [data-testid="stSelectbox"] [role="group"]:has(input:focus-visible) {outline: 3px solid var(--amber); outline-offset: 1px;}
+  :is(.st-key-filter_bar, .st-key-filter_sheet) [data-testid="stSelectbox"] {position: relative;}
+  :is(.st-key-filter_bar, .st-key-filter_sheet) [data-testid="stSelectbox"] label {position: absolute; left: 13px; top: 6px; z-index: 1; min-height: 0; margin: 0; pointer-events: none;}
+  :is(.st-key-filter_bar, .st-key-filter_sheet) [data-testid="stSelectbox"] label p, .st-key-filter_bar [data-testid="stPopover"] button em {font-size: 12px !important; line-height: 16px; font-weight: 500; font-style: normal; color: var(--muted);}
+  :is(.st-key-filter_bar, .st-key-filter_sheet) [data-testid="stSelectbox"] [role="group"] {height: 52px; background: #fff; border: 1px solid #A9B4C8; border-radius: 8px; cursor: pointer;}
+  :is(.st-key-filter_bar, .st-key-filter_sheet) [data-testid="stSelectbox"] [role="group"]:hover, :is(.st-key-filter_bar, .st-key-filter_sheet) [data-testid="stSelectbox"] [role="group"]:has([aria-expanded="true"]) {border-color: var(--navy);}
+  :is(.st-key-filter_bar, .st-key-filter_sheet) [data-testid="stSelectbox"] input {height: 100%; padding: 20px 0 4px 12px; font-size: 15px !important; font-weight: 600; color: var(--navy); cursor: pointer; text-overflow: ellipsis; box-sizing: border-box;}
+  :is(.st-key-filter_bar, .st-key-filter_sheet) [data-testid="stSelectbox"] button {color: var(--navy);}
+  :is(.st-key-filter_bar, .st-key-filter_sheet) [data-testid="stSelectbox"] [role="group"]:has(input:focus-visible) {outline: 3px solid var(--amber); outline-offset: 1px;}
   .st-key-filter_bar [data-testid="stPopover"] button {position: relative; width: 100%; height: 52px; padding: 5px 36px 5px 12px !important; background: #fff; border: 1px solid #A9B4C8 !important; border-radius: 8px !important; justify-content: flex-start; text-align: left;}
   .st-key-filter_bar [data-testid="stPopover"] button:is(:hover, [aria-expanded="true"]) {border-color: var(--navy) !important;}
   .st-key-filter_bar [data-testid="stPopover"] button div {justify-content: flex-start; text-align: left; margin-left: 0;}
   .st-key-filter_bar [data-testid="stPopover"] button :is(em, strong) {display: block; white-space: nowrap;}
   .st-key-filter_bar [data-testid="stPopover"] button strong {font-size: 15px; line-height: 21px; font-weight: 600; color: var(--navy);}
   .st-key-filter_bar [data-testid="stPopover"] button [data-testid="stIconMaterial"] {position: absolute; right: 9px; top: 50%; margin-top: -10px; color: var(--navy);}
-  .st-key-filter_bar [data-testid="stCheckbox"] p {font-size: 14px;}
+  :is(.st-key-filter_bar, .st-key-filter_sheet) [data-testid="stCheckbox"] p {font-size: 14px;}
 
   /* The list of names to tick */
-  [data-testid="stPopoverBody"]:has(.st-key-tick_list) {padding: 12px !important; width: 300px !important; border-radius: 10px !important;}
+  [data-testid="stPopoverBody"]:has(.st-key-tick_list) {padding: 12px !important; width: 300px; border-radius: 10px !important;}
   .st-key-tick_list {gap: 8px;}
   .st-key-tick_buttons button {min-height: 32px; padding: 0 10px; border: 0; background: none;}
   .st-key-tick_buttons button p {font-size: 14px !important; font-weight: 600; color: #1D4F91; text-decoration: underline; text-underline-offset: 3px;}
@@ -257,14 +257,43 @@ st.markdown("""
     .st-key-phone_charts button p {font-size: 14px !important;}
     .st-key-chart_options [role="radiogroup"] label p {font-size: 14px;}
 
-    /* Filters: two boxes to a row; a box on its own takes the whole row */
-    .st-key-filter_bar {gap: 8px;}
-    .st-key-filter_bar [data-testid="stSelectbox"] label p, .st-key-filter_bar [data-testid="stPopover"] button em {font-size: 11px !important;}
-    .st-key-filter_bar [data-testid="stSelectbox"] input {font-size: 14px !important;}
-    .st-key-filter_bar [data-testid="stPopover"] button strong {font-size: 14px;}
-    .st-key-filter_bar > * {flex: 1 1 calc(50% - 4px) !important; width: auto !important; min-width: calc(50% - 4px); max-width: none !important;}
-    .st-key-filter_bar > :has([class*="st-key-whole_row_"]) {flex-basis: 100% !important;}
-    .st-key-filter_bar :is([data-testid="stSelectbox"], [data-testid="stPopover"], [data-testid="stElementContainer"]) {width: 100% !important;}
+    /* Filters: one button, with what is chosen written beside it. Its panel holds the boxes, two to a row */
+    .st-key-filter_bar {flex-flow: row nowrap; align-items: center;}
+    .st-key-filter_bar [data-testid="stPopover"] button {height: auto; min-height: 40px; padding: 0 12px !important;}
+    .st-key-filter_bar [data-testid="stPopover"] button [data-testid="stIconMaterial"] {position: static; margin: 0;}
+    .st-key-filter_bar [data-testid="stPopover"] button p {font-size: 14px !important; font-weight: 600 !important; color: var(--navy);}
+    .st-key-filter_bar > * {width: auto !important; flex: 1 1 auto; min-width: 0;}
+    .st-key-filter_bar > :has([data-testid="stPopover"]) {flex: none;}
+    /* Highlighted, with a number, once any filter has been changed */
+    .st-key-filter_bar:has([class*="st-key-filters_on_"]:not(.st-key-filters_on_0)) [data-testid="stPopover"] button {background: var(--navy) !important; border-color: var(--navy) !important;}
+    .st-key-filter_bar:has([class*="st-key-filters_on_"]:not(.st-key-filters_on_0)) [data-testid="stPopover"] button :is(p, [data-testid="stIconMaterial"]) {color: #FFFFFF !important;}
+    .st-key-filter_bar:has([class*="st-key-filters_on_"]:not(.st-key-filters_on_0)) [data-testid="stPopover"] button p::after {display: inline-block; min-width: 18px; margin-left: 7px; border-radius: 9px; background: var(--amber); color: var(--navy); font-size: 12px; line-height: 18px; font-weight: 700; text-align: center;}
+    .st-key-filter_bar:has(.st-key-filters_on_1) [data-testid="stPopover"] button p::after {content: "1";}
+    .st-key-filter_bar:has(.st-key-filters_on_2) [data-testid="stPopover"] button p::after {content: "2";}
+    .st-key-filter_bar:has(.st-key-filters_on_3) [data-testid="stPopover"] button p::after {content: "3";}
+    .st-key-filter_bar:has(.st-key-filters_on_4) [data-testid="stPopover"] button p::after {content: "4";}
+    .st-key-filter_bar:has(.st-key-filters_on_5) [data-testid="stPopover"] button p::after {content: "5";}
+    .st-key-filter_bar:has(.st-key-filters_on_6) [data-testid="stPopover"] button p::after {content: "6";}
+    .st-key-filter_bar:has(.st-key-filters_on_7) [data-testid="stPopover"] button p::after {content: "7";}
+    .st-key-filter_bar:has(.st-key-filters_on_8) [data-testid="stPopover"] button p::after {content: "8";}
+    .st-key-filter_bar:has(.st-key-filters_on_9) [data-testid="stPopover"] button p::after {content: "9";}
+    .st-key-filter_bar [data-testid="stCaptionContainer"] {margin: 0 !important;}
+    .st-key-filter_bar [data-testid="stCaptionContainer"] p {font-size: 14px; line-height: 1.3; margin: 0; color: var(--ink);}
+    [data-testid="stPopoverBody"]:has(.st-key-filter_sheet) {padding: 14px !important; width: calc(100vw - 1.5rem) !important;}
+    .st-key-filter_sheet {gap: 12px;}
+    .st-key-sheet_boxes {gap: 8px; flex-flow: row wrap;}
+    .st-key-sheet_boxes > * {flex: 1 1 calc(50% - 4px) !important; width: auto !important; min-width: calc(50% - 4px); max-width: none !important;}
+    .st-key-sheet_boxes > :has(> :is(.st-key-tick_list, [class*="st-key-whole_row_"])), .st-key-sheet_boxes > :has([data-testid="stCheckbox"]) {flex-basis: 100% !important;}
+    .st-key-sheet_boxes :is([data-testid="stSelectbox"], [data-testid="stElementContainer"]) {width: 100% !important;}
+    .st-key-filter_sheet [data-testid="stSelectbox"] label p {font-size: 11px !important;}
+    .st-key-filter_sheet [data-testid="stSelectbox"] input {font-size: 14px !important;}
+    .st-key-filter_sheet .st-key-tick_list {border: 1px solid #A9B4C8; border-radius: 8px; padding: 10px 6px 6px; gap: 2px;}
+    .st-key-filter_sheet .st-key-tick_list > [data-testid="stElementContainer"] {padding: 0 10px; box-sizing: border-box;}
+    .st-key-filter_sheet .st-key-tick_list em {display: block; font-style: normal; font-size: 11px; line-height: 14px; color: var(--muted);}
+    .st-key-filter_sheet .st-key-tick_list strong {font-size: 14px; font-weight: 600; color: var(--navy);}
+    .st-key-filter_sheet .st-key-tick_names {max-height: 230px;}
+    .st-key-filter_sheet .st-key-tick_buttons [data-testid="stElementContainer"] {width: auto !important;}
+    .st-key-filter_sheet .st-key-show_chart button {min-height: 46px;}
     [data-testid="stLayoutWrapper"]:has(> :is(.st-key-filter_bar, .st-key-choices)):not(:has([data-testid="stElementContainer"], [data-testid="stPopover"])) {display: none;}
 
     .st-key-chart_body :is([data-testid="stLayoutWrapper"], [data-testid="stHorizontalBlock"]):not(:has([data-testid="stElementContainer"])) {display: none;}
