@@ -144,17 +144,36 @@ st.markdown("""
   :is(.st-key-topic_options, .st-key-chart_options) [data-testid="stRadio"] [role="radiogroup"] label:has(input:checked) {border-left-color: var(--amber) !important;}
   [data-testid="stPopoverBody"]:has(.st-key-topic_options) {padding: 6px 0 !important; width: 340px !important; border-radius: 10px !important;}
 
-  /* Filters: one button; its panel opens over the chart */
-  .st-key-filter_bar button {min-height: 38px; padding: 0 12px !important; background: #fff; border: 1px solid var(--line) !important; border-radius: 8px !important;}
-  .st-key-filter_bar button:hover {border-color: var(--navy) !important;}
-  .st-key-filter_bar button p {font-size: 14px !important; font-weight: 600 !important; color: var(--navy);}
-  .st-key-filter_bar button [data-testid="stIconMaterial"] {color: var(--navy);}
-  [data-testid="stPopoverBody"]:has(.st-key-filter_sheet) {padding: 18px !important; border-radius: 10px !important;}
-  .st-key-filter_sheet {gap: 14px;}
-  .st-key-filter_sheet [data-testid="stRadio"], .st-key-filter_sheet > [data-testid="stElementContainer"] {width: 100% !important;}
-  .st-key-filter_sheet [role="radiogroup"] {flex-flow: row wrap; width: 100%;}
-  .st-key-filter_sheet [data-testid="stWidgetLabel"] p {font-size: 13px; color: var(--muted);}
-  .st-key-filter_sheet [data-testid="stBaseButton-primary"], .st-key-filter_sheet [data-testid="stBaseButton-primary"]:is(:hover, :focus, :active) {background: var(--navy); border-color: var(--navy);}
+  /* Filters: a box for each, with its name above what is chosen, like the topic box */
+  .st-key-filter_bar {gap: 10px; flex-flow: row wrap; align-items: stretch;}
+  .st-key-filter_bar [data-testid="stSelectbox"] {position: relative;}
+  .st-key-filter_bar [data-testid="stSelectbox"] label {position: absolute; left: 13px; top: 6px; z-index: 1; min-height: 0; margin: 0; pointer-events: none;}
+  .st-key-filter_bar [data-testid="stSelectbox"] label p, .st-key-filter_bar [data-testid="stPopover"] button em {font-size: 12px !important; line-height: 16px; font-weight: 500; font-style: normal; color: var(--muted);}
+  .st-key-filter_bar [data-testid="stSelectbox"] [role="group"] {height: 52px; background: #fff; border: 1px solid #A9B4C8; border-radius: 8px; cursor: pointer;}
+  .st-key-filter_bar [data-testid="stSelectbox"] [role="group"]:hover, .st-key-filter_bar [data-testid="stSelectbox"] [role="group"]:has([aria-expanded="true"]) {border-color: var(--navy);}
+  .st-key-filter_bar [data-testid="stSelectbox"] input {height: 100%; padding: 20px 0 4px 12px; font-size: 15px !important; font-weight: 600; color: var(--navy); cursor: pointer; text-overflow: ellipsis; box-sizing: border-box;}
+  .st-key-filter_bar [data-testid="stSelectbox"] button {color: var(--navy);}
+  .st-key-filter_bar [data-testid="stSelectbox"] [role="group"]:has(input:focus-visible) {outline: 3px solid var(--amber); outline-offset: 1px;}
+  .st-key-filter_bar [data-testid="stPopover"] button {position: relative; width: 100%; height: 52px; padding: 5px 36px 5px 12px !important; background: #fff; border: 1px solid #A9B4C8 !important; border-radius: 8px !important; justify-content: flex-start; text-align: left;}
+  .st-key-filter_bar [data-testid="stPopover"] button:is(:hover, [aria-expanded="true"]) {border-color: var(--navy) !important;}
+  .st-key-filter_bar [data-testid="stPopover"] button div {justify-content: flex-start; text-align: left; margin-left: 0;}
+  .st-key-filter_bar [data-testid="stPopover"] button :is(em, strong) {display: block; white-space: nowrap;}
+  .st-key-filter_bar [data-testid="stPopover"] button strong {font-size: 15px; line-height: 21px; font-weight: 600; color: var(--navy);}
+  .st-key-filter_bar [data-testid="stPopover"] button [data-testid="stIconMaterial"] {position: absolute; right: 9px; top: 50%; margin-top: -10px; color: var(--navy);}
+  .st-key-filter_bar [data-testid="stCheckbox"] p {font-size: 14px;}
+
+  /* The list of names to tick */
+  [data-testid="stPopoverBody"]:has(.st-key-tick_list) {padding: 12px !important; width: 300px !important; border-radius: 10px !important;}
+  .st-key-tick_list {gap: 8px;}
+  .st-key-tick_buttons button {min-height: 32px; padding: 0 10px; border: 0; background: none;}
+  .st-key-tick_buttons button p {font-size: 14px !important; font-weight: 600; color: #1D4F91; text-decoration: underline; text-underline-offset: 3px;}
+  .st-key-tick_names {gap: 0; max-height: 290px; overflow-y: auto; flex-wrap: nowrap;}
+  .st-key-tick_names > * {flex: none;}
+  .st-key-tick_names [data-testid="stCheckbox"], .st-key-tick_names [data-testid="stElementContainer"] {width: 100% !important;}
+  .st-key-tick_names label {width: 100%; min-height: 38px; padding: 0 10px; align-items: center; border-radius: 6px;}
+  .st-key-tick_names label:hover {background: var(--wash);}
+  .st-key-tick_names label p {font-size: 15px;}
+  .st-key-tick_list [data-testid="stBaseButton-primary"], .st-key-tick_list [data-testid="stBaseButton-primary"]:is(:hover, :focus, :active) {background: var(--navy); border-color: var(--navy);}
 
   /* Notes: quiet text under the key numbers, not a coloured block */
   .st-key-notes {margin-top: 10px; gap: 0.5rem;}
@@ -188,7 +207,6 @@ st.markdown("""
     .st-key-view_as [data-testid="stRadio"] [role="radiogroup"] label {border: 0 !important; padding: 5px 12px; border-radius: 6px; background: none;}
     .st-key-view_as [data-testid="stRadio"] [role="radiogroup"] label:has(input:checked) {background: #fff !important; box-shadow: 0 1px 3px rgba(11, 31, 58, 0.2);}
     .st-key-view_as [role="radiogroup"] label p {font-size: 14px; white-space: nowrap;}
-    [data-testid="stPopoverBody"]:has(.st-key-filter_sheet) {width: 340px !important;}
 
     /* Key numbers, below the chart */
     .st-key-numbers {border-top: 1px solid var(--line); padding-top: 22px; margin-top: 14px;}
@@ -239,23 +257,21 @@ st.markdown("""
     .st-key-phone_charts button p {font-size: 14px !important;}
     .st-key-chart_options [role="radiogroup"] label p {font-size: 14px;}
 
-    /* Filters: one button, with the current choices written beside it */
-    .st-key-filter_bar {flex-direction: row; flex-wrap: nowrap; align-items: center; gap: 10px;}
-    .st-key-filter_bar button {min-height: 40px; border-color: #A9B4C8 !important;}
-    .st-key-filter_bar > [data-testid="stElementContainer"] {width: auto !important; flex: 1 1 auto; min-width: 0;}
-    .st-key-filter_bar > :not([data-testid="stElementContainer"]), .st-key-filter_bar > :has([data-testid="stPopover"]) {flex: none; width: auto !important;}
-    .st-key-filter_bar [data-testid="stCaptionContainer"] {margin: 0 !important;}
-    .st-key-filter_bar [data-testid="stCaptionContainer"] p {font-size: 14px; line-height: 1.3; margin: 0; color: var(--ink);}
+    /* Filters: two boxes to a row; a box on its own takes the whole row */
+    .st-key-filter_bar {gap: 8px;}
+    .st-key-filter_bar [data-testid="stSelectbox"] label p, .st-key-filter_bar [data-testid="stPopover"] button em {font-size: 11px !important;}
+    .st-key-filter_bar [data-testid="stSelectbox"] input {font-size: 14px !important;}
+    .st-key-filter_bar [data-testid="stPopover"] button strong {font-size: 14px;}
+    .st-key-filter_bar > * {flex: 1 1 calc(50% - 4px) !important; width: auto !important; min-width: calc(50% - 4px); max-width: none !important;}
+    .st-key-filter_bar > :has([class*="st-key-whole_row_"]) {flex-basis: 100% !important;}
+    .st-key-filter_bar :is([data-testid="stSelectbox"], [data-testid="stPopover"], [data-testid="stElementContainer"]) {width: 100% !important;}
+    [data-testid="stLayoutWrapper"]:has(> :is(.st-key-filter_bar, .st-key-choices)):not(:has([data-testid="stElementContainer"], [data-testid="stPopover"])) {display: none;}
 
     .st-key-chart_body :is([data-testid="stLayoutWrapper"], [data-testid="stHorizontalBlock"]):not(:has([data-testid="stElementContainer"])) {display: none;}
 
     /* Both open over the page, which dims behind them */
     [data-testid="stPopoverBody"] {width: calc(100vw - 1.5rem) !important; max-width: none !important; padding: 6px 0 !important; border-radius: 10px !important;
         box-shadow: 0 0 0 300vmax rgba(11, 31, 58, 0.45) !important;}
-    [data-testid="stPopoverBody"]:has(.st-key-filter_sheet) {padding: 16px !important;}
-    .st-key-filter_sheet [role="radiogroup"] label {min-height: 40px; padding: 6px 13px !important; align-items: center;}
-    .st-key-filter_sheet button {min-height: 46px;}
-    .st-key-filter_sheet button p {font-size: 16px !important; font-weight: 600;}
 
     [data-testid="stWidgetLabel"] {min-height: 0; margin-bottom: 2px;}
     [data-testid="stWidgetLabel"] p {font-size: 13px; color: var(--muted);}

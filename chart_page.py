@@ -41,6 +41,12 @@ NO_EFFECT = {
     "edu_uni_level": {6, 7},
 }
 
+# On phones, a filter with longer names than this takes a whole row.
+MAX_HALF_ROW = 15
+
+# A list of choices longer than this can be searched by typing.
+MAX_LIST_WITHOUT_SEARCH = 15
+
 # More value labels than this on a line chart run into each other.
 MAX_PHONE_LABELS = 6
 MAX_LAPTOP_LABELS = 14
@@ -198,6 +204,10 @@ def _fit_phone(fig, beside_switch):
     fig.for_each_yaxis(lambda a: a.update(title_text="", tickfont_size=13))
     fig.for_each_xaxis(lambda a: a.update(
         title_text="" if a.title.text in PLAIN_AXES else _wrap(a.title.text, 26), title_font_size=14, tickfont_size=13))
+    # Plotly keeps room for an axis title even when there is none
+    for axis in (*fig.select_xaxes(), *fig.select_yaxes()):
+        if not axis.title.text:
+            axis.update(title_standoff=0, title_font_size=1)
     # Slanted or forced-flat labels collide when narrow: stand them up, or let
     # Plotly turn them if they don't fit.
     fig.for_each_xaxis(lambda a: a.update(tickangle=None if a.tickangle == 0 else -90)
@@ -320,7 +330,6 @@ class ChartPage:
         # places: heading, filter_bar, choices and switch
         self.places, self.body, self.notes, self.phone = places, body, notes, phone
         self.titles, self.numbers, self.boxes = [], [], []
-        self.sheet, self.chosen, self.chart_title = None, [], ""
         self.numbers_for = []  # filter choices that only the key numbers follow here
         self.switch = 0  # length of the words on the Count / % switch just drawn
         self.current = -1  # -1 = before the first chart
@@ -390,24 +399,46 @@ class ChartPage:
         else:
             self._draw("metric", wording.number_label(label), value, delta, **kwargs)
 
-    def _filter_sheet(self):
-        """The filters live in a panel that opens over the chart from one button."""
-        if self.sheet is None:
-            closed = st.session_state.setdefault("filters_closed", 0)
-            # A new key each time "Show chart" is tapped, which closes the panel
-            self.sheet = self.places["filter_bar"].popover("Filters", icon=":material/tune:", width="content",
-                                                 key=f"filters|{self.topic}|{self.selected}|{closed}").container(key="filter_sheet")
-        return self.sheet
+    def _filter(self, kind, label, options, kwargs):
+        """One box above the chart for each filter, showing its name and what is chosen now."""
+        bar = self.places["filter_bar"]
+        words = kwargs.get("format_func", str)
+        if kind == "checkbox":
+            return bar.checkbox(label, **kwargs)
+        if kind == "multiselect":
+            return self._tick_list(bar, label, options, words, kwargs)
+        if kind == "select_slider" and "value" in kwargs:
+            kwargs["index"] = options.index(kwargs.pop("value"))
+        kwargs.pop("horizontal", None)
+        if self.phone and max(map(len, map(words, options)), default=0) > MAX_HALF_ROW:
+            bar = bar.container(key="whole_row_" + _plain(label).replace(" ", "_"))
+        # Only a long list needs typing to find a name; without it no keyboard opens on phones
+        search = {} if len(options) > MAX_LIST_WITHOUT_SEARCH else {"filter_mode": None}
+        return bar.selectbox(label, options, width=_box_width(label, map(words, options)), **search, **kwargs)
 
-    def finish_filters(self):
-        if self.sheet is None:
-            return
-        self.sheet.button("Show chart", key="show_chart", type="primary", width="stretch", on_click=_close_filters)
-        # What is chosen now, leaving out anything the chart's own title already says
-        said = "" if self.phone else f" {_plain(self.chart_title)} "
-        chosen = [c for c in self.chosen if f" {_plain(c)} " not in said]
-        if chosen:
-            self.places["choices"].caption(", ".join(chosen))
+    def _tick_list(self, bar, label, options, words, kwargs):
+        """Several choices at once: the box opens a list of names to tick."""
+        key = kwargs["key"]
+        chosen = st.session_state.get(key)
+        if chosen is None:
+            chosen = _default("multiselect", options, kwargs)
+        # Kept apart from the tick boxes, because Streamlit forgets those while another chart shows
+        st.session_state[key] = chosen
+        said = words(chosen[0]) if len(chosen) == 1 else f"{len(chosen)} of {len(options)} chosen"
+        # A new key each time "Show chart" is tapped, which closes the list
+        closed = st.session_state.setdefault("lists_closed", 0)
+        sheet = bar.popover(f"*{label}* **{said}**", key=f"ticks|{key}|{closed}",
+                            width=_box_width(label, [said, "10 of 10 chosen"])).container(key="tick_list")
+        buttons = sheet.container(key="tick_buttons", horizontal=True)
+        buttons.button("Choose all", key="tick_all", on_click=_set_choice, args=(key, list(options)))
+        buttons.button("Clear", key="tick_none", on_click=_set_choice, args=(key, []))
+        names = sheet.container(key="tick_names")
+        for option in options:
+            tick = f"{key}|{option}"
+            st.session_state[tick] = option in chosen
+            names.checkbox(words(option), key=tick, on_change=_ticked, args=(key, tick, option))
+        sheet.button("Show chart", key="show_chart", type="primary", width="stretch", on_click=_close_lists)
+        return chosen
 
     def _widget(self, kind, label, options, kwargs):
         name = kwargs.get("key") or label
@@ -443,21 +474,12 @@ class ChartPage:
         if label == "View as" and self._visible():
             area = self.places["switch"] or self.body.container(key="view_as")
             self.switch = sum(len(str(o)) for o in options)
+            value = getattr(area, kind)(label, options, **kwargs)
         else:
-            area = self._filter_sheet()
-        draw = getattr(area, kind)
-        value = draw(label, **kwargs) if options is None else draw(label, options, **kwargs)
+            value = self._filter(kind, label, options, kwargs)
         self._kept[key] = value
         if kind == "multiselect" and not value:
-            self.body.info(f"Nothing is chosen. Open Filters and pick from “{label}” to see this chart.")
-        if label != "View as":
-            words = kwargs.get("format_func", str)
-            if kind == "multiselect":
-                self.chosen.append(", ".join(map(words, value)) if len(value) < 3 else f"{len(value)} selected")
-            elif kind != "checkbox":
-                self.chosen.append(str(words(value)))
-            elif value:
-                self.chosen.append(re.sub(r" *[(].*", "", label))
+            self.body.info(f"Nothing is chosen. Open “{label}” above the chart and tick at least one.")
         return value
 
     def _draw(self, name, *args, **kwargs):
@@ -489,7 +511,6 @@ class ChartPage:
                     return self._area().container(key="chart_beside_switch").plotly_chart(fig, *args, **kwargs)
             else:
                 _fit_laptop(fig, self.titles[-1] if self.titles else "")
-                self.chart_title = f"{self.titles[-1] if self.titles else ''} {fig.layout.title.text or ''}"
         return self._draw("plotly_chart", fig, *args, **kwargs)
 
     def __getattr__(self, name):
@@ -502,8 +523,23 @@ class ChartPage:
         return lambda *args, **kwargs: self._draw(name, *args, **kwargs)
 
 
-def _close_filters():
-    st.session_state["filters_closed"] += 1
+def _close_lists():
+    st.session_state["lists_closed"] += 1
+
+
+def _set_choice(key, chosen):
+    st.session_state[key] = chosen
+
+
+def _ticked(key, tick, option):
+    rest = [v for v in st.session_state[key] if v != option]
+    st.session_state[key] = rest + [option] if st.session_state[tick] else rest
+
+
+def _box_width(label, texts):
+    """Wide enough in pixels for the longest choice, so that no name is cut."""
+    longest = max(map(len, texts), default=0)
+    return min(max(longest * 8 + 56, len(label) * 7 + 56, 120), 330)
 
 
 def _go(key, index):
@@ -534,13 +570,10 @@ def show(topic, render, topic_menu):
                 phone_picker = st.container(key="phone_charts")
                 head = st.container(key="chart_head", horizontal=True, vertical_alignment="center")
                 heading = head.container(key="heading")
-                if _on_phone():
-                    filter_bar = choices = st.container(key="filter_bar")
-                    switch = None  # it goes beside the chart's unit
-                else:
-                    filter_bar = head.container(key="filter_bar", width="content")
-                    switch = head.container(key="view_as", width="content")
-                    choices = st.container(key="choices")
+                # On phones the Count / % switch goes beside the chart's unit
+                switch = None if _on_phone() else head.container(key="view_as", width="content")
+                filter_bar = st.container(key="filter_bar", horizontal=True)
+                choices = st.container(key="choices")
                 body = st.container(key="chart_body")
                 buttons = st.container(key="phone_buttons")
                 numbers = st.container(key="numbers")
@@ -553,7 +586,6 @@ def show(topic, render, topic_menu):
         render()
     finally:
         _active.page = None
-    page.finish_filters()
 
     count = len(page.titles)
     if count and selected >= count:  # a filter left this topic with fewer charts
