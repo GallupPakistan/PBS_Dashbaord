@@ -258,6 +258,16 @@ def _plain(text):
     return re.sub(r"[^a-z0-9]+", " ", (text or "").lower()).strip()
 
 
+def _years_are_names(fig):
+    """"2011-12" is a year of study or accounts, but Plotly reads it as December 2011, and
+    leaves out "2012-13" and every later year because there is no month 13."""
+    for t in fig.data:
+        x = getattr(t, "x", None)
+        if x is not None and any(isinstance(v, str) and re.match(r"\d{4}[-–]\d{2}(?!\d|-)", v) for v in x):
+            fig.update_xaxes(type="category")
+            return
+
+
 def _short_quarters(fig):
     """"1st Quarter, 2022 January to March" is too long under a point: write Q1 there.
     The full name still shows when a point is tapped."""
@@ -572,6 +582,7 @@ class ChartPage:
         if self._visible():
             wording.chart(fig)
             chart_colours.apply(fig)
+            _years_are_names(fig)
             _short_quarters(fig)
             # A figure written at the edge of the plot is not cut off
             fig.update_traces(cliponaxis=False, selector=lambda t: t.type == "scatter" and "text" in (t.mode or ""))
