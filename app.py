@@ -39,6 +39,7 @@ st.markdown("""
   .pbs-header h1 {font-size: 24px !important; font-weight: 800; letter-spacing: -0.01em; color: var(--navy); margin: 0; padding: 0;}
   .pbs-header p {font-size: 14px; margin: 0; color: var(--muted);}
 
+  [data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] p {color: var(--muted) !important;}
   h4 {font-size: 21px !important; font-weight: 700 !important; color: var(--navy); padding: 0 !important; margin: 0 !important;}
   [data-testid="stMarkdownContainer"]:has(h4) {margin-bottom: 0 !important;}
   .st-key-chart_main, .st-key-chart_body {gap: 0.7rem;}
@@ -58,7 +59,15 @@ st.markdown("""
   div[data-testid="stRadio"] [role="radiogroup"] label:has(input:checked) {border-color: var(--navy); background: var(--wash);}
   div[data-testid="stRadio"] [role="radiogroup"] label:has(input:focus-visible) {outline: 3px solid var(--amber); outline-offset: 1px;}
 
+  /* The choices read as tabs and buttons, so the radio circles are not needed */
+  div[data-testid="stRadio"] [role="radiogroup"] label > div > div:first-child:not([data-testid]) {display: none;}
+  div[data-testid="stRadio"] [role="radiogroup"] label {padding: 6px 14px; cursor: pointer;}
+  div[data-testid="stRadio"] [role="radiogroup"] label:has(input:checked) p {font-weight: 600; color: var(--navy);}
+  div[data-testid="stRadio"] [role="radiogroup"] label:hover {border-color: var(--muted);}
+
   /* Categories, then topics */
+  .st-key-nav_dataset [role="radiogroup"] label:has(input:checked) {background: var(--navy) !important;}
+  .st-key-nav_dataset [role="radiogroup"] label:has(input:checked) p {color: #FFFFFF !important;}
   .st-key-laptop_topics {gap: 0.6rem;}
   .st-key-laptop_topics [role="radiogroup"] label [data-testid="stMarkdownContainer"] p {font-size: 14px;}
   .st-key-nav_category, .st-key-nav_category [data-testid="stRadio"] {width: 100% !important;}
@@ -70,13 +79,19 @@ st.markdown("""
   .st-key-nav_category [role="radiogroup"] label:has(input:checked) p {color: var(--navy) !important;}
 
   /* List of charts beside the chart */
+  .st-key-laptop_charts, .st-key-laptop_charts [data-testid="stElementContainer"], .st-key-laptop_charts [data-testid="stRadio"] {width: 100% !important;}
   .st-key-laptop_charts [role="radiogroup"] {flex-direction: column; gap: 0 !important;}
   .st-key-laptop_charts [role="radiogroup"] label {border: 0 !important; border-left: 3px solid var(--line) !important;
-      border-radius: 0 !important; background: none !important; padding: 7px 10px !important; width: 100%;}
+      border-radius: 0 !important; background: none !important; padding: 7px 14px !important; width: 100%;}
   .st-key-laptop_charts [role="radiogroup"] label:has(input:checked) {border-left-color: var(--amber) !important; background: var(--wash) !important;}
   .st-key-laptop_charts [role="radiogroup"] label:has(input:checked) p {font-weight: 600; color: var(--navy);}
 
   .st-key-phone_topics, .st-key-phone_charts, .st-key-phone_buttons {display: none;}
+
+  @media (min-width: 768px) {
+    /* Keep the key numbers on one line when some labels wrap */
+    .st-key-numbers [data-testid="stMetricLabel"] {min-height: 36px; align-items: flex-end;}
+  }
 
   @media (max-width: 767px) {
     .pbs-header, .st-key-laptop_topics, .st-key-laptop_charts {display: none;}
@@ -90,7 +105,7 @@ st.markdown("""
     .stButton button {min-height: 48px;}
     .stButton button p, [data-testid="stSelectbox"] input {font-size: 16px !important; font-weight: 600;}
     [data-testid="stWidgetLabel"] p {font-size: 14px;}
-    div[data-testid="stRadio"] [role="radiogroup"] label {min-height: 44px; padding: 10px 16px 10px 12px;}
+    div[data-testid="stRadio"] [role="radiogroup"] label {min-height: 44px; padding: 10px 18px;}
     h4 {font-size: 19px !important; line-height: 1.3 !important;}
     [data-testid="stCaptionContainer"] p, [data-testid="stAlert"] p {font-size: 15px;}
 
@@ -109,14 +124,10 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-# On the Gallup site the page already carries the title just above the dashboard
-title = "" if st.context.is_embedded else "<h1>Pakistan Bureau of Statistics: Social Statistics Dashboard</h1>"
-st.markdown(f"""
-<div class="pbs-header">
-  {title}
-  <p>Source: Pakistan Bureau of Statistics (pbs.gov.pk/social-statistics-2), compiled from 31 published files</p>
-</div>
-""", unsafe_allow_html=True)
+# On the Gallup site the page carries this title just above the dashboard
+if not st.context.is_embedded:
+    st.markdown('<div class="pbs-header"><h1>Social Statistics</h1><p>Pakistan Bureau of Statistics</p></div>',
+                unsafe_allow_html=True)
 
 CATEGORIES = {
     "Crime": [
@@ -305,5 +316,5 @@ with st.container(key="phone_topics"):
 chart_page.show(dataset, lambda: render_dataset(dataset))
 
 st.divider()
-st.caption("Data from Excel files published by the Pakistan Bureau of Statistics. Some files cover a single year or use "
-           "different formats; notes appear with the topics they affect.")
+st.caption("Source: Pakistan Bureau of Statistics (pbs.gov.pk/social-statistics-2), compiled from 31 published Excel files. "
+           "Some files cover a single year or use different formats; notes appear with the topics they affect.")
