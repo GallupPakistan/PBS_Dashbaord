@@ -479,17 +479,22 @@ class ChartPage:
             st.session_state[tick] = option in chosen
             names.checkbox(words(option), key=tick, on_change=_ticked, args=(key, tick, option))
 
+    def _last(self, key, kind, options, kwargs):
+        """What the visitor last chose in a filter that isn't drawn now, or the default when
+        that choice is no longer offered (each year of TB data names its own quarters)."""
+        kept = self._kept.get(key)
+        valid = kept is not None and kept != [] and (options is None or all(
+            v in options for v in (kept if kind == "multiselect" else [kept])))
+        return kept if valid else _default(kind, options, kwargs)
+
     def _widget(self, kind, label, options, kwargs):
         name = kwargs.get("key") or label
         key = f"{self.topic}|{name}"
         shared = 0 < self.selected - self.current <= SHARED_CONTROLS.get(name, 0)
         if self.current >= 0 and not self._visible() and not shared:
-            kept = self._kept.get(key)
-            valid = kept is not None and kept != [] and (options is None or all(
-                v in options for v in (kept if kind == "multiselect" else [kept])))
-            return kept if valid else _default(kind, options, kwargs)
+            return self._last(key, kind, options, kwargs)
         if self.selected in NO_EFFECT.get(name, ()):
-            value = self._kept.get(key, _default(kind, options, kwargs))
+            value = self._last(key, kind, options, kwargs)
             if kind != "checkbox":
                 self.numbers_for.append(str(kwargs.get("format_func", str)(value)))
             return value
