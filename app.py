@@ -109,9 +109,11 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-st.markdown("""
+# On the Gallup site the page already carries the title just above the dashboard
+title = "" if st.context.is_embedded else "<h1>Pakistan Bureau of Statistics: Social Statistics Dashboard</h1>"
+st.markdown(f"""
 <div class="pbs-header">
-  <h1>Pakistan Bureau of Statistics: Social Statistics Dashboard</h1>
+  {title}
   <p>Source: Pakistan Bureau of Statistics (pbs.gov.pk/social-statistics-2), compiled from 31 published files</p>
 </div>
 """, unsafe_allow_html=True)
