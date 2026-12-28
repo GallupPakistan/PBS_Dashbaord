@@ -318,3 +318,23 @@ chart_page.show(dataset, lambda: render_dataset(dataset))
 st.divider()
 st.caption("Source: Pakistan Bureau of Statistics (pbs.gov.pk/social-statistics-2), compiled from 31 published Excel files. "
            "Some files cover a single year or use different formats; notes appear with the topics they affect.")
+
+# On the Gallup site, tell the page how tall the dashboard is, so the page can
+# show all of it and only the page scrolls. Nothing else is sent.
+if st.context.is_embedded:
+    st.iframe("""
+<script>
+  const page = window.parent.document;
+  let last = 0;
+  function report() {
+    const content = page.querySelector('[data-testid="stMainBlockContainer"]');
+    if (!content) return;
+    const height = Math.ceil(content.getBoundingClientRect().height) + 4;
+    if (Math.abs(height - last) < 2) return;
+    last = height;
+    window.top.postMessage({type: "gallup-dashboard-height", height}, "https://galluppakistandigitalanalytics.com");
+  }
+  // On a timer, because watching for size changes from this frame missed later ones
+  setInterval(report, 250);
+  report();
+</script>""", height=1)
