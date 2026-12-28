@@ -110,6 +110,8 @@ st.markdown("""
     [data-testid="stLayoutWrapper"]:empty, [data-testid="stElementContainer"]:has(.pbs-header), [data-testid="stElementContainer"]:has(> [data-testid="stMarkdown"] style) {display: none;}
 
     /* Categories and topics: two rows that swipe sideways */
+    .st-key-topics {position: relative; z-index: 50; background: #fff;}
+    .st-key-topics.stuck {padding: 6px 0 8px; margin-bottom: -14px !important; box-shadow: 0 6px 12px -8px rgba(11, 31, 58, 0.35);}
     .st-key-topics {overflow: clip; gap: 0.5rem; margin: 0 -0.75rem; width: calc(100% + 1.5rem) !important; max-width: none !important;}
     .st-key-topics [data-testid="stElementContainer"], .st-key-topics [data-testid="stRadio"] {width: 100% !important; min-width: 0;}
     .st-key-topics [data-testid="stRadio"] [role="radiogroup"] {position: relative; flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none;
@@ -369,7 +371,8 @@ st.caption("Source: Pakistan Bureau of Statistics (pbs.gov.pk/social-statistics-
 
 # On the Gallup site, tell the page how tall the dashboard is, so the page can
 # show all of it and only the page scrolls. The page answers with how far it has
-# been scrolled, so the "Choose a chart" list can stay in view beside the chart.
+# been scrolled, so the "Choose a chart" list (laptops and tablets) or the tabs
+# (phones) can stay in view.
 # Nothing else is sent.
 if st.context.is_embedded:
     st.iframe("""
@@ -391,6 +394,9 @@ if st.context.is_embedded:
     page.querySelectorAll('.st-key-topics [role="radiogroup"]').forEach((row, i) => {
       const chosen = row.querySelector("label:has(input:checked)");
       if (!chosen || shown[i] === chosen.innerText) return;
+      // A new topic tapped further down the page: show it from its start
+      if (shown[i] && scrolled && scrolled.top > 0 && window.parent.innerWidth < 768)
+        window.top.postMessage({type: "gallup-show-top"}, site);
       shown[i] = chosen.innerText;
       const a = row.getBoundingClientRect(), b = chosen.getBoundingClientRect();
       if (b.left < a.left + 12) row.scrollLeft += b.left - a.left - 12;
@@ -412,11 +418,31 @@ if st.context.is_embedded:
     const value = move ? "translateY(" + move + "px)" : "";
     if (list.style.transform !== value) list.style.transform = value;
   }
+  // The same for both rows of tabs on phones, where they stay under the site's own bar
+  let bar = 0;
+  function keepTabsInView() {
+    const tabs = page.querySelector(".st-key-topics");
+    const content = page.querySelector('[data-testid="stMainBlockContainer"]');
+    if (!scrolled || !tabs || !content) return;
+    const start = tabs.parentElement.getBoundingClientRect().top + tabs.offsetTop - tabs.parentElement.offsetTop;
+    const room = content.getBoundingClientRect().bottom - start - tabs.offsetHeight;
+    const phone = window.parent.innerWidth < 768;
+    const move = phone ? Math.round(Math.max(0, Math.min(scrolled.top - start, room))) : 0;
+    if (bar !== scrolled.bar) {  // the site's bar slides in or out: slide along with it
+      bar = scrolled.bar;
+      tabs.style.transition = "transform 0.25s ease, box-shadow 0.25s ease";
+      setTimeout(() => { tabs.style.transition = ""; }, 260);
+    }
+    const value = move ? "translateY(" + move + "px)" : "";
+    if (tabs.style.transform !== value) tabs.style.transform = value;
+    tabs.classList.toggle("stuck", move > 0);
+  }
   function onMessage(event) {
     const data = event.data || {};
     if (event.origin !== site || data.type !== "gallup-page-scroll") return;
-    scrolled = {top: Number(data.top) || 0, height: Number(data.height) || 0};
+    scrolled = {top: Number(data.top) || 0, height: Number(data.height) || 0, bar: Number(data.bar) || 0};
     keepListInView();
+    keepTabsInView();
   }
   const app = window.parent;
   if (app.gallupOnMessage) app.removeEventListener("message", app.gallupOnMessage);
@@ -426,6 +452,7 @@ if st.context.is_embedded:
     fillTablet();
     showChosenTabs();
     keepListInView();
+    keepTabsInView();
     const content = page.querySelector('[data-testid="stMainBlockContainer"]');
     if (!content) return;
     const height = Math.ceil(content.getBoundingClientRect().height) + 4;
