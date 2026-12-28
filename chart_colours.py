@@ -16,6 +16,8 @@ SERIES = ["#1D4F91", "#D98E04", "#00919A", "#B4472E", "#5F97DB",
           "#6A4C93", "#7C8B2D", "#A85C84", "#6B7785", "#8C6A3F"]
 NAVY, AMBER = SERIES[:2]
 RAMP = ["#EAF1F9", "#BDD2EA", "#7FA6D3", "#3F74B3", "#1D4F91", "#0B2A55"]
+# Paler steps, only for pies with more than ten slices
+MORE = ["#9DB4D3", "#E8BE6D", "#7CC4C8", "#D9A294", "#ABA0C4", "#BDC58A"]
 GREY = "#6B7785"  # "Others" in a pie, and background bands
 
 # The colours the charts are built with: the modules' own list, Plotly's and Streamlit's
@@ -60,13 +62,13 @@ def _series(fig):
                 trace.marker.colors = [c if _slot(c) is None else SERIES[order.setdefault(_slot(c), len(order))]
                                        for c in trace.marker.colors]
     # A trend line takes the colour of the series it belongs to
-    main = {t.name: t.line.color for t in fig.data if t.type == "scatter" and t.name and not t.line.dash}
+    main = {t.name: t.line.color for t in fig.data if t.type == "scatter" and t.name and t.line.dash in (None, "solid")}
     for trace in fig.data:
         if trace.type == "scatter" and trace.line.dash not in (None, "solid"):
             owner = main.get(re.sub(r"[ (]*trend[)]*$", "", trace.name or "", flags=re.I))
             if owner:
                 trace.line.color = owner
-    fig.update_layout(colorway=SERIES, piecolorway=SERIES, treemapcolorway=SERIES)
+    fig.update_layout(colorway=SERIES, piecolorway=SERIES + MORE, treemapcolorway=SERIES)
 
 
 def _scale(fig):

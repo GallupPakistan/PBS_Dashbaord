@@ -3,6 +3,7 @@ import pandas as pd
 import numpy as np
 import plotly.express as px
 import warnings
+import xlrd  # noqa: F401  Loaded here once, because pandas fails if two first visitors make it load at the same moment
 
 warnings.filterwarnings("ignore")
 import loaders as L
@@ -97,12 +98,57 @@ st.markdown("""
   }
 
   @media (min-width: 768px) {
-    /* Keep the key numbers on one line when some labels wrap */
-    .st-key-numbers [data-testid="stMetricLabel"] {min-height: 36px; align-items: flex-end;}
+    .st-key-chart_main {gap: 1rem;}
+    .st-key-chart_main [data-testid="stLayoutWrapper"]:not(:has([data-testid="stElementContainer"])) {display: none;}
+
+    /* Filters: the name, then a box only as wide as it needs to be */
+    :is(.st-key-filters, .st-key-chart_filters) {gap: 10px 28px; align-items: center;}
+    :is(.st-key-filters, .st-key-chart_filters) > [data-testid="stElementContainer"] {width: auto !important; flex: none;}
+    :is(.st-key-filters, .st-key-chart_filters) :is([data-testid="stSelectbox"], [data-testid="stRadio"], [data-testid="stSlider"]) {
+        display: flex; flex-direction: row; align-items: center; gap: 12px; width: auto !important;}
+    :is(.st-key-filters, .st-key-chart_filters) [data-testid="stSelectbox"] > div:last-child {width: 250px;}
+    :is(.st-key-filters, .st-key-chart_filters) [data-testid="stWidgetLabel"] {margin: 0; min-height: 0; flex: none;}
+    .st-key-chart_main [data-testid="stWidgetLabel"] p {font-size: 13px; color: var(--muted);}
+    .st-key-chart_filters [role="radiogroup"] {flex-flow: row nowrap !important;}
+    .st-key-chart_filters [role="radiogroup"] label p {white-space: nowrap;}
+    .st-key-chart_filters [data-testid="stSlider"] > div:last-child {width: 260px;}
+    .st-key-chart_filters > [data-testid="stElementContainer"]:has([data-testid="stMultiSelect"]) {flex: 1 1 100%; width: 100% !important;}
+
+    /* Key numbers: name, figure and period line up across one ruled row */
+    .st-key-numbers {border-block: 1px solid var(--line); padding: 14px 0 12px;}
+    .st-key-numbers [data-testid="stMetric"] {border: 0; padding: 0;}
+    .st-key-numbers [data-testid="stCaptionContainer"] {padding: 0; margin: 0 !important;}
+    .st-key-numbers [data-testid="stCaptionContainer"] p {font-size: 13px; line-height: 1.35; margin: 0;}
+    .st-key-numbers [data-testid="stMetricLabel"] p {line-height: 1.35;}
+    .st-key-numbers [data-testid="stMetricValue"], .st-key-numbers [data-testid="stMetricValue"] * {font-size: 23px; letter-spacing: -0.01em;}
+    .st-key-numbers [class*="st-key-long_"] [data-testid="stMetricValue"] * {font-size: 16px; line-height: 1.35;}
+
+    /* Heading at the left, Count / % as one small switch at the right */
+    .st-key-chart_head {gap: 16px; flex-wrap: nowrap; min-height: 38px;}
+    .st-key-chart_head > [data-testid="stElementContainer"] {flex: 1 1 auto; min-width: 0;}
+    .st-key-view_as {flex: none;}
+    .st-key-view_as [data-testid="stRadio"] [role="radiogroup"] {gap: 0 !important; background: var(--wash); border: 1px solid var(--line); border-radius: 8px; padding: 2px; flex-wrap: nowrap;}
+    .st-key-view_as [data-testid="stRadio"] [role="radiogroup"] label {border: 0 !important; padding: 4px 14px; border-radius: 6px; background: none;}
+    .st-key-view_as [data-testid="stRadio"] [role="radiogroup"] label:has(input:checked) {background: var(--navy) !important;}
+    .st-key-view_as [role="radiogroup"] label p {font-size: 14px; white-space: nowrap;}
+    .st-key-view_as [role="radiogroup"] label:has(input:checked) p {color: #FFFFFF !important;}
+  }
+
+  @media (min-width: 1051px) {
+    /* Each key number is as wide as its name needs, so that no name breaks in two */
+    .st-key-numbers [data-testid="stHorizontalBlock"] {gap: 20px; flex-wrap: nowrap;}
+    .st-key-numbers [data-testid="stColumn"] {flex: 1 1 auto; width: auto; min-width: min-content;}
+    .st-key-numbers [data-testid="stMetricLabel"], .st-key-numbers [data-testid="stMetricLabel"] * {white-space: nowrap !important;}
+  }
+
+  @media (min-width: 1051px) and (max-width: 1240px) {
+    .st-key-numbers [data-testid="stHorizontalBlock"] {gap: 14px;}
+    .st-key-numbers [data-testid="stMetricLabel"] p {font-size: 12px;}
+    .st-key-numbers [data-testid="stMetricValue"], .st-key-numbers [data-testid="stMetricValue"] * {font-size: 21px;}
   }
 
   @media (max-width: 767px) {
-    .pbs-header, .st-key-laptop_charts, .st-key-chart_body h4 {display: none;}
+    .pbs-header, .st-key-laptop_charts, .st-key-chart_head {display: none;}
     [data-testid="stColumn"]:has(.st-key-laptop_charts), [data-testid="stElementContainer"]:has(h4) {display: none;}
     .st-key-phone_charts, .st-key-phone_buttons {display: flex;}
     .stMainBlockContainer {padding: 0.25rem 0.75rem 1.5rem 0.75rem !important;}

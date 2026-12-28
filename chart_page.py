@@ -226,6 +226,31 @@ def _fit_phone(fig, beside_switch):
             fig.update_layout(coloraxis_showscale=False)
 
 
+def _plain(text):
+    return re.sub(r"[^a-z0-9]+", " ", (text or "").lower()).strip()
+
+
+def _fit_laptop(fig, heading):
+    """Use the space at the top of a chart: its title becomes a quiet line under the
+    heading, dropped if it only repeats the heading, and a short legend sits on one
+    line above the plot instead of taking a strip at the side."""
+    title = fig.layout.title.text or ""
+    if _plain(title) == _plain(heading):
+        title = ""
+    names = [t.name for t in fig.data if t.name and t.showlegend is not False]
+    beside = not any(t.type in ("pie", "treemap", "heatmap") for t in fig.data) and fig.layout.legend.orientation != "h"
+    above = beside and 0 < len(names) and sum(9 + len(n) for n in names) < 80 and fig.layout.showlegend is not False
+    top = 16 + (26 if title else 0) + (28 if above else 0)
+    fig.update_layout(
+        title=dict(text=title and f'<span style="font-weight:400">{title}</span>', x=0, xanchor="left", xref="container", y=1, yanchor="top", yref="container",
+                   pad=dict(l=0, t=4, b=0), font=dict(size=14, weight="normal", color="#526079", family="Plus Jakarta Sans, Source Sans, sans-serif")),
+        margin_t=top)
+    if above:
+        fig.update_layout(legend=dict(orientation="h", x=0, xanchor="left", y=1, yanchor="top", yref="container",
+                                      title_text="", font_size=13))
+        fig.update_layout(legend_y=1 - (26 if title else 0) / (fig.layout.height or 450))
+
+
 def _default(kind, options, kwargs):
     if kind == "checkbox":
         return kwargs.get("value", False)
@@ -264,9 +289,12 @@ class _Box:
 
 
 class ChartPage:
-    def __init__(self, topic, selected, filters, body, notes, filter_bar=None):
+    def __init__(self, topic, selected, filters, head, chart_filters, body, notes, filter_bar=None):
         self.topic, self.selected = topic, selected
-        self.filters, self.body, self.notes = filters, body, notes
+        # Filters for the whole topic, and those for the chart on show
+        self.filters, self.chart_filters = filters, chart_filters
+        self.body, self.notes = body, notes
+        self.head = head  # the row with the chart's heading and its Count / % switch
         self.titles, self.numbers, self.boxes = [], [], []
         self.filter_bar, self.sheet, self.chosen = filter_bar, None, []  # phones only
         self.switch = 0  # length of the words on the Count / % switch just drawn
@@ -325,7 +353,7 @@ class ChartPage:
             self.titles.append(wording.title(re.sub(r"^\d+[.] *", "", text[5:].strip())))
             self.current += 1
             if self._visible():
-                self.body.markdown(f"#### {self.titles[-1]}")
+                self.head.markdown(f"#### {self.titles[-1]}")
             return None
         return self._draw("markdown", text, *args, **kwargs)
 
@@ -370,9 +398,13 @@ class ChartPage:
                 st.session_state[key] = kept
                 for arg in ("index", "default", "value"):
                     kwargs.pop(arg, None)
-        area = self.filters if shared or (self.current < 0 and not self._box()) else self._area()
+        if self.current >= 0:
+            area = self.chart_filters
+        else:
+            area = self._area() if self._box() else self.filters
         if label == "View as" and self._visible():
-            area = area.container(key="view_as")
+            phone = self.filter_bar is not None
+            area = (self.body if phone else self.head).container(key="view_as", width="stretch" if phone else "content")
             self.switch = sum(len(str(o)) for o in options)
         elif self.filter_bar is not None:
             area = self._filter_sheet()
@@ -416,6 +448,8 @@ class ChartPage:
                 _fit_phone(fig, beside)
                 if beside:
                     return self._area().container(key="chart_beside_switch").plotly_chart(fig, *args, **kwargs)
+            else:
+                _fit_laptop(fig, self.titles[-1] if self.titles else "")
         return self._draw("plotly_chart", fig, *args, **kwargs)
 
     def __getattr__(self, name):
@@ -454,15 +488,17 @@ def show(topic, render):
             chart_list = st.container(key="laptop_charts")
         with main:
             with st.container(key="chart_main"):
+                filters = st.container(key="filters", horizontal=True)
                 numbers = st.container(key="numbers")
                 phone_picker = st.container(key="phone_charts")
                 filter_bar = st.container(key="filter_bar") if _on_phone() else None
-                filters = st.container(key="filters")
+                head = st.container(key="chart_head", horizontal=True, vertical_alignment="center")
+                chart_filters = st.container(key="chart_filters", horizontal=True)
                 body = st.container(key="chart_body")
                 buttons = st.container(key="phone_buttons")
                 notes = st.container(key="notes")
 
-    page = ChartPage(topic, selected, filters, body, notes, filter_bar)
+    page = ChartPage(topic, selected, filters, head, chart_filters, body, notes, filter_bar)
     _active.page = page
     try:
         render()
@@ -477,9 +513,12 @@ def show(topic, render):
 
     if page.numbers:
         for col, (label, value, delta) in zip(numbers.columns(len(page.numbers)), page.numbers):
-            col.metric(wording.number_label(label), value)
-            if delta:  # plain text: most of these are context, not a rise or fall
-                col.caption(wording.note(delta))
+            label, detail = wording.split_label(wording.number_label(label))
+            (col.container(key="long_" + _plain(label)) if len(str(value)) > 12 else col).metric(label, value)
+            # Plain text: most of these are context, not a rise or fall
+            context = ", ".join(t for t in (detail, wording.note(delta)) if t)
+            if context:
+                col.caption(context)
 
     if count > 1:
         options = list(range(count))

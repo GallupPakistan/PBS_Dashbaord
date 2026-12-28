@@ -132,6 +132,13 @@ def number_label(text):
     return re.sub(r"^YoY change(?: \((?:latest)\))?", "Change on previous year", text)
 
 
+def split_label(label):
+    """Take the detail out of a key number's name, to be written under the figure:
+    "Enrolment (2023–24)" is Enrolment, 2023–24."""
+    m = re.match(r"^(.+?) \((.{4,})\)$|^(.+), (\d{4}–\d{4})$", label)
+    return (m[1] or m[3], m[2] or m[4]) if m else (label, "")
+
+
 def note(text):
     if not isinstance(text, str):
         return text
