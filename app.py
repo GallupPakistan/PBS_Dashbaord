@@ -51,7 +51,7 @@ st.markdown("""
   [data-testid="stMetricLabel"] p {font-size: 13px; color: var(--muted);}
   [data-testid="stMetricLabel"], [data-testid="stMetricLabel"] * {white-space: normal !important; overflow: visible !important;}
   [data-testid="stMetricValue"], [data-testid="stMetricValue"] * {font-size: 20px; font-weight: 700; color: var(--navy);
-      white-space: normal !important; line-height: 1.25;}
+      white-space: normal !important; overflow-wrap: normal !important; word-break: normal !important; line-height: 1.25;}
 
   /* Small choices, such as Count / % */
   div[data-testid="stRadio"] > div[role="radiogroup"] {gap: 6px; flex-wrap: wrap;}
@@ -87,6 +87,12 @@ st.markdown("""
   .st-key-laptop_charts [role="radiogroup"] label:has(input:checked) p {font-weight: 600; color: var(--navy);}
 
   .st-key-phone_topics, .st-key-phone_charts, .st-key-phone_buttons {display: none;}
+
+  @media (min-width: 768px) and (max-width: 1050px) {
+    /* Tablets: three key numbers to a row, so that no figure breaks in two */
+    .st-key-numbers [data-testid="stHorizontalBlock"] {flex-flow: row wrap; gap: 14px 10px;}
+    .st-key-numbers [data-testid="stColumn"] {min-width: calc(33% - 7px); flex: 0 0 calc(33% - 7px); width: auto;}
+  }
 
   @media (min-width: 768px) {
     /* Keep the key numbers on one line when some labels wrap */
