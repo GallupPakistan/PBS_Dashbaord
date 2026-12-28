@@ -415,7 +415,7 @@ class ChartPage:
         shared = 0 < self.selected - self.current <= SHARED_CONTROLS.get(name, 0)
         if self.current >= 0 and not self._visible() and not shared:
             kept = self._kept.get(key)
-            valid = kept is not None and (options is None or all(
+            valid = kept is not None and kept != [] and (options is None or all(
                 v in options for v in (kept if kind == "multiselect" else [kept])))
             return kept if valid else _default(kind, options, kwargs)
         if self.selected in NO_EFFECT.get(name, ()):
@@ -431,6 +431,15 @@ class ChartPage:
                 st.session_state[key] = kept
                 for arg in ("index", "default", "value"):
                     kwargs.pop(arg, None)
+        if kind == "multiselect":
+            # Another filter can swap the whole list (vaccines differ by age group). The old
+            # picks then match nothing and the chart would open empty, so start afresh.
+            lists = st.session_state.setdefault("lists_offered", {})
+            if lists.get(key, options) != options:
+                still = [v for v in self._kept.get(key, []) if v in options]
+                st.session_state[key] = still or _default(kind, options, kwargs)
+                kwargs.pop("default", None)
+            lists[key] = options
         if label == "View as" and self._visible():
             area = self.places["switch"] or self.body.container(key="view_as")
             self.switch = sum(len(str(o)) for o in options)
@@ -439,6 +448,8 @@ class ChartPage:
         draw = getattr(area, kind)
         value = draw(label, **kwargs) if options is None else draw(label, options, **kwargs)
         self._kept[key] = value
+        if kind == "multiselect" and not value:
+            self.body.info(f"Nothing is chosen. Open Filters and pick from “{label}” to see this chart.")
         if label != "View as":
             words = kwargs.get("format_func", str)
             if kind == "multiselect":
