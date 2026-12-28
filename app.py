@@ -108,9 +108,9 @@ st.markdown("""
     [data-testid="stLayoutWrapper"]:empty, [data-testid="stElementContainer"]:has(.pbs-header), [data-testid="stElementContainer"]:has(> [data-testid="stMarkdown"] style) {display: none;}
 
     /* Categories and topics: two rows that swipe sideways */
-    .st-key-topics {overflow: hidden; gap: 0.5rem; margin: 0 -0.75rem; width: calc(100% + 1.5rem) !important; max-width: none !important;}
+    .st-key-topics {overflow: clip; gap: 0.5rem; margin: 0 -0.75rem; width: calc(100% + 1.5rem) !important; max-width: none !important;}
     .st-key-topics [data-testid="stElementContainer"], .st-key-topics [data-testid="stRadio"] {width: 100% !important; min-width: 0;}
-    .st-key-topics [data-testid="stRadio"] [role="radiogroup"] {flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none;
+    .st-key-topics [data-testid="stRadio"] [role="radiogroup"] {position: relative; flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none;
         padding: 0 0.75rem; box-sizing: border-box; width: 100%; scroll-padding: 0 40px;}
     .st-key-topics [role="radiogroup"]::-webkit-scrollbar {display: none;}
     .st-key-topics [role="radiogroup"] label {flex: none; min-height: 40px; align-items: center;}
@@ -380,8 +380,21 @@ if st.context.is_embedded:
       if (holder && !holder.style.minHeight) holder.style.minHeight = "100svh";
     } catch (e) {}
   }
+  // On phones the tabs swipe sideways: when the choice changes, bring it into view
+  const shown = {};
+  function showChosenTabs() {
+    page.querySelectorAll('.st-key-topics [role="radiogroup"]').forEach((row, i) => {
+      const chosen = row.querySelector("label:has(input:checked)");
+      if (!chosen || shown[i] === chosen.innerText) return;
+      shown[i] = chosen.innerText;
+      const a = row.getBoundingClientRect(), b = chosen.getBoundingClientRect();
+      if (b.left < a.left + 12) row.scrollLeft += b.left - a.left - 12;
+      else if (b.right > a.right - 12) row.scrollLeft += Math.min(b.right - a.right + 12, b.left - a.left - 12);
+    });
+  }
   function report() {
     fillTablet();
+    showChosenTabs();
     const content = page.querySelector('[data-testid="stMainBlockContainer"]');
     if (!content) return;
     const height = Math.ceil(content.getBoundingClientRect().height) + 4;
