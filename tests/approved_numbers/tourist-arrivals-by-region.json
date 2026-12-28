@@ -1,0 +1,51 @@
+{
+ "key numbers": {
+  "Total arrivals": "117,381",
+  "Growth since 2016": "+1065.8%",
+  "Top region": "South Asia",
+  "Change on previous year": "+10.7%"
+ },
+ "1. Arrivals by region over time": [
+  "scatter Europe: 9 values, first [1795.0], last [30126.0], total 82997, code 02e79c3e74",
+  "scatter America: 9 values, first [759.0], last [16048.0], total 45059, code f0e9e667d0",
+  "scatter South Asia: 9 values, first [6348.0], last [58543.0], total 201523, code 09569b9536",
+  "scatter Australia: 9 values, first [343.0], last [4845.0], total 12636, code aecbfd7b49",
+  "scatter Middle East: 9 values, first [29.0], last [397.0], total 1411, code 66ab160a37",
+  "scatter Africa: 9 values, first [775.0], last [7284.0], total 18652, code fc9c5c806f",
+  "scatter Others: 9 values, first [20.0], last [138.0], total 764, code cd90a0bb94"
+ ],
+ "2. Region share of arrivals: 2024": [
+  "pie: 7 values, first [30126.0], last [138.0], total 117381, code 710804490a"
+ ],
+ "3. Region ranking: 2024": [
+  "bar: 7 values, first [58543.0], last [138.0], total 117381, code 3b79edc977"
+ ],
+ "4. Total arrivals trend": [
+  "scatter: 9 values, first [10069.0], last [117381.0], total 363042, code a0ae9edb4f",
+  "scatter Trend: 9 values, first [-10385.067], last [91061.067], total 363042, code 2523cca845"
+ ],
+ "5. Growth % by region (2016 to 2024)": [
+  "bar: 7 values, first [590.0], last [2014.4], total 8426.3, code 024ada85a4"
+ ],
+ "6. Arrivals by region over time, added together": [
+  "scatter Europe: 9 values, first [1795.0], last [30126.0], total 82997, code 02e79c3e74",
+  "scatter America: 9 values, first [759.0], last [16048.0], total 45059, code f0e9e667d0",
+  "scatter South Asia: 9 values, first [6348.0], last [58543.0], total 201523, code 09569b9536",
+  "scatter Australia: 9 values, first [343.0], last [4845.0], total 12636, code aecbfd7b49",
+  "scatter Middle East: 9 values, first [29.0], last [397.0], total 1411, code 66ab160a37",
+  "scatter Africa: 9 values, first [775.0], last [7284.0], total 18652, code fc9c5c806f",
+  "scatter Others: 9 values, first [20.0], last [138.0], total 764, code cd90a0bb94"
+ ],
+ "7. Region by year": [
+  "heatmap 0: 63 values, first [1795.0], last [138.0], total 363042, code 62aa46f989"
+ ],
+ "8. Average annual share by region": [
+  "bar: 7 values, first [55.509555], last [0.21044397], total 100, code f93c27ef39"
+ ],
+ "9. Yearly change (total) (%)": [
+  "bar: 9 values, first [-4.0222465], last [10.680408], total 523.28799, code f445c29a16"
+ ],
+ "10. Full data table": [
+  "table 8 by 10: 80 values, first [1795.0], last [117381.0], total 726084, code 119531d9ab"
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "key numbers": {
+  "Pending": "28,630",
+  "Fresh registered": "13,389",
+  "Disposed off": "12,167",
+  "Disposal rate": "29.8%",
+  "Pending vs 2012": "-52%"
+ },
+ "1. Pending appeals over time": [
+  "scatter Pending: 13 values, first [59462.0], last [28630.0], total 832196, code 84a8c39f65",
+  "scatter Trend: 13 values, first [83125.209], last [44904.945], total 832196, code 4043d5f055"
+ ],
+ "1. Pending appeals over time, Court = Punjab (Lahore HC)": "20 values, first [38237.0], last [79212.709], total 1143528, code 67de7c0640",
+ "1. Pending appeals over time, Court = Sindh": "26 values, first [9025.0], last [10932.022], total 262708, code 98bc271715",
+ "1. Pending appeals over time, Court = Balochistan": "26 values, first [1152.0], last [1220.6923], total 33316, code 3dad602335",
+ "1. Pending appeals over time, Case type = Petitions": "26 values, first [152104.0], last [91109.934], total 3732732, code 268cf82f5a",
+ "2. Fresh registered vs disposed off": [
+  "scatter Fresh Registered: 13 values, first [19366], last [13389], total 480070, code 2091a8b62f",
+  "scatter Disposed off: 13 values, first [12263], last [12167], total 422496, code 37c593a571"
+ ],
+ "2. Fresh registered vs disposed off, Court = Punjab (Lahore HC)": "20 values, first [14256], last [52748], total 661884, code 57b26639d8",
+ "2. Fresh registered vs disposed off, Court = Sindh": "26 values, first [2232], last [4272], total 83681, code 4833049188",
+ "2. Fresh registered vs disposed off, Court = Balochistan": "26 values, first [1345], last [1255], total 41332, code fe7b6c5563",
+ "2. Fresh registered vs disposed off, Case type = Petitions": "26 values, first [160146], last [55222], total 3288582, code 0c3cdd1b52",
+ "3. Disposal rate (%): share of cases cleared each year": [
+  "bar: 13 values, first [17.0], last [29.8], total 397.4, code 9a1b3dfda3"
+ ],
+ "3. Disposal rate (%): share of cases cleared each year, Court = Punjab (Lahore HC)": "10 values, first [13.7], last [40.3], total 302.7, code 00b311092c",
+ "3. Disposal rate (%): share of cases cleared each year, Court = Sindh": "13 values, first [12.1], last [28.0], total 284, code dae7bd5ca1",
+ "3. Disposal rate (%): share of cases cleared each year, Court = Balochistan": "13 values, first [61.2], last [42.6], total 723.7, code 4b9e16984b",
+ "3. Disposal rate (%): share of cases cleared each year, Case type = Petitions": "13 values, first [47.3], last [42.3], total 572.8, code c997e68fe7",
+ "4. Yearly change in pending cases (%)": [
+  "bar Backlog grew: 9 values, first [9.4], last [4.5], total 88.3, code 45f2f1d643",
+  "bar Backlog shrank: 3 values, first [-13.7], last [-74.4], total -89.4, code 5cff33f872"
+ ],
+ "4. Yearly change in pending cases (%), Court = Punjab (Lahore HC)": "9 values, first [15.5], last [-21.5], total 88.9, code 2087000d67",
+ "4. Yearly change in pending cases (%), Court = Sindh": "12 values, first [10.0], last [-0.4], total 25.6, code 9f141d376d",
+ "4. Yearly change in pending cases (%), Court = Balochistan": "12 values, first [6.5], last [-51.2], total 120.1, code 03bbf53847",
+ "4. Yearly change in pending cases (%), Case type = Petitions": "12 values, first [25.6], last [-2.8], total -40.6, code e9e175ee64",
+ "5. Court comparison: pending appeals in a chosen year": [
+  "bar: 4 values, first [10992], last [1692], total 28630, code ce4a91ebde"
+ ],
+ "5. Court comparison: pending appeals in a chosen year, Case type = Petitions": "4 values, first [31291], last [3581], total 75450, code b25ed7f0af",
+ "5. Court comparison: pending appeals in a chosen year, Year = 2011": "1 values, first [38237], last [38237], total 38237, code b3c6deba90",
+ "5. Court comparison: pending appeals in a chosen year, Year = 2015": "5 values, first [38179], last [1507], total 57801, code 226cabd0f5",
+ "5. Court comparison: pending appeals in a chosen year, Year = 2020": "5 values, first [78079], last [514], total 101349, code a8d13839ec",
+ "6. Full data table": [
+  "table 13 by 12: 156 values, first [52917], last [0.91], total 3801124.9, code e6ce4aab03"
+ ],
+ "6. Full data table, Court = Punjab (Lahore HC)": "120 values, first [32256], last [0.92], total 2655918.3, code 87f3335caa",
+ "6. Full data table, Court = Sindh": "156 values, first [8665], last [0.92], total 548527.01, code 08ad57da50",
+ "6. Full data table, Court = Balochistan": "156 values, first [1627], last [0.84], total 139049.08, code 5c30666bbc",
+ "6. Full data table, Case type = Petitions": "156 values, first [128302], last [1.04], total 10429911, code ba73258c9b"
+}

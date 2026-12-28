@@ -1,0 +1,44 @@
+{
+ "key numbers": {
+  "Total complaints": "883,595",
+  "Top category": "Other Cyber Crimes",
+  "Male share": "80%",
+  "Female share": "20%"
+ },
+ "1. Complaints by type": [
+  "bar: 45 values, first [207626], last [1], total 883595, code 00a5e0d179"
+ ],
+ "2. Share of total complaints": [
+  "pie: 45 values, first [49199], last [9], total 883595, code 79c0b927d2"
+ ],
+ "3. Men, women and transgender people by type": [
+  "bar Male: 45 values, first [40447], last [9], total 709179, code 15689c2db4",
+  "bar Female: 45 values, first [8752], last [0], total 174372, code cf10f8a645",
+  "bar Transgender: 45 values, first [0], last [0], total 44, code c2e3fe28d6"
+ ],
+ "4. Share of men, women and transgender people": [
+  "bar Male: 45 values, first [82.211021], last [100.0], total 3892.6045, code e6c74f15ee",
+  "bar Female: 45 values, first [17.788979], last [0.0], total 607.26463, code 410c38c47e",
+  "bar Transgender: 45 values, first [0.0], last [0.0], total 0.13087761, code 218b7ae0eb"
+ ],
+ "5. Male vs Female: direct comparison": [
+  "bar Male: 45 values, first [155088], last [1], total 709179, code 8f836b8c90",
+  "bar Female: 45 values, first [52527], last [0], total 174372, code d965ffae3d"
+ ],
+ "6. All complaint types by size": [
+  "treemap: 45 values, first [49199.0], last [9.0], total 883595, code 3325f664aa"
+ ],
+ "7. How much the top 5 types add up to": [
+  "bar Total: 8 values, first [207626], last [39613], total 696589, code e35314e419",
+  "scatter Cumulative %: 8 values, first [23.497869], last [78.835779], total 463.77141, code a0eb922ad2"
+ ],
+ "8. Men for every woman, by type": [
+  "bar: 45 values, first [117.0], last [1.6], total 446.5, code 32384eaae3"
+ ],
+ "9. Complaints by transgender people": [
+  "bar: 10 values, first [11], last [1], total 44, code 6708492717"
+ ],
+ "10. Full data table": [
+  "table 45 by 6: 270 values, first [1.0], last [9], total 1768225, code bbf9d53427"
+ ]
+}

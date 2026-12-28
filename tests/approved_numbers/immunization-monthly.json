@@ -1,0 +1,92 @@
+{
+ "key numbers": {
+  "Total doses": "101,951,040",
+  "Top vaccine": "BCG",
+  "Peak month": "September"
+ },
+ "1. Monthly trend: select vaccines/doses": [
+  "scatter BCG: 12 values, first [602668.0], last [668711.0], total 7386498, code e1d9a3ac5b",
+  "scatter OPV-0: 12 values, first [526692.0], last [627464.0], total 6586110.1, code 14b1e438ff",
+  "scatter OPV-1: 12 values, first [558035.0], last [626860.0], total 7095902, code 89a673ad65",
+  "scatter BCG trend: 12 values, first [589033.12], last [642049.88], total 7386498, code bd4859d39c",
+  "scatter OPV-0 trend: 12 values, first [490973.13], last [606711.88], total 6586110.1, code 4baa527db5",
+  "scatter OPV-1 trend: 12 values, first [561700.05], last [620950.28], total 7095902, code 0bbb2d2f9f"
+ ],
+ "1. Monthly trend: select vaccines/doses, Year = 2023": "72 values, first [667752], last [554702.86], total 43267478, code f1e3534990",
+ "1. Monthly trend: select vaccines/doses, Year = 2024": "72 values, first [630340], last [633060.04], total 44234256, code 6da1721639",
+ "1. Monthly trend: select vaccines/doses, Year = 2025": "72 values, first [677285.0], last [589778.55], total 32259704, code e9cbe46bc1",
+ "1. Monthly trend: select vaccines/doses, Age group = 12-23 months": "24 values, first [468106], last [506652.24], total 11753860, code 23d615ce56",
+ "1. Monthly trend: select vaccines/doses, Age group = TT (women)": "72 values, first [387554], last [39880.692], total 19563232, code bbfa027b71",
+ "2. Total doses by month (all selected vaccines)": [
+  "bar: 12 values, first [1687395.0], last [1923035.0], total 21068510, code 6aa17aa22b"
+ ],
+ "2. Total doses by month (all selected vaccines), Year = 2023": "12 values, first [1877913], last [1765855], total 21633739, code 9b786d0c50",
+ "2. Total doses by month (all selected vaccines), Year = 2024": "12 values, first [1806671], last [1820073], total 22117128, code bc87c4f71a",
+ "2. Total doses by month (all selected vaccines), Year = 2025": "12 values, first [1867223.0], last [0.0], total 11885154, code 8ecb69a135",
+ "2. Total doses by month (all selected vaccines), Age group = 12-23 months": "12 values, first [468106], last [537881], total 5876930, code 97769c2b05",
+ "2. Total doses by month (all selected vaccines), Age group = TT (women)": "12 values, first [754351], last [843908], total 9781616, code 8dc95f43a6",
+ "3. Share by vaccine (annual total)": [
+  "pie: 15 values, first [7386498.0], last [6272732.0], total 1.0195104e+08, code 164b1eabc2"
+ ],
+ "3. Share by vaccine (annual total), Year = 2023": "15 values, first [7782356], last [6420547], total 1.0138984e+08, code 69343496d7",
+ "3. Share by vaccine (annual total), Year = 2024": "15 values, first [7669663], last [6902569], total 1.0332178e+08, code f1bbab90bf",
+ "3. Share by vaccine (annual total), Year = 2025": "16 values, first [4034969.0], last [4071485.0], total 60863991, code 5f2dc636ca",
+ "3. Share by vaccine (annual total), Age group = 12-23 months": "1 values, first [5876930], last [5876930], total 5876930, code 599043b6d5",
+ "3. Share by vaccine (annual total), Age group = TT (women)": "10 values, first [4952716], last [12859], total 10315497, code 37b3159891",
+ "4. Vaccine by month": [
+  "heatmap 0: 180 values, first [602668.0], last [570375.0], total 1.0195104e+08, code 0be03f6d6d"
+ ],
+ "4. Vaccine by month, Year = 2023": "180 values, first [667752], last [505039], total 1.0138984e+08, code 105eaa033e",
+ "4. Vaccine by month, Year = 2024": "180 values, first [630340], last [517647], total 1.0332178e+08, code 739b11bd18",
+ "4. Vaccine by month, Year = 2025": "192 values, first [677285.0], last [728933.0], total 60863991, code 1ead527299",
+ "4. Vaccine by month, Age group = 12-23 months": "12 values, first [468106], last [537881], total 5876930, code 9d5cfb3191",
+ "4. Vaccine by month, Age group = TT (women)": "120 values, first [387554], last [1679], total 10315497, code 5d6fbca97c",
+ "5. Top vaccine through the year": [
+  "bar: 12 values, first [97.9], last [108.6], total 1200.1, code a49e0a4d78"
+ ],
+ "5. Top vaccine through the year, Year = 2023": "12 values, first [103.0], last [95.1], total 1200.1, code a3188c91fd",
+ "5. Top vaccine through the year, Year = 2024": "12 values, first [98.6], last [101.3], total 1199.9, code 7a089bb6bd",
+ "5. Top vaccine through the year, Year = 2025": "12 values, first [97.6], last [99.0], total 699.9, code 3174452b9d",
+ "5. Top vaccine through the year, Age group = 12-23 months": "12 values, first [95.6], last [109.8], total 1200.1, code d8bbd6aa9f",
+ "5. Top vaccine through the year, Age group = TT (women)": "12 values, first [93.9], last [102.5], total 1200.1, code c938394a4a",
+ "6. Ranking: total doses by vaccine": [
+  "bar: 15 values, first [7386498.0], last [6272732.0], total 1.0195104e+08, code 7d58c51b4f"
+ ],
+ "6. Ranking: total doses by vaccine, Year = 2023": "15 values, first [7782356], last [6420547], total 1.0138984e+08, code 06f470fbe4",
+ "6. Ranking: total doses by vaccine, Year = 2024": "15 values, first [7669663], last [5587324], total 1.0332178e+08, code 8fef8dbec6",
+ "6. Ranking: total doses by vaccine, Year = 2025": "16 values, first [4242007.0], last [111669.0], total 60863991, code 00fef0bc6b",
+ "6. Ranking: total doses by vaccine, Age group = 12-23 months": "1 values, first [5876930], last [5876930], total 5876930, code 89bae48209",
+ "6. Ranking: total doses by vaccine, Age group = TT (women)": "10 values, first [4952716], last [12859], total 10315497, code 45d4ffe4f2",
+ "7. Cumulative doses through the year (top vaccine)": [
+  "scatter: 12 values, first [602668], last [7386498], total 47323019, code 4faade4998"
+ ],
+ "7. Cumulative doses through the year (top vaccine), Year = 2023": "12 values, first [667752], last [7782356], total 49877974, code c692e9d798",
+ "7. Cumulative doses through the year (top vaccine), Year = 2024": "12 values, first [630340], last [7669663], total 49147156, code 7fc59327a9",
+ "7. Cumulative doses through the year (top vaccine), Year = 2025": "12 values, first [591740.0], last [4242007.0], total 17324233, code f72f583ff0",
+ "7. Cumulative doses through the year (top vaccine), Age group = 12-23 months": "12 values, first [468106], last [5876930], total 37760435, code 28d5435505",
+ "7. Cumulative doses through the year (top vaccine), Age group = TT (women)": "12 values, first [387554], last [4952716], total 32226968, code d069fb3574",
+ "8. Vaccines that change most from month to month": [
+  "bar: 8 values, first [103385.66], last [46335.794], total 632184.71, code d414b74be6"
+ ],
+ "8. Vaccines that change most from month to month, Year = 2023": "8 values, first [86714.412], last [66227.156], total 594901.28, code b67a11beb9",
+ "8. Vaccines that change most from month to month, Year = 2024": "8 values, first [213113.14], last [39272.848], total 625877.75, code 239c727aa3",
+ "8. Vaccines that change most from month to month, Year = 2025": "8 values, first [101958.61], last [54212.726], total 569364.81, code 4cf7aaca88",
+ "8. Vaccines that change most from month to month, Age group = 12-23 months": "1 values, first [33656.16], last [33656.16], total 33656.16, code bdfd1055d7",
+ "8. Vaccines that change most from month to month, Age group = TT (women)": "8 values, first [28143.477], last [2125.499], total 82527.811, code 04d5ad1bf4",
+ "9. Highest and lowest month (top vaccine)": [
+  "bar: 2 values, first [533590], last [672536], total 1206126, code ba55bf0424"
+ ],
+ "9. Highest and lowest month (top vaccine), Year = 2023": "2 values, first [558392], last [750071], total 1308463, code 9750d14146",
+ "9. Highest and lowest month (top vaccine), Year = 2024": "2 values, first [578087], last [709624], total 1287711, code 1ddad4bb0a",
+ "9. Highest and lowest month (top vaccine), Year = 2025": "2 values, first [551248.0], last [752213.0], total 1303461, code 6bebc190e2",
+ "9. Highest and lowest month (top vaccine), Age group = 12-23 months": "2 values, first [445024], last [542545], total 987569, code 543a7edf57",
+ "9. Highest and lowest month (top vaccine), Age group = TT (women)": "2 values, first [344283], last [452920], total 797203, code 43290ca14c",
+ "10. Full data table": [
+  "table 12 by 16: 192 values, first [602668], last [570375], total 1.0195104e+08, code 45d25e49db"
+ ],
+ "10. Full data table, Year = 2023": "192 values, first [667752], last [505039], total 1.0138984e+08, code e0ed42521d",
+ "10. Full data table, Year = 2024": "192 values, first [630340], last [517647], total 1.0332178e+08, code 138a8ee1be",
+ "10. Full data table, Year = 2025": "204 values, first [677285.0], last [728933.0], total 60863991, code 550445aaa2",
+ "10. Full data table, Age group = 12-23 months": "192 values, first [468106], last [537881], total 5876930, code f043e6514a",
+ "10. Full data table, Age group = TT (women)": "192 values, first [387554], last [1679], total 10315497, code 1aa8df4d69"
+}

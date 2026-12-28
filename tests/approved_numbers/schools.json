@@ -1,0 +1,69 @@
+{
+ "key numbers": {
+  "Enrolment": "35,983k",
+  "Teachers": "440k",
+  "Student:Teacher ratio": "81.8",
+  "Female teachers": "52.0%",
+  "Enrolment growth": "+56.1%"
+ },
+ "1. Enrolment over time": [
+  "scatter: 20 values, first [23051.0], last [35982.728], total 613999.26, code fcafcf7168",
+  "scatter Trend: 20 values, first [23830.328], last [37569.597], total 613999.26, code 1417925b7b"
+ ],
+ "1. Enrolment over time, Education level = Middle Schools": "40 values, first [4612.0], last [9284.6747], total 273642.77, code aced87166f",
+ "1. Enrolment over time, Education level = High Schools": "40 values, first [1936.0], last [4750.2984], total 133099.23, code ce3746d07e",
+ "1. Enrolment over time, Education level = Secondary  Schools": "40 values, first [2074.0], last [5054.2534], total 142198.58, code f65e64363b",
+ "2. Teachers over time": [
+  "scatter: 20 values, first [450.1], last [439.735], total 9175.209, code 863a0d2b35",
+  "scatter Trend: 20 values, first [439.6799], last [477.841], total 9175.209, code 41332bdb97"
+ ],
+ "2. Teachers over time, Education level = Middle Schools": "40 values, first [246.7], last [482.63961], total 15282.168, code 29488e8f64",
+ "2. Teachers over time, Education level = High Schools": "40 values, first [282.1], last [682.59289], total 20658.746, code 16c501b8e5",
+ "2. Teachers over time, Education level = Secondary  Schools": "40 values, first [290.8], last [695.89416], total 21095.772, code a14b8ccae9",
+ "3. Number of institutions over time": [
+  "scatter: 20 values, first [157.16], last [158.713], total 3273.695, code 3071b18fab",
+  "scatter Trend: 20 values, first [154.85634], last [172.51316], total 3273.695, code b26dfa9d19"
+ ],
+ "3. Number of institutions over time, Education level = Middle Schools": "40 values, first [30.4], last [49.8314], total 1744.854, code e90ca708a5",
+ "3. Number of institutions over time, Education level = High Schools": "40 values, first [16.6], last [39.094543], total 1185.766, code 729fa9bd36",
+ "3. Number of institutions over time, Education level = Secondary  Schools": "40 values, first [17.2], last [40.290971], total 1220.228, code 913a48e13f",
+ "4. Students per teacher": [
+  "scatter: 20 values, first [51.213064], last [81.82821], total 1336.2973, code d4c99ba02b",
+  "scatter Trend: 20 values, first [54.631237], last [78.998493], total 1336.2973, code 62069bbf46"
+ ],
+ "4. Students per teacher, Education level = Middle Schools": "40 values, first [18.694771], last [19.392247], total 713.36594, code bce495433b",
+ "4. Students per teacher, Education level = High Schools": "40 values, first [6.8628146], last [7.0915496], total 255.65484, code 99567fd2a4",
+ "4. Students per teacher, Education level = Secondary  Schools": "40 values, first [7.1320495], last [7.3953475], total 267.5308, code bc6f70a2f3",
+ "5. Female teacher share over time (%)": [
+  "scatter: 20 values, first [45.878694], last [52.012235], total 1015.1305, code 34d7e66f91",
+  "scatter Trend: 20 values, first [45.020648], last [56.492403], total 1015.1305, code 86a2b1d4c7"
+ ],
+ "5. Female teacher share over time (%), Education level = Middle Schools": "40 values, first [61.41062], last [72.873181], total 2720.6873, code 03d4f68eea",
+ "5. Female teacher share over time (%), Education level = High Schools": "40 values, first [49.135058], last [65.590469], total 2300.8088, code 248d887aab",
+ "5. Female teacher share over time (%), Education level = Secondary  Schools": "40 values, first [48.314993], last [64.747747], total 2270.916, code 117a997526",
+ "6. Enrolment growth rate (yearly %)": [
+  "bar: 20 values, first [11.322719], last [-1.1043183], total 45.939974, code deac624a65"
+ ],
+ "6. Enrolment growth rate (yearly %), Education level = Middle Schools": "20 values, first [15.394623], last [14.695667], total 88.722953, code 4140e4cc2b",
+ "6. Enrolment growth rate (yearly %), Education level = High Schools": "20 values, first [13.016529], last [3.7512481], total 96.23866, code 3438d14b90",
+ "6. Enrolment growth rate (yearly %), Education level = Secondary  Schools": "20 values, first [14.271938], last [3.8637473], total 95.759276, code 01a5f2de75",
+ "7. Enrolment comparison across all levels: latest year": [
+  "bar: 4 values, first [35982.728], last [4892.0], total 56914.664, code 6626fbd4d5"
+ ],
+ "8. Enrolment share across levels (latest year)": [
+  "pie: 4 values, first [35982.728], last [5221.0], total 56914.664, code b1ca2fa054"
+ ],
+ "9. Enrolment and teacher growth (first year = 100)": [
+  "scatter Enrolment: 20 values, first [100.0], last [156.10051], total 2663.6556, code 0066013ecd",
+  "scatter Teachers: 20 values, first [100.0], last [97.697178], total 2038.4823, code 40a7106472"
+ ],
+ "9. Enrolment and teacher growth (first year = 100), Education level = Middle Schools": "40 values, first [100.0], last [176.1212], total 6063.9571, code 494603146f",
+ "9. Enrolment and teacher growth (first year = 100), Education level = High Schools": "40 values, first [100.0], last [275.1861], total 7099.08, code 25d85e29de",
+ "9. Enrolment and teacher growth (first year = 100), Education level = Secondary  Schools": "40 values, first [100.0], last [271.83631], total 7055.3198, code 6f0a44cfe9",
+ "10. Full data table": [
+  "table 220 by 5: 1100 values, first [157.16], last [52.012235], total 912003.66, code efad103503"
+ ],
+ "10. Full data table, Education level = Middle Schools": "1100 values, first [30.4], last [69.147577], total 216448.28, code 7a546e6f95",
+ "10. Full data table, Education level = High Schools": "1100 values, first [16.6], last [65.28404], total 116826.3, code 2626ec592a",
+ "10. Full data table, Education level = Secondary  Schools": "1100 values, first [17.2], last [64.478178], total 122639.33, code 8eb66f62a7"
+}

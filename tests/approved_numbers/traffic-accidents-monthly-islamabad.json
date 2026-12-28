@@ -1,0 +1,103 @@
+{
+ "key numbers": {
+  "Total accidents": "235",
+  "Fatal": "111",
+  "Killed": "125",
+  "Injured": "157",
+  "Average fatality rate": "52.9%"
+ },
+ "1. Total accidents by month": [
+  "scatter: 12 values, first [24], last [27], total 235, code 53d051111f",
+  "scatter Trend: 12 values, first [21.064103], last [18.102564], total 235, code 8496841171"
+ ],
+ "1. Total accidents by month, Year = 2023": "24 values, first [19], last [19.910256], total 452, code afc335716f",
+ "1. Total accidents by month, Year = 2024": "24 values, first [30], last [24.012821], total 646, code 4332b75bd2",
+ "1. Total accidents by month, Year = 2025": "12 values, first [30], last [18.952381], total 284, code cbdf603527",
+ "1. Total accidents by month, Region = Sindh": "24 values, first [55], last [63.961538], total 1470, code 92169c4afd",
+ "1. Total accidents by month, Region = KP": "24 values, first [238], last [310.24359], total 7426, code 778576eb0d",
+ "1. Total accidents by month, Region = Pakistan": "24 values, first [702], last [785.73077], total 18744, code edf9ecc896",
+ "2. Fatal vs Non-fatal by month": [
+  "bar Fatal: 12 values, first [11], last [17], total 111, code 2727b39d68",
+  "bar Non-Fatal: 12 values, first [13], last [10], total 126, code 36b9ae5a0f"
+ ],
+ "2. Fatal vs Non-fatal by month, Year = 2023": "24 values, first [12], last [15], total 226, code e91aba7d44",
+ "2. Fatal vs Non-fatal by month, Year = 2024": "24 values, first [11], last [25], total 323, code 81ed68bdff",
+ "2. Fatal vs Non-fatal by month, Year = 2025": "12 values, first [15.0], last [10.0], total 142, code 4a904656cd",
+ "2. Fatal vs Non-fatal by month, Region = Sindh": "24 values, first [38], last [27], total 735, code f5fa757711",
+ "2. Fatal vs Non-fatal by month, Region = KP": "24 values, first [58], last [232], total 3713, code ae552c0272",
+ "2. Fatal vs Non-fatal by month, Region = Pakistan": "24 values, first [326], last [456], total 9374, code 9946d3fcaa",
+ "3. Killed vs Injured by month": [
+  "bar Killed: 12 values, first [12], last [18], total 125, code dccb25f4e8",
+  "bar Injured: 12 values, first [8], last [8], total 157, code 05644f05f9"
+ ],
+ "3. Killed vs Injured by month, Year = 2023": "24 values, first [12], last [11], total 238, code ecd0d767f6",
+ "3. Killed vs Injured by month, Year = 2024": "24 values, first [13], last [17], total 343, code 81d71c0c38",
+ "3. Killed vs Injured by month, Year = 2025": "12 values, first [15.0], last [16.0], total 163, code 63ff84ef98",
+ "3. Killed vs Injured by month, Region = Sindh": "24 values, first [42], last [32], total 1125, code efa7b26946",
+ "3. Killed vs Injured by month, Region = KP": "24 values, first [73], last [400], total 5906, code 073c64d439",
+ "3. Killed vs Injured by month, Region = Pakistan": "24 values, first [388], last [972], total 16510, code 655e20b56d",
+ "4. Fatality rate trend (%)": [
+  "scatter: 12 values, first [50.0], last [66.7], total 634.3, code e1a7d63bf1",
+  "scatter Trend: 12 values, first [47.321795], last [58.394872], total 634.3, code 447485ae4a"
+ ],
+ "4. Fatality rate trend (%), Year = 2023": "24 values, first [63.2], last [52.246154], total 1183.2, code fd9d2d7958",
+ "4. Fatality rate trend (%), Year = 2024": "24 values, first [43.3], last [34.725641], total 1010.6, code 8f1b61e122",
+ "4. Fatality rate trend (%), Year = 2025": "12 values, first [50.0], last [67.152381], total 746, code aae9f7d7a8",
+ "4. Fatality rate trend (%), Region = Sindh": "24 values, first [76.4], last [88.165385], total 1987.8, code adbcb65082",
+ "4. Fatality rate trend (%), Region = KP": "24 values, first [30.7], last [29.1], total 687.6, code 0ccfbf19c1",
+ "4. Fatality rate trend (%), Region = Pakistan": "24 values, first [55.3], last [55.055128], total 1288.6, code a36f2c63df",
+ "5. Compare all regions: total accidents": [
+  "scatter Islamabad: 12 values, first [24], last [27], total 235, code 53d051111f",
+  "scatter Punjab: 12 values, first [345], last [419], total 4284, code ec9f81f765",
+  "scatter Sindh: 12 values, first [55], last [59], total 735, code 32cc9081f6",
+  "scatter KP: 12 values, first [238], last [310], total 3713, code 2cccd265e9",
+  "scatter Balochistan: 12 values, first [40], last [21], total 405, code c60ab46b4f",
+  "scatter Pakistan: 12 values, first [702], last [836], total 9372, code b9251cf5a8"
+ ],
+ "5. Compare all regions: total accidents, Year = 2023": "72 values, first [19], last [878], total 19068, code 5dff672caa",
+ "5. Compare all regions: total accidents, Year = 2024": "72 values, first [30], last [936], total 20060, code 89c91b12fc",
+ "5. Compare all regions: total accidents, Year = 2025": "0 values, first [], last [], total 0, code a683096011",
+ "6. Vehicles involved by month": [
+  "bar: 12 values, first [24], last [27], total 258, code f34d66b095"
+ ],
+ "6. Vehicles involved by month, Year = 2023": "12 values, first [19], last [25], total 226, code e72dec15dd",
+ "6. Vehicles involved by month, Year = 2024": "12 values, first [30], last [34], total 341, code 228da4e504",
+ "6. Vehicles involved by month, Year = 2025": "6 values, first [30.0], last [20.0], total 142, code b3662d7d93",
+ "6. Vehicles involved by month, Region = Sindh": "12 values, first [63], last [71], total 854, code 108c27f8d6",
+ "6. Vehicles involved by month, Region = KP": "12 values, first [310], last [430], total 5234, code af210e2358",
+ "6. Vehicles involved by month, Region = Pakistan": "12 values, first [1038], last [1300], total 13971, code be1695a0db",
+ "7. Share of annual accidents by month": [
+  "pie: 12 values, first [24], last [27], total 235, code 53d051111f"
+ ],
+ "7. Share of annual accidents by month, Year = 2023": "12 values, first [19], last [25], total 226, code 97e21cc0af",
+ "7. Share of annual accidents by month, Year = 2024": "12 values, first [30], last [34], total 323, code c8649bf734",
+ "7. Share of annual accidents by month, Year = 2025": "6 values, first [30], last [20], total 142, code 36b7efeccf",
+ "7. Share of annual accidents by month, Region = Sindh": "12 values, first [55], last [59], total 735, code f1c90a7d83",
+ "7. Share of annual accidents by month, Region = KP": "12 values, first [238], last [310], total 3713, code 7d1cc1a03a",
+ "7. Share of annual accidents by month, Region = Pakistan": "12 values, first [702], last [836], total 9372, code 55bd3221d0",
+ "8. Region ranking: total accidents (annual)": [
+  "bar: 6 values, first [9372], last [235], total 18744, code 286b80dfa2"
+ ],
+ "8. Region ranking: total accidents (annual), Year = 2023": "6 values, first [9534], last [226], total 19068, code ca94cab8a8",
+ "8. Region ranking: total accidents (annual), Year = 2024": "6 values, first [10030], last [323], total 20060, code 35fbf928fd",
+ "8. Region ranking: total accidents (annual), Year = 2025": "6 values, first [5795], last [142], total 11590, code 14a4f2fd9a",
+ "9. People injured per accident": [
+  "scatter: 12 values, first [0.33], last [0.3], total 7.75, code 91a94d8e04",
+  "scatter Trend: 12 values, first [0.80064103], last [0.49102564], total 7.75, code eee055d8ca"
+ ],
+ "9. People injured per accident, Year = 2023": "24 values, first [0.42], last [0.62089744], total 12.52, code 5312b65bc8",
+ "9. People injured per accident, Year = 2024": "24 values, first [0.87], last [0.67564103], total 15.8, code 6e675f4400",
+ "9. People injured per accident, Year = 2025": "12 values, first [0.37], last [0.73238095], total 6.38, code 6883c875e0",
+ "9. People injured per accident, Region = Sindh": "24 values, first [0.89], last [0.59564103], total 16.52, code 136c09aa1b",
+ "9. People injured per accident, Region = KP": "24 values, first [1.16], last [1.3689744], total 31.12, code 72f3c5648a",
+ "9. People injured per accident, Region = Pakistan": "24 values, first [1.28], last [1.1766667], total 29.26, code f53546642e",
+ "10. Full data table": [
+  "table 12 by 9: 108 values, first [24], last [0.3], total 1654.05, code 40431cf8b9"
+ ],
+ "10. Full data table, Year = 2023": "108 values, first [19], last [0.44], total 1513.86, code 303aa371f0",
+ "10. Full data table, Year = 2024": "108 values, first [30], last [0.5], total 1843.2, code 306404a8ad",
+ "10. Full data table, Year = 2025": "54 values, first [30], last [0.8], total 965.19, code dfb986e083",
+ "10. Full data table, Region = Sindh": "108 values, first [55], last [0.54], total 4451.16, code 0e4237a217",
+ "10. Full data table, Region = KP": "108 values, first [238], last [1.29], total 18925.36, code bacd28dca1",
+ "10. Full data table, Region = Pakistan": "108 values, first [702], last [1.16], total 49885.93, code 19fc7b5553"
+}

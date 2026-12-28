@@ -1,0 +1,85 @@
+{
+ "key numbers": {
+  "Highest-crime region": "Punjab",
+  "Lowest-crime region": "Railways",
+  "Most reported offence": "Miscellaneous"
+ },
+ "1. Total crimes by province/region": [
+  "bar Punjab: 1 values, first [1120291], last [1120291], total 1120291, code f4ce51845e",
+  "bar KP: 1 values, first [216872], last [216872], total 216872, code 1078c66a85",
+  "bar Sindh: 1 values, first [118169], last [118169], total 118169, code e57e93f974",
+  "bar Islamabad: 1 values, first [24573], last [24573], total 24573, code 1ebbefe9b3",
+  "bar Balochistan: 1 values, first [13753], last [13753], total 13753, code 189cb1f1a1",
+  "bar AJK: 1 values, first [9871], last [9871], total 9871, code af90a344fb",
+  "bar G.B: 1 values, first [3916], last [3916], total 3916, code 810b0860c2",
+  "bar Railways: 1 values, first [3793], last [3793], total 3793, code a266853fa6"
+ ],
+ "1. Total crimes by province/region, Year = 2023": "8 values, first [1095314], last [2347], total 1467205, code 25893aa7b8",
+ "1. Total crimes by province/region, Year = 2022": "8 values, first [759816], last [2203], total 1119817, code e63ce878bc",
+ "2. Share of national total by province": [
+  "pie: 8 values, first [1120291], last [3793], total 1511238, code 7827574783"
+ ],
+ "2. Share of national total by province, Year = 2023": "8 values, first [1095314], last [2347], total 1467205, code cf12e3d12a",
+ "2. Share of national total by province, Year = 2022": "8 values, first [759816], last [2203], total 1119817, code 894a89b1e7",
+ "3. Crime type by province": [
+  "bar Punjab: 10 values, first [4908], last [601149], total 1120291, code 71d4943877",
+  "bar Sindh: 10 values, first [1826], last [74913], total 118169, code c41db075f7",
+  "bar KP: 10 values, first [3444], last [203219], total 216872, code 8390a76e13",
+  "bar Balochistan: 10 values, first [528], last [8913], total 13753, code c4b1731934",
+  "bar Islamabad: 10 values, first [155], last [14634], total 24573, code 8aacbe5fbd",
+  "bar Railways: 10 values, first [16], last [2941], total 3793, code 78010ff455",
+  "bar G.B: 10 values, first [122], last [2321], total 3916, code d7aeecf33b",
+  "bar AJK: 10 values, first [75], last [8043], total 9871, code 975903a455"
+ ],
+ "3. Crime type by province, Year = 2023": "80 values, first [4797], last [8203], total 1467205, code b1e42b149d",
+ "3. Crime type by province, Year = 2022": "80 values, first [4456], last [7323], total 1119817, code b881167915",
+ "4. Share of each offence by province": [
+  "bar Murder: 8 values, first [0.43810046], last [0.75980144], total 12.338369, code cbc1e810e4",
+  "bar Attempt to Murder: 8 values, first [0.82112594], last [1.9248303], total 17.346245, code ec486f7aaa",
+  "bar Kidnapping /Abduction: 8 values, first [2.5620129], last [3.7483538], total 16.899766, code e4f64b62be",
+  "bar Dacocity: 8 values, first [0.048915862], last [0.020261372], total 1.8223107, code 956edd1796",
+  "bar Robbery: 8 values, first [5.8059022], last [0.95228447], total 23.292074, code 8a3322681f",
+  "bar Burglary: 8 values, first [3.0471547], last [3.8192686], total 23.281805, code 68f57291be",
+  "bar Cattle Theft: 8 values, first [2.052681], last [0.78006281], total 5.8889006, code af860168a5",
+  "bar M.V. Theft/ Snatching: 8 values, first [8.9471396], last [4.3764563], total 73.996975, code 46274f5839",
+  "bar Other Theft: 8 values, first [22.616892], last [2.1375747], total 71.724913, code e116a8270d",
+  "bar Miscellaneous: 8 values, first [53.660076], last [81.481106], total 553.40864, code 727a2b31bf"
+ ],
+ "4. Share of each offence by province, Year = 2023": "80 values, first [0.4379566], last [82.50855], total 800, code 2c580ef021",
+ "4. Share of each offence by province, Year = 2022": "80 values, first [0.58645777], last [82.484794], total 800, code cd4fc20c17",
+ "5. Offence type by province": [
+  "heatmap 0: 80 values, first [4908], last [8043], total 1511238, code f9f9878bf5"
+ ],
+ "5. Offence type by province, Year = 2023": "80 values, first [4797], last [8203], total 1467205, code 4c96ffc9fc",
+ "5. Offence type by province, Year = 2022": "80 values, first [4456], last [7323], total 1119817, code 9f73b00fdb",
+ "6. Top offence per province": [
+  "table 8 by 2: 16 values, first [], last [], total 0, code 6b2b096919"
+ ],
+ "6. Top offence per province, Year = 2023": "16 values, first [], last [], total 0, code 346cf785c2",
+ "6. Top offence per province, Year = 2022": "16 values, first [], last [], total 0, code 346cf785c2",
+ "7. Punjab vs Sindh: direct comparison": [
+  "bar Punjab: 10 values, first [4908], last [601149], total 1120291, code 71d4943877",
+  "bar Sindh: 10 values, first [1826], last [74913], total 118169, code c41db075f7"
+ ],
+ "7. Punjab vs Sindh: direct comparison, Year = 2023": "20 values, first [4797], last [71176], total 1208564, code 174181c761",
+ "7. Punjab vs Sindh: direct comparison, Year = 2022": "20 values, first [4456], last [70006], total 879315, code 2a4331145b",
+ "8. Offences within each province": [
+  "treemap: 85 values, first [4908.0], last [9871.0], total 3022476, code 887796cca4"
+ ],
+ "8. Offences within each province, Year = 2023": "87 values, first [4797.0], last [9942.0], total 2934410, code ca6fcd4753",
+ "8. Offences within each province, Year = 2022": "85 values, first [4456.0], last [8878.0], total 2239634, code f2813417bf",
+ "9. Offence type ranking (national total)": [
+  "bar: 10 values, first [916133], last [1345], total 1511238, code 177aca13e5"
+ ],
+ "9. Offence type ranking (national total), Year = 2023": "10 values, first [863130], last [1653], total 1467205, code d981ecd242",
+ "9. Offence type ranking (national total), Year = 2022": "10 values, first [734014], last [1417], total 1119817, code 6819bbb3b4",
+ "10. Islamabad, GB, AJK and Railways compared": [
+  "bar Islamabad: 10 values, first [155], last [14634], total 24573, code 8aacbe5fbd",
+  "bar Railways: 10 values, first [16], last [2941], total 3793, code 78010ff455",
+  "bar G.B: 10 values, first [122], last [2321], total 3916, code d7aeecf33b",
+  "bar AJK: 10 values, first [75], last [8043], total 9871, code 975903a455",
+  "table 10 by 10: 100 values, first [4908], last [916133], total 3022476, code d9ab38dd9a"
+ ],
+ "10. Islamabad, GB, AJK and Railways compared, Year = 2023": "140 values, first [172], last [863130], total 2975510, code 10f1faebc9",
+ "10. Islamabad, GB, AJK and Railways compared, Year = 2022": "140 values, first [159], last [734014], total 2275327, code a6f4147906"
+}

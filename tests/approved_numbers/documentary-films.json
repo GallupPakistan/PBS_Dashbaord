@@ -1,0 +1,42 @@
+{
+ "key numbers": {
+  "Films produced": "28",
+  "Films released": "28",
+  "Release rate": "100%",
+  "Growth since first year": "+300.0%",
+  "Total produced": "152"
+ },
+ "1. Films produced over time": [
+  "scatter: 14 values, first [7], last [28], total 152, code dc26b0c25b",
+  "scatter Trend: 14 values, first [1.0857143], last [20.628571], total 152, code 38f6bef2e7"
+ ],
+ "2. Produced vs Released": [
+  "bar Federal Produced: 14 values, first [7], last [28], total 152, code dc26b0c25b",
+  "bar Federal Released: 14 values, first [6], last [28], total 147, code 682da633fc"
+ ],
+ "3. Release rate over time (%)": [
+  "scatter: 14 values, first [85.7], last [100.0], total 1333.1, code 16cad26512",
+  "scatter Trend: 14 values, first [89.331429], last [101.11143], total 1333.1, code 7c3e252625"
+ ],
+ "4. Yearly change in production (%)": [
+  "bar: 14 values, first [0.0], last [21.73913], total 757.70085, code c9d002ab4c"
+ ],
+ "5. Cumulative films produced": [
+  "scatter: 14 values, first [7], last [152], total 798, code 078338174e"
+ ],
+ "6. Films produced but not released": [
+  "bar: 14 values, first [1], last [0], total 5, code 22d72fcb28"
+ ],
+ "7. Highest vs lowest production year": [
+  "bar: 2 values, first [28], last [1], total 29, code 909b8d1038"
+ ],
+ "8. Films produced, 3-year average": [
+  "scatter: 14 values, first [6.3333333], last [23.0], total 118.66667, code 32961ce86f"
+ ],
+ "9. Share of total production by year": [
+  "pie: 14 values, first [7], last [28], total 152, code dc26b0c25b"
+ ],
+ "10. Full data table": [
+  "table 14 by 11: 154 values, first [7], last [0], total 1637.1, code f6e84c9ddf"
+ ]
+}

@@ -1,0 +1,85 @@
+{
+ "key numbers": {
+  "Visitors 2024": "2,061,618",
+  "Like-for-like vs 2019": "-30.0%",
+  "Like-for-like peak year": "2019",
+  "Foreign share 2024": "1.82%",
+  "#1 in 2024": "Pakistan Monument Mus…"
+ },
+ "1. Visitors per year, 2015–2024": [
+  "scatter All listed sites: 10 values, first [1973144.0], last [2061618.0], total 21757779, code 4b3457d4cc",
+  "scatter Like-for-like core sites: 10 values, first [1950546.0], last [1990268.0], total 21328466, code 3755d29fa6"
+ ],
+ "2. 2025 so far: Jan–Apr compared with Jan–Apr of earlier years": [
+  "bar: 4 values, first [519536.0], last [655083.0], total 2327855, code 853bbef582"
+ ],
+ "3. Foreign visitors per year": [
+  "bar: 10 values, first [15469.0], last [37445.0], total 214915, code 0bd5a43ef3"
+ ],
+ "4. Which province do visitors go to?": [
+  "bar Punjab: 10 values, first [946639.0], last [876880.0], total 9479944, code 0d2711542c",
+  "bar Sindh: 10 values, first [139328.0], last [274232.0], total 2120007, code 28f201122b",
+  "bar Khyber Pakhtunkhwa: 10 values, first [26872.0], last [84202.0], total 539245, code 76eb397bff",
+  "bar Balochistan: 9 values, first [1124.0], last [1796.0], total 11963, code fc391b7411",
+  "bar Islamabad: 10 values, first [859181.0], last [824508.0], total 9606620, code 73e57afe9b"
+ ],
+ "5. Museums vs heritage sites": [
+  "bar Museums: 10 values, first [1973144.0], last [2061618.0], total 21757779, code 4b3457d4cc",
+  "bar Heritage sites: 10 values, first [2003782.0], last [1381397.0], total 35133434, code 363372f1bf"
+ ],
+ "5. Museums vs heritage sites, Measure = Foreign visits": "20 values, first [15469.0], last [20776.0], total 350149, code ba9d1a5adc",
+ "6. Province view": [
+  "bar: 10 values, first [946639.0], last [876880.0], total 9479944, code 0d2711542c"
+ ],
+ "6. Province view, Province = Balochistan": "10 values, first [1124.0], last [1796.0], total 11963, code d4d5b57689",
+ "6. Province view, Province = Islamabad": "10 values, first [859181.0], last [824508.0], total 9606620, code 284efd43cc",
+ "6. Province view, Province = Sindh": "10 values, first [139328.0], last [274232.0], total 2120007, code 98a03f2839",
+ "7. Top 10: pick any year": [
+  "bar: 10 values, first [62340.0], last [421669.0], total 1832602, code e576a3b2dc"
+ ],
+ "7. Top 10: pick any year, Rank by = Foreign visitors": "10 values, first [988.0], last [7010.0], total 33106, code 4bdd36eb34",
+ "7. Top 10: pick any year, Rank by = National visitors": "10 values, first [61352.0], last [417433.0], total 1804143, code d5e9c4736f",
+ "7. Top 10: pick any year, Year = 2015": "10 values, first [25870.0], last [461466.0], total 1875518, code a7fd52429b",
+ "7. Top 10: pick any year, Year = 2018": "10 values, first [35495.0], last [626562.0], total 2498587, code 250a4139a7",
+ "7. Top 10: pick any year, Year = 2022": "10 values, first [58766.0], last [400939.0], total 1901723, code dc41f5fb3c",
+ "7. Top 10: pick any year, Year = 2025 (Jan–Apr)": "10 values, first [16476.0], last [178058.0], total 635048, code 60b6a58070",
+ "8. Top 10 of every year, side by side": [
+  "table 10 by 11: 110 values, first [], last [], total 0, code 872d817448"
+ ],
+ "8. Top 10 of every year, side by side, Rank by = Foreign visitors": "110 values, first [], last [], total 0, code 5d24d1d3e7",
+ "8. Top 10 of every year, side by side, Rank by = National visitors": "110 values, first [], last [], total 0, code c87e3035da",
+ "9. How the rankings moved (rank in each year)": [
+  "scatter Pakistan Monument Museum: 11 values, first [1], last [2], total 12, code 9bd430d2d6",
+  "scatter Khewra Mines Museum (PMDC): 11 values, first [2], last [3], total 29, code 45c214c6cd",
+  "scatter Lok Virsa Heritage Museum: 11 values, first [3], last [4], total 31, code 27cdac8028",
+  "scatter Lahore Museum: 11 values, first [4], last [5], total 53, code dbb399b3a7",
+  "scatter Taxila Museum: 11 values, first [5], last [1], total 42, code 456837007b",
+  "scatter Pakistan Museum of Natural Hi…: 11 values, first [6], last [7], total 65, code a2253dc817",
+  "scatter Harappa Museum: 11 values, first [7], last [6], total 76, code 158abfa405",
+  "scatter Moenjodaro Museum: 11 values, first [8], last [9], total 104, code c61ee2249a",
+  "scatter Allama Iqbal Museum (Javed Ma…: 11 values, first [9], last [9], total 9, code 4085a9ecc1",
+  "scatter National Museum of Pakistan, …: 11 values, first [10], last [10], total 46, code b9a344bd39",
+  "scatter Quaid-e-Azam House Museum, Ka…: 11 values, first [9], last [11], total 75, code 5a9e3768fb",
+  "scatter Umarkot Museum: 11 values, first [12], last [8], total 84, code c3bf0a9472",
+  "scatter Sindh Provincial Museum, Hyde…: 11 values, first [11], last [10], total 33, code 9afb49cbd8",
+  "scatter Allama Iqbal Library & Museum…: 11 values, first [11], last [10], total 85, code 64308f27e6"
+ ],
+ "9. How the rankings moved (rank in each year), Rank by = Foreign visitors": "165 values, first [1], last [8], total 844, code 039d27588a",
+ "9. How the rankings moved (rank in each year), Rank by = National visitors": "154 values, first [1], last [10], total 745, code 718e793ce0",
+ "10. Biggest risers and fallers between two years": [
+  "bar Down: 8 values, first [-8], last [-1], total -31, code 226ea68530",
+  "bar Up: 13 values, first [0], last [6], total 19, code ff8d2bdfaa"
+ ],
+ "10. Biggest risers and fallers between two years, Rank by = Foreign visitors": "20 values, first [-9], last [7], total -20, code bcb30f3e4e",
+ "10. Biggest risers and fallers between two years, Rank by = National visitors": "21 values, first [-8], last [6], total -12, code 2ac12df337",
+ "10. Biggest risers and fallers between two years, From = 2015": "21 values, first [-8], last [8], total -12, code f4a834d3ca",
+ "10. Biggest risers and fallers between two years, From = 2018": "21 values, first [-10], last [7], total -12, code 750ecf6105",
+ "10. Biggest risers and fallers between two years, From = 2021": "25 values, first [-5], last [7], total 8, code ca75e748a5",
+ "10. Biggest risers and fallers between two years, From = 2024": "0 values, first [], last [], total 0, code a683096011",
+ "10. Biggest risers and fallers between two years, To = 2015": "21 values, first [-6], last [7], total 0, code 5fd19a7aa6",
+ "10. Biggest risers and fallers between two years, To = 2018": "21 values, first [-4], last [5], total 0, code 58aed17bb4",
+ "10. Biggest risers and fallers between two years, To = 2021": "20 values, first [-10], last [5], total -21, code 3cbdafe855",
+ "11. Full data table": [
+  "table 267 by 8: 2136 values, first [2025], last [12], total 49603427, code 4de9695850"
+ ]
+}

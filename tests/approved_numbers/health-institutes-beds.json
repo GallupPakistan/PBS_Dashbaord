@@ -1,0 +1,50 @@
+{
+ "key numbers": {
+  "Institutions": "16,112",
+  "Total beds": "173,971",
+  "Doctors": "319,572",
+  "Beds growth": "+45.5%",
+  "Doctors growth": "+73.0%"
+ },
+ "1. Number of institutions over time": [
+  "scatter: 10 values, first [14101.0], last [16112.0], total 145943, code ec1f4fb71c",
+  "scatter Trend: 10 values, first [13995.036], last [15193.564], total 145943, code 1a250c57ab"
+ ],
+ "2. Total beds over time": [
+  "scatter: 10 values, first [119548.0], last [173971.0], total 1428096, code afa3ea23bb",
+  "scatter Trend: 10 values, first [116910.55], last [168708.65], total 1428096, code c116266b78"
+ ],
+ "3. Medical personnel over time": [
+  "scatter 3. Doctors: 10 values, first [184711.0], last [319572.0], total 2456189, code 1980b2e308",
+  "scatter 4. Dentists: 10 values, first [16652.0], last [39088.0], total 269110, code 4b30c5c579",
+  "scatter 5. Lady Health Visitors: 10 values, first [16448.0], last [29163.0], total 216066, code 18d5571429",
+  "scatter 6. Midwives: 10 values, first [34668.0], last [46801.0], total 418273, code 8e4a99e595",
+  "scatter 7. Nurses: 10 values, first [94766.0], last [138391.0], total 1157226, code 3d1b329fd9"
+ ],
+ "4. Personnel composition: 2024": [
+  "pie: 5 values, first [319572.0], last [138391.0], total 573015, code 5920c1c006"
+ ],
+ "5. Facility type breakdown (selected year)": [
+  "bar: 6 values, first [1934.0], last [905.0], total 16112, code 13917a5fa3"
+ ],
+ "5. Facility type breakdown (selected year), Year = 2021": "6 values, first [1276.0], last [781.0], total 14600, code c91c43bae3",
+ "5. Facility type breakdown (selected year), Year = 2018": "6 values, first [1279.0], last [747.0], total 14351, code d457030f6e",
+ "5. Facility type breakdown (selected year), Year = 2015": "6 values, first [1172.0], last [733.0], total 14101, code 8975f66f87",
+ "6. Beds by facility type (selected year)": [
+  "bar: 6 values, first [154218.0], last [477.0], total 173971, code 057041e3c2"
+ ],
+ "7. Doctors per health institution": [
+  "scatter: 10 values, first [13.1], last [19.8], total 167.8, code e5f128c323",
+  "scatter Trend: 10 values, first [12.934545], last [20.625455], total 167.8, code 982b073b7f"
+ ],
+ "8. Nurses vs Doctors over time": [
+  "bar Doctors: 10 values, first [184711.0], last [319572.0], total 2456189, code 1980b2e308",
+  "bar Nurses: 10 values, first [94766.0], last [138391.0], total 1157226, code 3d1b329fd9"
+ ],
+ "9. Yearly change in beds (%)": [
+  "bar: 10 values, first [4.4107806], last [3.5868459], total 38.889278, code 311e1e53c1"
+ ],
+ "10. Full data table": [
+  "table 19 by 11: 209 values, first [14101.0], last [138391.0], total 7664952, code 5b5edae62a"
+ ]
+}

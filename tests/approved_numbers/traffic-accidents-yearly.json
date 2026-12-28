@@ -1,0 +1,80 @@
+{
+ "key numbers": {
+  "Total accidents": "9,450",
+  "Killed": "6,018",
+  "Injured": "11,293",
+  "Fatality rate": "63.7%",
+  "Change on previous year": "+4.9%"
+ },
+ "1. Total accidents over time": [
+  "scatter: 11 values, first [8359], last [9450], total 105386, code 10a9de09d3",
+  "scatter Trend: 11 values, first [8990.5909], last [10170.5], total 105386, code 287ea5454a"
+ ],
+ "1. Total accidents over time, Region = Sindh": "22 values, first [945], last [777.31818], total 18974, code 720f86d548",
+ "1. Total accidents over time, Region = Khyber Pakhtunkhwa": "22 values, first [3120], last [3834.4091], total 85142, code e4292784ed",
+ "1. Total accidents over time, Region = Islamabad": "22 values, first [256], last [235.86364], total 5144, code a0e6a178c5",
+ "2. Fatal vs Non-fatal accidents": [
+  "bar Fatal: 11 values, first [3500], last [5155], total 46984, code 0cd4b644e7",
+  "bar Non-Fatal: 11 values, first [4859], last [4295], total 58402, code edd3156bdf"
+ ],
+ "2. Fatal vs Non-fatal accidents, Region = Sindh": "22 values, first [613], last [300], total 9487, code 12cbbb63b2",
+ "2. Fatal vs Non-fatal accidents, Region = Khyber Pakhtunkhwa": "22 values, first [877], last [2483], total 42571, code 0b7f77e8d2",
+ "2. Fatal vs Non-fatal accidents, Region = Islamabad": "22 values, first [120], last [159], total 2572, code 603f73c9cf",
+ "3. Killed vs Injured over time": [
+  "scatter Killed: 11 values, first [4348], last [6018], total 57562, code a2f786270f",
+  "scatter Injured: 11 values, first [9777], last [11293], total 131376, code 0abd5138de",
+  "scatter Killed trend: 11 values, first [4444.4091], last [6021.4091], total 57562, code 425170f0a6",
+  "scatter Injured trend: 11 values, first [11310.045], last [12576.5], total 131376, code f1a706b32a"
+ ],
+ "3. Killed vs Injured over time, Region = Sindh": "44 values, first [791], last [581.77273], total 32442, code 7108bec3f5",
+ "3. Killed vs Injured over time, Region = Khyber Pakhtunkhwa": "44 values, first [1033], last [4964.3636], total 138746, code 8ffc141093",
+ "3. Killed vs Injured over time, Region = Islamabad": "44 values, first [132], last [122.90909], total 6318, code 895970232f",
+ "4. People killed per 100 accidents": [
+  "scatter: 11 values, first [52.02], last [63.68], total 599.85, code 3ca56a4f41",
+  "scatter Trend: 11 values, first [49.348182], last [59.715455], total 599.85, code 8c22ae48d0"
+ ],
+ "4. People killed per 100 accidents, Region = Sindh": "22 values, first [83.7], last [77.522727], total 1821.52, code 282531b2d6",
+ "4. People killed per 100 accidents, Region = Khyber Pakhtunkhwa": "22 values, first [33.11], last [29.284091], total 674.94, code a972b2f764",
+ "4. People killed per 100 accidents, Region = Islamabad": "22 values, first [51.56], last [57.004545], total 1260.72, code a35e4fe7a7",
+ "5. Yearly change in accidents (%)": [
+  "bar: 11 values, first [-5.9097978], last [4.8834628], total 16.443177, code da38ce8f8d"
+ ],
+ "5. Yearly change in accidents (%), Region = Sindh": "11 values, first [-6.7724868], last [9.6368715], total -13.458235, code afb176812a",
+ "5. Yearly change in accidents (%), Region = Khyber Pakhtunkhwa": "11 values, first [8.9423077], last [1.2368024], total 13.398667, code c1b4322dea",
+ "5. Yearly change in accidents (%), Region = Islamabad": "11 values, first [-15.625], last [29.646018], total 24.197208, code 75313cc5c2",
+ "6. Vehicles involved over time": [
+  "scatter: 11 values, first [9423], last [13062], total 135017, code 454958b171",
+  "scatter Trend: 11 values, first [9885.1818], last [14663.364], total 135017, code 13f2c680c6"
+ ],
+ "6. Vehicles involved over time, Region = Sindh": "22 values, first [1103], last [894.13636], total 22244, code a999fe44d2",
+ "6. Vehicles involved over time, Region = Khyber Pakhtunkhwa": "22 values, first [3934], last [5454.3182], total 115536, code 68162bde84",
+ "6. Vehicles involved over time, Region = Islamabad": "22 values, first [256], last [242.72727], total 5190, code 3ae49ed99c",
+ "7. People injured per accident": [
+  "scatter: 11 values, first [1.17], last [1.2], total 13.7, code 862ac2ea27",
+  "scatter Trend: 11 values, first [1.2522727], last [1.2386364], total 13.7, code 522f707e45"
+ ],
+ "7. People injured per accident, Region = Sindh": "22 values, first [0.94], last [0.74818182], total 19.26, code f3de56d383",
+ "7. People injured per accident, Region = Khyber Pakhtunkhwa": "22 values, first [1.36], last [1.2918182], total 29.1, code 758837b074",
+ "7. People injured per accident, Region = Islamabad": "22 values, first [0.8], last [0.52818182], total 14.5, code 6d85676a35",
+ "8. Accidents and vehicles involved": [
+  "scatter: 11 values, first [8359], last [9450], total 105386, code 166afdb6f8",
+  "scatter: 11 values, first [8342.676], last [10725.891], total 105386, code 6a862516d3"
+ ],
+ "8. Accidents and vehicles involved, Region = Sindh": "22 values, first [945], last [961.89641], total 18974, code 490ed68051",
+ "8. Accidents and vehicles involved, Region = Khyber Pakhtunkhwa": "22 values, first [3120], last [4353.7247], total 85142, code 817569be2c",
+ "8. Accidents and vehicles involved, Region = Islamabad": "22 values, first [256], last [291.22033], total 5144, code de500f07b2",
+ "9. Total accidents, 3-year average": [
+  "bar Actual: 11 values, first [8359], last [9450], total 105386, code 10a9de09d3",
+  "scatter 3-yr avg: 11 values, first [8441.3333], last [9483.3333], total 87888.333, code 9aeb544086",
+  "scatter Trend: 11 values, first [8990.5909], last [10170.5], total 105386, code 287ea5454a"
+ ],
+ "9. Total accidents, 3-year average, Region = Sindh": "33 values, first [945], last [777.31818], total 26775.333, code 111d894582",
+ "9. Total accidents, 3-year average, Region = Khyber Pakhtunkhwa": "33 values, first [3120], last [3834.4091], total 121157.67, code 64800c5dec",
+ "9. Total accidents, 3-year average, Region = Islamabad": "33 values, first [256], last [235.86364], total 7202.6667, code 7ab094d25d",
+ "10. Full data table": [
+  "table 11 by 10: 110 values, first [8359], last [9483.3333], total 623228.88, code 283b5bdf99"
+ ],
+ "10. Full data table, Region = Sindh": "110 values, first [945], last [751.33333], total 55038.723, code a9eabf43a5",
+ "10. Full data table, Region = Khyber Pakhtunkhwa": "110 values, first [3120], last [3526.3333], total 248650.69, code e851075ad9",
+ "10. Full data table, Region = Islamabad": "110 values, first [256], last [247.66667], total 13594.277, code e3591d12c5"
+}

@@ -1,0 +1,30 @@
+{
+ "key numbers": {
+  "Registered in 2024": "3,056",
+  "Total registered": "39,088",
+  "Female share": "67.5%",
+  "Peak year": "2021",
+  "Growth since 2009": "+278%"
+ },
+ "1. New registrations per year: male vs female": [
+  "bar Males: 16 values, first [252], last [994], total 8489, code fa39709ec3",
+  "bar Females: 16 values, first [557], last [2062], total 21585, code 2f55e68b87"
+ ],
+ "2. Total registered per year": [
+  "scatter Registered: 16 values, first [809.0], last [3056.0], total 30074, code 4e6433326c",
+  "scatter Trend: 16 values, first [616.86765], last [3142.3824], total 30074, code 1c4b0846ab"
+ ],
+ "3. Female share of new registrations (%)": [
+  "bar: 16 values, first [68.9], last [67.5], total 1152.8, code 36e4f47ad4"
+ ],
+ "4. Dentists registered since 1952 (progressive total)": [
+  "bar: 16 values, first [9821], last [39088], total 342600, code c3737f6beb"
+ ],
+ "5. Yearly change in registrations (%)": [
+  "bar Decrease: 4 values, first [-15.2], last [-15.5], total -41.1, code 262bf84702",
+  "bar Increase: 11 values, first [66.3], last [6.3], total 206.2, code 9efe0013ff"
+ ],
+ "6. Full data table": [
+  "table 16 by 7: 112 values, first [2009], last [6.3], total 436329.9, code e3c7de8e66"
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "key numbers": {
+  "Total patients": "68,969",
+  "On treatment (ART)": "61,161",
+  "Share on treatment": "88.7%",
+  "Centres reporting": "72",
+  "Top centre": "Mayo Hospital Lahore"
+ },
+ "1. Top 10 centres by total patients": [
+  "bar: 10 values, first [5304], last [2699], total 36646, code affde1d75f"
+ ],
+ "1. Top 10 centres by total patients, Month = September, 2023": "10 values, first [5823], last [2915], total 38813, code 84d47ad31b",
+ "1. Top 10 centres by total patients, Month = April, 2024": "10 values, first [494.0], last [32.0], total 1408, code f9c2bb758d",
+ "1. Top 10 centres by total patients, Month = December 2024": "10 values, first [505], last [32], total 1528, code 7478050b8b",
+ "2. Patient composition by group": [
+  "pie: 4 values, first [51008], last [1696], total 68969, code 54fe03b1b4"
+ ],
+ "2. Patient composition by group, Month = September, 2023": "4 values, first [57540.0], last [2232.0], total 78126, code 9764ed4946",
+ "2. Patient composition by group, Month = April, 2024": "4 values, first [46867.0], last [2402.0], total 64894, code bfb3e6f106",
+ "2. Patient composition by group, Month = December 2024": "4 values, first [51393], last [2670], total 72647, code 262d66f86f",
+ "3. Share of patients on treatment (top 10)": [
+  "bar: 10 values, first [87.7], last [99.5], total 858.4, code 623a8c81d7"
+ ],
+ "3. Share of patients on treatment (top 10), Month = September, 2023": "10 values, first [89.1], last [98.7], total 861.2, code f13892064a",
+ "3. Share of patients on treatment (top 10), Month = April, 2024": "10 values, first [98.4], last [87.5], total 728.9, code 018f0ce9ff",
+ "3. Share of patients on treatment (top 10), Month = December 2024": "10 values, first [97.6], last [68.8], total 742.7, code b496f532bb",
+ "4. Patients and those on treatment (top 10)": [
+  "bar TOTAL: 10 values, first [5304], last [2699], total 36646, code affde1d75f",
+  "bar TOTAL on ART: 10 values, first [4654], last [2685], total 31153, code d408beab1a"
+ ],
+ "4. Patients and those on treatment (top 10), Month = September, 2023": "20 values, first [5823], last [2876], total 71963, code 16a2772023",
+ "4. Patients and those on treatment (top 10), Month = April, 2024": "20 values, first [494.0], last [28.0], total 2521, code e277f2b45a",
+ "4. Patients and those on treatment (top 10), Month = December 2024": "20 values, first [505], last [22], total 2754, code ba78f03167",
+ "5. Male vs Female patients (top 10)": [
+  "bar Male Total: 10 values, first [4805], last [2207], total 29779, code 0ac5c29881",
+  "bar Female Total: 10 values, first [398], last [304], total 5542, code 8f6a155262"
+ ],
+ "5. Male vs Female patients (top 10), Month = September, 2023": "20 values, first [5247.0], last [324.0], total 37325, code e0aa386ef1",
+ "5. Male vs Female patients (top 10), Month = April, 2024": "20 values, first [348.0], last [703.0], total 7702, code fbdd798f5b",
+ "5. Male vs Female patients (top 10), Month = December 2024": "20 values, first [395], last [279], total 4682, code 735f00b9b5",
+ "6. Trend across months: total patients (national)": [
+  "scatter Total: 24 values, first [68969.0], last [1927.0], total 874554, code efce011052",
+  "scatter On ART: 24 values, first [61161.0], last [1541.0], total 730691, code d7db3c79d6"
+ ],
+ "7. Children & Transgender patients (centres with any)": [
+  "bar Children Total: 10 values, first [0], last [44], total 403, code 34155794c9",
+  "bar Transgender Total: 10 values, first [101], last [144], total 922, code 8e0c548f3c"
+ ],
+ "7. Children & Transgender patients (centres with any), Month = September, 2023": "20 values, first [0.0], last [161.0], total 1488, code d5995a1bb9",
+ "7. Children & Transgender patients (centres with any), Month = April, 2024": "20 values, first [4.0], last [56.0], total 2373, code a0a06c3fed",
+ "7. Children & Transgender patients (centres with any), Month = December 2024": "20 values, first [5], last [38], total 2267, code 2a2e1372e1",
+ "8. Distribution of centre sizes": [
+  "histogram: 0 values, first [], last [], total 0, code 1215d94587"
+ ],
+ "8. Distribution of centre sizes, Month = September, 2023": "0 values, first [], last [], total 0, code 2229f4b8df",
+ "8. Distribution of centre sizes, Month = April, 2024": "0 values, first [], last [], total 0, code a8cc265866",
+ "8. Distribution of centre sizes, Month = December 2024": "0 values, first [], last [], total 0, code b58ce9cfe8",
+ "9. Bottom 10 centres by total patients": [
+  "bar: 10 values, first [2], last [30], total 157, code 774034241c"
+ ],
+ "9. Bottom 10 centres by total patients, Month = September, 2023": "10 values, first [0], last [35], total 112, code 997c2bc6b3",
+ "9. Bottom 10 centres by total patients, Month = April, 2024": "10 values, first [0.0], last [0.0], total 0, code 272d22fc6e",
+ "9. Bottom 10 centres by total patients, Month = December 2024": "10 values, first [0], last [0], total 0, code 4c085598eb",
+ "10. Full data table": [
+  "table 72 by 11: 792 values, first [3264], last [9], total 260260, code fe93c3cb69"
+ ],
+ "10. Full data table, Month = September, 2023": "869 values, first [3458.0], last [35], total 296016, code 9f2d07977b",
+ "10. Full data table, Month = April, 2024": "792 values, first [2687.0], last [0.0], total 109498, code 6d95119d94",
+ "10. Full data table, Month = December 2024": "1001 values, first [2765], last [0], total 126384, code 245960d8e0"
+}

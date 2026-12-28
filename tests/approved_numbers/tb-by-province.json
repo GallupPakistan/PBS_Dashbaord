@@ -1,0 +1,78 @@
+{
+ "key numbers": {
+  "Total TB cases (B+)": "44,645",
+  "Total cases": "101,893",
+  "Average treatment success": "94.3%",
+  "Highest-burden province": "Punjab"
+ },
+ "1. TB cases by province": [
+  "bar: 7 values, first [64014], last [470], total 101893, code df2166f1c9"
+ ],
+ "1. TB cases by province, Year = 2024": "7 values, first [69871], last [810], total 118090, code 09187cb5c7",
+ "1. TB cases by province, Quarter = 2nd Quarter, 2022 Apri to June": "7 values, first [67171], last [589], total 112224, code 7a2bf7f315",
+ "1. TB cases by province, Quarter = 3rd Quarter, 2022 July to Sep": "7 values, first [63054], last [538], total 104442, code 5a49a0906c",
+ "1. TB cases by province, Quarter = 4th Quarter, 2022 Oct to Dec": "7 values, first [63274], last [666], total 106005, code efb99a8e1c",
+ "2. Share of national cases by province": [
+  "pie: 7 values, first [1474], last [20426], total 101893, code af165afa36"
+ ],
+ "2. Share of national cases by province, Year = 2024": "7 values, first [1508], last [28870], total 118090, code ad4a9fa109",
+ "2. Share of national cases by province, Quarter = 2nd Quarter, 2022 Apri to June": "7 values, first [1672], last [23891], total 112224, code ce20ee2eb4",
+ "2. Share of national cases by province, Quarter = 3rd Quarter, 2022 July to Sep": "7 values, first [1569], last [20689], total 104442, code f198aa5856",
+ "2. Share of national cases by province, Quarter = 4th Quarter, 2022 Oct to Dec": "7 values, first [1386], last [23632], total 106005, code 426e23e916",
+ "3. Male vs Female cases by province": [
+  "bar Male: 7 values, first [750], last [10980], total 54430, code 5a0f3b3a91",
+  "bar Female: 7 values, first [724], last [9446], total 47463, code 31dc12d90d"
+ ],
+ "3. Male vs Female cases by province, Year = 2024": "14 values, first [778], last [13896], total 118090, code d01f86b1bb",
+ "3. Male vs Female cases by province, Quarter = 2nd Quarter, 2022 Apri to June": "14 values, first [918], last [10894], total 112224, code 472e35b7d3",
+ "3. Male vs Female cases by province, Quarter = 3rd Quarter, 2022 July to Sep": "14 values, first [848], last [9312], total 104442, code a62c66a2b2",
+ "3. Male vs Female cases by province, Quarter = 4th Quarter, 2022 Oct to Dec": "14 values, first [731], last [10741], total 106005, code cec2b97af0",
+ "4. Treatment success rate by province": [
+  "bar: 7 values, first [96.0], last [94.0], total 660, code 64195c3049"
+ ],
+ "4. Treatment success rate by province, Year = 2024": "7 values, first [75.0], last [63.0], total 603, code b90dd5b7a0",
+ "4. Treatment success rate by province, Quarter = 2nd Quarter, 2022 Apri to June": "7 values, first [96.0], last [96.0], total 669, code f696468b39",
+ "4. Treatment success rate by province, Quarter = 3rd Quarter, 2022 July to Sep": "7 values, first [95.0], last [93.0], total 645, code c3542fd318",
+ "4. Treatment success rate by province, Quarter = 4th Quarter, 2022 Oct to Dec": "7 values, first [96.0], last [95.0], total 657, code 43c47dbf14",
+ "5. TB case detection rate by province": [
+  "bar: 7 values, first [0.81], last [0.28], total 3.53, code 908356fd2b"
+ ],
+ "5. TB case detection rate by province, Year = 2024": "7 values, first [213], last [77], total 1058, code 46cb0b4854",
+ "5. TB case detection rate by province, Quarter = 2nd Quarter, 2022 Apri to June": "7 values, first [219], last [88], total 1064, code 074a8768fb",
+ "5. TB case detection rate by province, Quarter = 3rd Quarter, 2022 July to Sep": "7 values, first [255], last [84], total 1069, code 554d5acc0c",
+ "5. TB case detection rate by province, Quarter = 4th Quarter, 2022 Oct to Dec": "7 values, first [207], last [94], total 1026, code 272fe78bb0",
+ "6. Trend across quarters: national total": [
+  "scatter: 4 values, first [101893], last [106005], total 424564, code d1c9de719b"
+ ],
+ "6. Trend across quarters: national total, Year = 2024": "4 values, first [118090], last [124689], total 497925, code d89c8053df",
+ "7. B+ cases and all TB cases": [
+  "bar TB Cases B+: 7 values, first [728], last [10099], total 44645, code cbb842e04f",
+  "bar Total: 7 values, first [1474], last [20426], total 101893, code af165afa36"
+ ],
+ "7. B+ cases and all TB cases, Year = 2024": "14 values, first [734], last [28870], total 168094, code 9da1800940",
+ "7. B+ cases and all TB cases, Quarter = 2nd Quarter, 2022 Apri to June": "14 values, first [805], last [23891], total 160904, code dbf5680246",
+ "7. B+ cases and all TB cases, Quarter = 3rd Quarter, 2022 July to Sep": "14 values, first [783], last [20689], total 147264, code eb98f133a1",
+ "7. B+ cases and all TB cases, Quarter = 4th Quarter, 2022 Oct to Dec": "14 values, first [671], last [23632], total 149060, code f37eddf8ff",
+ "8. Share of men, women and transgender people": [
+  "bar Male: 7 values, first [50.881954], last [53.755018], total 361.45415, code 480e41bd3b",
+  "bar Female: 7 values, first [49.118046], last [46.244982], total 338.54585, code 7fdf64d4f4"
+ ],
+ "8. Share of men, women and transgender people, Year = 2024": "14 values, first [51.591512], last [48.13301], total 700, code efc382f178",
+ "8. Share of men, women and transgender people, Quarter = 2nd Quarter, 2022 Apri to June": "14 values, first [54.904306], last [45.598761], total 700, code 956fe0964c",
+ "8. Share of men, women and transgender people, Quarter = 3rd Quarter, 2022 July to Sep": "14 values, first [54.047164], last [45.009425], total 700, code 4d98de0015",
+ "8. Share of men, women and transgender people, Quarter = 4th Quarter, 2022 Oct to Dec": "14 values, first [52.741703], last [45.451083], total 700, code f5ea4f7176",
+ "9. TB case notification rate by province": [
+  "bar: 7 values, first [93], last [23], total 360, code 7245b8a618"
+ ],
+ "9. TB case notification rate by province, Year = 2024": "7 values, first [95], last [25], total 395, code 0324ac2872",
+ "9. TB case notification rate by province, Quarter = 2nd Quarter, 2022 Apri to June": "7 values, first [100], last [23], total 394, code 1e9db43636",
+ "9. TB case notification rate by province, Quarter = 3rd Quarter, 2022 July to Sep": "7 values, first [89], last [28], total 360, code c36bf781e6",
+ "9. TB case notification rate by province, Quarter = 4th Quarter, 2022 Oct to Dec": "7 values, first [88], last [24], total 354, code 9e43b739bb",
+ "10. Full data table": [
+  "table 8 by 8: 64 values, first [728], last [0.95], total 497593.73, code 74603e7eee"
+ ],
+ "10. Full data table, Year = 2024": "64 values, first [734], last [0.88], total 575280.91, code 1ca20cebbd",
+ "10. Full data table, Quarter = 2nd Quarter, 2022 Apri to June": "64 values, first [805], last [0.95], total 549179.64, code 7abc6864c5",
+ "10. Full data table, Quarter = 3rd Quarter, 2022 July to Sep": "64 values, first [783], last [0.93], total 506277.38, code efa791398e",
+ "10. Full data table, Quarter = 4th Quarter, 2022 Oct to Dec": "64 values, first [671], last [0.93], total 512897.5, code dbf47179e1"
+}

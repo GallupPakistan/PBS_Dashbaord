@@ -1,0 +1,77 @@
+{
+ "key numbers": {
+  "Total subscribers": "192,779,544",
+  "Market leader": "PMCL (Jazz)",
+  "Growth, January to December": "+1.58%"
+ },
+ "1. Total subscribers by month": [
+  "scatter: 12 values, first [189775108], last [192779544], total 2.319657e+09, code a003c6b0bb",
+  "scatter Trend: 12 values, first [192110000.0], last [194499510.0], total 2.319657e+09, code cc1e80da7a"
+ ],
+ "1. Total subscribers by month, Year = 2023": "24 values, first [192777316], last [188839470.0], total 4.5915451e+09, code cacc7423d7",
+ "1. Total subscribers by month, Year = 2024": "24 values, first [190179006], last [193799090.0], total 4.6199502e+09, code e95929f0b4",
+ "1. Total subscribers by month, Year = 2025": "24 values, first [194508878], last [-17179636.0], total 2.7571005e+09, code e423d2dc6a",
+ "2. Market share by operator (annual total)": [
+  "pie: 5 values, first [896305370], last [19860506], total 2.319657e+09, code 0d81306131"
+ ],
+ "2. Market share by operator (annual total), Year = 2023": "5 values, first [860357249], last [20201224], total 2.2957726e+09, code 632a6733e6",
+ "2. Market share by operator (annual total), Year = 2024": "5 values, first [857550918], last [21914147], total 2.3099751e+09, code d170cb8516",
+ "2. Market share by operator (annual total), Year = 2025": "5 values, first [512796240.0], last [13339376.0], total 1.3785502e+09, code abae27ec6a",
+ "3. Subscribers by operator over time": [
+  "scatter PMCL (Jazz): 12 values, first [73030375], last [73696223], total 8.9630537e+08, code 1dfbb7b5b1",
+  "scatter CM Pak: 12 values, first [42797324], last [45430622], total 5.3158711e+08, code 07a66418dc",
+  "scatter PTML Ufone: 12 values, first [22708890], last [23558141], total 2.7896369e+08, code 98ac592bd2",
+  "scatter Telenor: 12 values, first [49605629], last [48415495], total 5.9294036e+08, code c8aa1cc227",
+  "scatter SCO: 12 values, first [1632890], last [1679063], total 19860506, code d92bb5eabd"
+ ],
+ "3. Subscribers by operator over time, Year = 2023": "60 values, first [73432773], last [1736006], total 2.2957726e+09, code 25183ce187",
+ "3. Subscribers by operator over time, Year = 2024": "60 values, first [70958789], last [1909199], total 2.3099751e+09, code eb1c7f1025",
+ "3. Subscribers by operator over time, Year = 2025": "60 values, first [72040169.0], last [1973981.0], total 1.3785502e+09, code cfda87193b",
+ "4. Operator ranking: December": [
+  "bar: 5 values, first [73696223], last [1679063], total 1.9277954e+08, code 396bf7a0d1"
+ ],
+ "4. Operator ranking: December, Year = 2023": "5 values, first [70614202], last [1736006], total 1.8943934e+08, code fe815c4153",
+ "4. Operator ranking: December, Year = 2024": "5 values, first [71526446], last [1909199], total 1.9330856e+08, code c7cda2595e",
+ "4. Operator ranking: December, Year = 2025": "5 values, first [], last [], total 0, code 8779083c1f",
+ "5. Monthly change (%) (total)": [
+  "bar: 12 values, first [0.97525751], last [-0.39852413], total 1.584532, code 1c49427757"
+ ],
+ "5. Monthly change (%) (total), Year = 2023": "12 values, first [0.55754641], last [0.093250734], total -1.7380891, code 2f419384f2",
+ "5. Monthly change (%) (total), Year = 2024": "12 values, first [0.67240545], last [0.036392901], total 1.6353942, code dc1f7797e5",
+ "5. Monthly change (%) (total), Year = 2025": "12 values, first [0.77549622], last [-100.0], total -98.460686, code b218af9be2",
+ "6. Share of each operator over time": [
+  "scatter PMCL (Jazz): 12 values, first [38.482589], last [38.228238], total 463.66944, code cfbe0078d3",
+  "scatter CM Pak: 12 values, first [22.5516], last [23.566101], total 274.99255, code 0a68c323db",
+  "scatter PTML Ufone: 12 values, first [11.966211], last [12.220249], total 144.31063, code 348869f66e",
+  "scatter Telenor: 12 values, first [26.139165], last [25.114436], total 306.75306, code fda17bf9d7",
+  "scatter SCO: 12 values, first [0.86043424], last [0.87097571], total 10.27432, code 18b36ca749"
+ ],
+ "6. Share of each operator over time, Year = 2023": "60 values, first [38.09202], last [0.91639148], total 1200, code d63f757fc3",
+ "6. Share of each operator over time, Year = 2024": "60 values, first [37.311578], last [0.98764326], total 1200, code 12e01b59c3",
+ "6. Share of each operator over time, Year = 2025": "60 values, first [37.036957], last [0.99940975], total 700, code c4d9625a8d",
+ "7. Growth since January (%) by operator": [
+  "bar: 5 values, first [-2.3991914], last [6.1529501], total 11.232915, code 3e79177b9a"
+ ],
+ "7. Growth since January (%) by operator, Year = 2023": "5 values, first [-7.3862128], last [6.5245729], total 2.8326815, code c99518f37b",
+ "7. Growth since January (%) by operator, Year = 2024": "5 values, first [-2.7879538], last [9.3573562], total 16.642907, code 8d7c91904b",
+ "7. Growth since January (%) by operator, Year = 2025": "5 values, first [], last [], total 0, code 8779083c1f",
+ "8. Operator by month": [
+  "heatmap 0: 60 values, first [73030375], last [1679063], total 2.319657e+09, code e223fdadb1"
+ ],
+ "8. Operator by month, Year = 2023": "60 values, first [73432773], last [1736006], total 2.2957726e+09, code 45ad9d5a04",
+ "8. Operator by month, Year = 2024": "60 values, first [70958789], last [1909199], total 2.3099751e+09, code f1cd9258bc",
+ "8. Operator by month, Year = 2025": "60 values, first [72040169.0], last [1973981.0], total 1.3785502e+09, code 4443dd4ce1",
+ "9. Smallest operator trend": [
+  "scatter: 12 values, first [1632890], last [1679063], total 19860506, code d92bb5eabd",
+  "scatter Trend: 12 values, first [1626821.6], last [1683262.8], total 19860506, code 9efa265a73"
+ ],
+ "9. Smallest operator trend, Year = 2023": "24 values, first [1662745], last [1727628.6], total 40402448, code 1fba32aa69",
+ "9. Smallest operator trend, Year = 2024": "24 values, first [1745835], last [1920243.3], total 43828294, code fbc22e2370",
+ "9. Smallest operator trend, Year = 2025": "24 values, first [1907826.0], last [1917615.5], total 36206878, code b3cca7b505",
+ "10. Full data table": [
+  "table 12 by 7: 84 values, first [189775108], last [1679063], total 4.6393141e+09, code 42db688b29"
+ ],
+ "10. Full data table, Year = 2023": "84 values, first [192777316], last [1736006], total 4.5915451e+09, code 9ac625a2e6",
+ "10. Full data table, Year = 2024": "84 values, first [190179006], last [1909199], total 4.6199502e+09, code 5166c37266",
+ "10. Full data table, Year = 2025": "84 values, first [194508878], last [1973981.0], total 2.7571005e+09, code 4964d1583e"
+}

@@ -1,0 +1,66 @@
+{
+ "key numbers": {
+  "Polio doses": "14,447,465",
+  "Measles doses": "13,422,995",
+  "BCG doses": "7,669,663",
+  "Polio growth": "+50.1%",
+  "Measles growth": "+65.7%"
+ },
+ "1. Core vaccines over time": [
+  "scatter Polio (0+1): 15 values, first [9625667], last [14447465], total 1.7576455e+08, code f676abbc13",
+  "scatter Measles: 15 values, first [8099364], last [13422995], total 1.5528314e+08, code 6719c20cbe",
+  "scatter BCG: 15 values, first [5924868], last [7669663], total 99572973, code 98132866f0",
+  "scatter Polio (0+1) trend: 15 values, first [9211954.6], last [14223319.0], total 1.7576455e+08, code 3075b46ed0",
+  "scatter Measles trend: 15 values, first [7779768.1], last [12924651.0], total 1.5528314e+08, code 50c4b864b1",
+  "scatter BCG trend: 15 values, first [5615314.4], last [7661082.0], total 99572973, code d427497cbd"
+ ],
+ "2. Polio doses (0+1, II, III)": [
+  "scatter Polio (0+1): 15 values, first [9625667], last [14447465], total 1.7576455e+08, code f676abbc13",
+  "scatter Polio II: 15 values, first [5526671], last [6716869], total 88573596, code d8cc3574bb",
+  "scatter Polio III: 15 values, first [5422439], last [6760922], total 86750266, code dc07c2e182",
+  "scatter Polio (0+1) trend: 15 values, first [9211954.6], last [14223319.0], total 1.7576455e+08, code 3075b46ed0",
+  "scatter Polio II trend: 15 values, first [5196856.1], last [6612956.7], total 88573596, code 62cef94352",
+  "scatter Polio III trend: 15 values, first [5016378.0], last [6550324.1], total 86750266, code ff6255fd45"
+ ],
+ "3. Pentavalent doses (I, II, III)": [
+  "scatter Pentavalent I: 15 values, first [5862892], last [7226410], total 92972353, code 697a0267ce",
+  "scatter Pentavalent II: 15 values, first [5555135], last [6682181], total 88117144, code 1fd4bb3349",
+  "scatter Pentavalent III: 15 values, first [5407251], last [6673761], total 86250139, code 642232fe59",
+  "scatter Pentavalent I trend: 15 values, first [5458200.4], last [6938113.3], total 92972353, code 398ef1c368",
+  "scatter Pentavalent II trend: 15 values, first [5180008.0], last [6568944.5], total 88117144, code 3542c52f31",
+  "scatter Pentavalent III trend: 15 values, first [4991775.1], last [6508243.4], total 86250139, code 0f98bb9979"
+ ],
+ "4. Pneumococcal doses (I, II, III)": [
+  "scatter Pneumococcal I: 12 values, first [3588705.0], last [7170436.0], total 73255444, code 925a3b50c8",
+  "scatter Pneumococcal II: 12 values, first [3195337.0], last [6680824.0], total 69628233, code 9da1bdfcff",
+  "scatter Pneumococcal III: 12 values, first [3008389.0], last [6672334.0], total 68044093, code c25fc5cac8",
+  "scatter Pneumococcal I trend: 12 values, first [4782988.1], last [7426252.6], total 73255444, code fa69a3b8a8",
+  "scatter Pneumococcal II trend: 12 values, first [4560860.9], last [7043844.6], total 69628233, code bcab93623b",
+  "scatter Pneumococcal III trend: 12 values, first [4331567.7], last [7009114.4], total 68044093, code f9e74548b7"
+ ],
+ "5. TT (Tetanus Toxoid) doses over time": [
+  "scatter TT I: 15 values, first [5051174], last [5045389], total 74747590, code ef1d5bbdea",
+  "scatter TT II: 15 values, first [4065119], last [4432133], total 62874483, code f94d6730a2",
+  "scatter TT III: 15 values, first [897008], last [464728], total 7607603, code 842dad3a91",
+  "scatter TT I trend: 15 values, first [4995778.9], last [4970566.4], total 74747590, code 37782616de",
+  "scatter TT II trend: 15 values, first [3998220.3], last [4385044.1], total 62874483, code 3623a825ba",
+  "scatter TT III trend: 15 values, first [752161.11], last [262185.96], total 7607603, code 132b0e40b0"
+ ],
+ "6. Vaccine mix: 2024": [
+  "pie: 5 values, first [14447465.0], last [7170436.0], total 49936969, code ef4702b0dd"
+ ],
+ "7. First and third doses compared": [
+  "bar Dose I: 3 values, first [14447465.0], last [7170436.0], total 28844311, code 5b2224bcb4",
+  "bar Dose III: 3 values, first [6760922.0], last [6672334.0], total 20107017, code 25dcce14bc"
+ ],
+ "8. Yearly change in Measles (%)": [
+  "bar: 15 values, first [1.381627], last [8.128176], total 68.321237, code bb34d57a84"
+ ],
+ "9. BCG and measles growth (first year = 100)": [
+  "scatter BCG: 15 values, first [100.0], last [129.44867], total 1680.5939, code f9628a2659",
+  "scatter Measles: 15 values, first [100.0], last [165.729], total 1917.2264, code b96d1e9020"
+ ],
+ "10. Full data table": [
+  "table 15 by 17: 255 values, first [2010], last [6672334.0], total 1.232834e+09, code eb3c26244d"
+ ]
+}

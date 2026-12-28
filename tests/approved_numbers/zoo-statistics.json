@@ -1,0 +1,79 @@
+{
+ "key numbers": {
+  "Total visitors": "162,400",
+  "Total income": "PKR 27,513,621",
+  "Total expenditure": "PKR 22,772,766",
+  "Profit margin": "17.2%",
+  "Animals + birds": "885"
+ },
+ "1. Total visitors over time": [
+  "scatter: 12 values, first [3310001], last [162400], total 19795154, code 45d8133777",
+  "scatter Trend: 12 values, first [3141959.1], last [157233.21], total 19795154, code fe11cf140e"
+ ],
+ "1. Total visitors over time, Zoo = Bahawalpur Zoo": "26 values, first [1338500], last [505496.79], total 19616170, code b812debc35",
+ "1. Total visitors over time, Zoo = Lahore Zoo": "24 values, first [3773554], last [1746905.3], total 72152826, code d6523bb9a8",
+ "1. Total visitors over time, Zoo = Islamabad Zoo": "18 values, first [1637500.0], last [296722.22], total 21715000, code 86ddf2046a",
+ "2. Adult vs Minor visitors": [
+  "bar Adult Visitors: 12 values, first [1103334], last [100000], total 7198926, code 86d186d42f",
+  "bar Minor Visitors: 12 values, first [2206667], last [62400], total 12596228, code f0ff998432"
+ ],
+ "2. Adult vs Minor visitors, Zoo = Bahawalpur Zoo": "26 values, first [982000], last [206697], total 9808085, code 62b0994b41",
+ "2. Adult vs Minor visitors, Zoo = Lahore Zoo": "24 values, first [2799293], last [315606], total 36076413, code a8360a4729",
+ "2. Adult vs Minor visitors, Zoo = Islamabad Zoo": "18 values, first [287500.0], last [275000.0], total 10857500, code c2bdf77767",
+ "3. Income vs Expenditure": [
+  "scatter Total Income: 12 values, first [40000000], last [27513621], total 4.9408256e+08, code d594813acd",
+  "scatter Total Expenditure: 12 values, first [39700000], last [22772766], total 4.8549087e+08, code 16e3fb1f7e",
+  "scatter Total Income trend: 12 values, first [45737955.0], last [36609139.0], total 4.9408256e+08, code 256c6fbd43",
+  "scatter Total Expenditure trend: 12 values, first [49846999.0], last [31068146.0], total 4.8549087e+08, code aaebd5586d"
+ ],
+ "3. Income vs Expenditure, Zoo = Bahawalpur Zoo": "52 values, first [9912000], last [42657660.0], total 1.2267785e+09, code 1734fcff5c",
+ "3. Income vs Expenditure, Zoo = Lahore Zoo": "48 values, first [82142052], last [63784143.0], total 4.7415787e+09, code 90d100922a",
+ "3. Income vs Expenditure, Zoo = Islamabad Zoo": "36 values, first [3700000.0], last [32722244.0], total 6.08664e+08, code 07f515632a",
+ "4. Profit margin % over time": [
+  "scatter: 12 values, first [0.8], last [17.2], total 17.2, code 7a1d0b55c7",
+  "scatter Trend: 12 values, first [-13.712821], last [16.579487], total 17.2, code ad1257b1d8"
+ ],
+ "4. Profit margin % over time, Zoo = Bahawalpur Zoo": "26 values, first [21.3], last [-41.852747], total -768.8, code b2183c5556",
+ "4. Profit margin % over time, Zoo = Lahore Zoo": "24 values, first [71.4], last [66.296154], total 1707.6, code da3c92dee6",
+ "4. Profit margin % over time, Zoo = Islamabad Zoo": "18 values, first [-302.7], last [-101.31556], total -4504.6, code 8bb2e60be0",
+ "5. Adult vs Minor share (all years)": [
+  "pie: 2 values, first [7198926], last [12596228], total 19795154, code 6f2d7cb7e9"
+ ],
+ "5. Adult vs Minor share (all years), Zoo = Bahawalpur Zoo": "2 values, first [7789809], last [2018276], total 9808085, code e1270d363c",
+ "5. Adult vs Minor share (all years), Zoo = Lahore Zoo": "2 values, first [26722527], last [9353886], total 36076413, code 6f8055c307",
+ "5. Adult vs Minor share (all years), Zoo = Islamabad Zoo": "2 values, first [3607500.0], last [7250000.0], total 10857500, code 5a3cd72200",
+ "6. Animals vs Birds over time": [
+  "scatter No. of Animals: 12 values, first [356], last [272], total 4355, code 8b5bde9c0d",
+  "scatter No. of Birds: 12 values, first [442], last [613], total 5715, code b9b4f1a455",
+  "scatter No. of Animals trend: 12 values, first [431.51282], last [294.32051], total 4355, code 9fe5ef9d3d",
+  "scatter No. of Birds trend: 12 values, first [429.96154], last [522.53846], total 5715, code 8d8437bacf"
+ ],
+ "6. Animals vs Birds over time, Zoo = Bahawalpur Zoo": "52 values, first [123], last [868.08791], total 24926, code f3cd6e5e52",
+ "6. Animals vs Birds over time, Zoo = Lahore Zoo": "48 values, first [324], last [668.88462], total 24894, code 2faf7346cc",
+ "6. Animals vs Birds over time, Zoo = Islamabad Zoo": "36 values, first [155.0], last [869.0], total 18434, code 43f5fff823",
+ "7. Yearly change in visitors (%)": [
+  "bar: 12 values, first [-47.129925], last [-0.46091988], total -156.16187, code 2f69d4d0da"
+ ],
+ "7. Yearly change in visitors (%), Zoo = Bahawalpur Zoo": "13 values, first [-35.808741], last [14.023759], total -17.321399, code a09cb22ac6",
+ "7. Yearly change in visitors (%), Zoo = Lahore Zoo": "12 values, first [5.6095394], last [-55.582764], total -73.025583, code bdac066679",
+ "7. Yearly change in visitors (%), Zoo = Islamabad Zoo": "9 values, first [55.725191], last [0.0], total -43.319787, code b933b46e32",
+ "8. Revenue per visitor": [
+  "scatter: 12 values, first [12.1], last [169.4], total 614.5, code b7af72e608",
+  "scatter Trend: 12 values, first [-15.982051], last [118.39872], total 614.5, code 8bc1b652cb"
+ ],
+ "8. Revenue per visitor, Zoo = Bahawalpur Zoo": "26 values, first [7.4], last [64.42967], total 847.6, code 5e49a35480",
+ "8. Revenue per visitor, Zoo = Lahore Zoo": "24 values, first [21.8], last [108.89615], total 1446.6, code 22761a53cd",
+ "8. Revenue per visitor, Zoo = Islamabad Zoo": "18 values, first [2.3], last [22.013333], total 202.2, code 305baff2c1",
+ "9. Compare total visitors across all 4 zoos": [
+  "scatter Karachi Zoo: 12 values, first [3310001.0], last [162400.0], total 19795154, code cb2348e801",
+  "scatter Bahawalpur Zoo: 13 values, first [1338500.0], last [817889.0], total 9808085, code 09d4a6fd4e",
+  "scatter Lahore Zoo: 12 values, first [3773554.0], last [1160343.0], total 36076413, code 978833537c",
+  "scatter Islamabad Zoo: 9 values, first [1637500.0], last [655000.0], total 10857500, code e82fd1c8c4"
+ ],
+ "10. Full data table": [
+  "table 12 by 11: 132 values, first [1103334], last [169.4], total 1.0277661e+09, code 3e27956b1c"
+ ],
+ "10. Full data table, Zoo = Bahawalpur Zoo": "143 values, first [982000], last [66.6], total 6.043138e+08, code 1f9cda81d8",
+ "10. Full data table, Zoo = Lahore Zoo": "132 values, first [2799293], last [153.9], total 3.77232e+09, code 15220a4c78",
+ "10. Full data table, Zoo = Islamabad Zoo": "99 values, first [287500.0], last [19.2], total 1.7314207e+08, code 75081cbd7a"
+}

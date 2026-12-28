@@ -1,0 +1,47 @@
+{
+ "key numbers": {
+  "TV dramas produced": "51",
+  "TV dramas broadcast": "49",
+  "Share broadcast": "96%",
+  "Peak year": "2010",
+  "Radio active years": "5 / 17"
+ },
+ "1. TV dramas produced and broadcast": [
+  "scatter TV Produced: 17 values, first [324], last [51], total 4380, code 8c8972c155",
+  "scatter TV Telecasted: 17 values, first [324], last [49], total 4060, code afee017a91",
+  "scatter TV Produced trend: 17 values, first [474.7451], last [40.54902], total 4380, code 617be75e64",
+  "scatter TV Telecasted trend: 17 values, first [426.21569], last [51.431373], total 4060, code 2426a113ee"
+ ],
+ "2. Radio dramas produced and broadcast (2008–2012)": [
+  "scatter Radio Produced: 5 values, first [98], last [75], total 454, code b47d948cc8",
+  "scatter Radio Broadcasted: 5 values, first [280], last [263], total 1383, code 9e07762c16",
+  "scatter Radio Produced trend: 5 values, first [104.8], last [76.8], total 454, code af1c883b56",
+  "scatter Radio Broadcasted trend: 5 values, first [287.4], last [265.8], total 1383, code 945a0d56ed"
+ ],
+ "3. Share of TV dramas broadcast (%)": [
+  "scatter: 17 values, first [100.0], last [96.1], total 1599, code 443bad6dbe",
+  "scatter Trend: 17 values, first [93.739216], last [94.378431], total 1599, code 1e59c47797"
+ ],
+ "4. Yearly change (TV produced) (%)": [
+  "bar: 17 values, first [-32.407407], last [-5.5555556], total 168.12132, code 6b4da64054"
+ ],
+ "5. Total media output (TV + Radio)": [
+  "scatter: 17 values, first [422], last [51], total 4834, code 332382f1c6",
+  "scatter Trend: 17 values, first [556.23529], last [12.470588], total 4834, code c01cd1308e"
+ ],
+ "6. Dramas produced but not broadcast": [
+  "bar: 17 values, first [0], last [2], total 320, code 0bc653d924"
+ ],
+ "7. TV dramas produced before and after 2013": [
+  "bar: 2 values, first [423.0], last [188.75], total 611.75, code 0135251292"
+ ],
+ "8. Share of total TV dramas by year": [
+  "pie: 17 values, first [324], last [51], total 4380, code 8c8972c155"
+ ],
+ "9. TV dramas produced, 3-year average": [
+  "scatter: 17 values, first [395.66667], last [51.333333], total 4039, code 6349d42f63"
+ ],
+ "10. Full data table": [
+  "table 17 by 8: 136 values, first [2008], last [2], total 51302, code 886f18d8a9"
+ ]
+}

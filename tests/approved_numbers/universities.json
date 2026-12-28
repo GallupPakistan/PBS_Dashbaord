@@ -1,0 +1,61 @@
+{
+ "key numbers": {
+  "Enrolment": "1,074,014",
+  "Teachers": "40,239",
+  "Student:Teacher ratio": "26.7",
+  "Female teachers": "56.0%",
+  "Enrolment growth": "+358.7%"
+ },
+ "1. Enrolment over time": [
+  "scatter: 20 values, first [234142.0], last [1074014.0], total 13403145, code f5d6bf9633",
+  "scatter Trend: 20 values, first [156267.49], last [1184047.0], total 13403145, code c964263cbc"
+ ],
+ "1. Enrolment over time, Education level = Universities (Private)": "40 values, first [234142.0], last [460499.96], total 16787860, code 063d57e691",
+ "1. Enrolment over time, Education level = Universities (Public+Private)": "40 values, first [234142.0], last [1506643.0], total 31249410, code d478df9a9f",
+ "2. Teachers over time": [
+  "scatter: 20 values, first [13208.0], last [40239.0], total 594147, code 96abe0bc6d",
+  "scatter Trend: 20 values, first [12592.629], last [46822.071], total 594147, code 1a5a4b16e8"
+ ],
+ "2. Teachers over time, Education level = Universities (Private)": "40 values, first [13208.0], last [24683.071], total 879424, code cef30a09fe",
+ "2. Teachers over time, Education level = Universities (Public+Private)": "40 values, first [13208.0], last [66311.957], total 1457404, code 085438816e",
+ "3. Number of institutions over time": [
+  "scatter: 20 values, first [52.0], last [148.0], total 1952, code d5916fe797",
+  "scatter Trend: 20 values, first [46.8], last [148.4], total 1952, code 994db8aec5"
+ ],
+ "3. Number of institutions over time, Education level = Universities (Private)": "40 values, first [52.0], last [99.628571], total 3238, code ce26504928",
+ "3. Number of institutions over time, Education level = Universities (Public+Private)": "40 values, first [52.0], last [236.72857], total 5122, code 20bee91822",
+ "4. Students per teacher": [
+  "scatter: 20 values, first [17.727286], last [26.690872], total 429.76029, code b20540acec",
+  "scatter Trend: 20 values, first [16.374606], last [26.601423], total 429.76029, code b64e8244ae"
+ ],
+ "4. Students per teacher, Education level = Universities (Private)": "40 values, first [17.727286], last [18.012975], total 740.32573, code 62062a9c4c",
+ "4. Students per teacher, Education level = Universities (Public+Private)": "40 values, first [17.727286], last [23.852891], total 821.5417, code afa2e15011",
+ "5. Female teacher share over time (%)": [
+  "scatter: 20 values, first [27.574197], last [56.015309], total 705.66871, code 681a3d4438",
+  "scatter Trend: 20 values, first [26.391736], last [44.175134], total 705.66871, code 9daff459f1"
+ ],
+ "5. Female teacher share over time (%), Education level = Universities (Private)": "40 values, first [27.574197], last [42.990188], total 1397.3509, code 92e54eaaa5",
+ "5. Female teacher share over time (%), Education level = Universities (Public+Private)": "40 values, first [27.574197], last [43.696389], total 1405.7596, code 9d864da05d",
+ "6. Enrolment growth rate (yearly %)": [
+  "bar: 20 values, first [-2.9055018], last [-5.6788662], total 165.0275, code d01bfc8eac"
+ ],
+ "6. Enrolment growth rate (yearly %), Education level = Universities (Private)": "20 values, first [-2.9055018], last [19.1752], total 102.47159, code 6de8d72969",
+ "6. Enrolment growth rate (yearly %), Education level = Universities (Public+Private)": "20 values, first [-2.9055018], last [-0.3229858], total 201.24673, code d3e89ccd2c",
+ "7. Enrolment comparison across all levels: latest year": [
+  "bar: 3 values, first [1446769.0], last [372755.0], total 2893538, code da4d02c444"
+ ],
+ "8. Enrolment share across levels (latest year)": [
+  "pie: 3 values, first [1074014.0], last [1446769.0], total 2893538, code a28df66746"
+ ],
+ "9. Enrolment and teacher growth (first year = 100)": [
+  "scatter Enrolment: 20 values, first [100.0], last [458.70198], total 5724.366, code 6f8106ad2b",
+  "scatter Teachers: 20 values, first [100.0], last [304.65627], total 4498.3873, code 00c5cb1f35"
+ ],
+ "9. Enrolment and teacher growth (first year = 100), Education level = Universities (Private)": "40 values, first [100.0], last [167.5954], total 6914.1079, code ddcc5d8444",
+ "9. Enrolment and teacher growth (first year = 100), Education level = Universities (Public+Private)": "40 values, first [100.0], last [472.25167], total 12190.301, code 550a480b01",
+ "10. Full data table": [
+  "table 220 by 5: 1100 values, first [52.0], last [56.015309], total 19978703, code 264f5be8ad"
+ ],
+ "10. Full data table, Education level = Universities (Private)": "1100 values, first [52.0], last [43.734189], total 12400061, code 349dfad9c1",
+ "10. Full data table, Education level = Universities (Public+Private)": "1100 values, first [52.0], last [51.656914], total 23254355, code e4433a4f16"
+}

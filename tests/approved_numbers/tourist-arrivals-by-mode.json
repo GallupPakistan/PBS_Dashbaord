@@ -1,0 +1,50 @@
+{
+ "key numbers": {
+  "Total arrivals": "117,381",
+  "Air share": "78.0%",
+  "Land share": "22.0%",
+  "Change on previous year": "+10.7%",
+  "Growth since 2016": "+1065.8%"
+ },
+ "1. Arrivals by mode over time": [
+  "bar Air: 9 values, first [5796], last [91504], total 251966, code ccd74eb8e1",
+  "bar Sea: 9 values, first [0], last [0], total 8, code 4e4c06e905",
+  "bar Land: 9 values, first [4266], last [25877], total 110817, code a747dbc109",
+  "bar Railway: 9 values, first [7], last [0], total 251, code 658b61ae6c"
+ ],
+ "2. Mode share (all years combined)": [
+  "pie: 4 values, first [251966], last [251], total 363042, code 1d010b5d33"
+ ],
+ "3. Total arrivals trend": [
+  "scatter: 9 values, first [10069], last [117381], total 363042, code 1320b19402",
+  "scatter Trend: 9 values, first [-10385.067], last [91061.067], total 363042, code 2523cca845"
+ ],
+ "4. Air vs Land arrivals": [
+  "scatter Air: 9 values, first [5796], last [91504], total 251966, code ccd74eb8e1",
+  "scatter Land: 9 values, first [4266], last [25877], total 110817, code a747dbc109",
+  "scatter Air trend: 9 values, first [-4856.5111], last [60848.956], total 251966, code 7823e6d2fc",
+  "scatter Land trend: 9 values, first [-5591.8], last [30217.8], total 110817, code caf8a54e6b"
+ ],
+ "5. Yearly change (%)": [
+  "bar: 9 values, first [-4.0222465], last [10.680408], total 523.28799, code f445c29a16"
+ ],
+ "6. Air share of total over time (%)": [
+  "scatter: 9 values, first [57.6], last [78.0], total 681.7, code c67fdb428d",
+  "scatter Trend: 9 values, first [78.097778], last [73.391111], total 681.7, code d468270ed5"
+ ],
+ "7. Gender breakdown over time (thousands)": [
+  "bar Male (000s): 9 values, first [7.1], last [68.8], total 224.7, code f26c1693fe",
+  "bar Female (000s): 9 values, first [2.9], last [48.6], total 138.4, code 88d11fae91"
+ ],
+ "8. Gender share (all years combined)": [
+  "pie: 2 values, first [224.7], last [138.4], total 363.1, code 83e3cd733a"
+ ],
+ "9. Male share of total over time (%)": [
+  "scatter: 9 values, first [71.0], last [58.6], total 571.4, code 7328115f69",
+  "scatter Trend: 9 values, first [67.048889], last [59.928889], total 571.4, code c17dd0c94a"
+ ],
+ "10. Full data tables": [
+  "table 9 by 7: 63 values, first [2016], last [78.0], total 744945.7, code ce703ce57e",
+  "table 9 by 4: 36 values, first [2016], last [58.6], total 19114.5, code 8020e4cecf"
+ ]
+}

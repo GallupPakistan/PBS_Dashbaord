@@ -1,0 +1,82 @@
+{
+ "key numbers": {
+  "Total registered": "1,324",
+  "Male": "1,159",
+  "Female": "165",
+  "Peak month": "December"
+ },
+ "1. Total registrations by month": [
+  "bar: 12 values, first [101], last [334], total 1324, code 1c8aa213c1"
+ ],
+ "1. Total registrations by month, Year = 2023": "12 values, first [237], last [0], total 924, code 1bf80b6bcd",
+ "1. Total registrations by month, Year = 2024": "12 values, first [252.0], last [162.0], total 1325, code 4cd19853a8",
+ "1. Total registrations by month, Year = 2025": "12 values, first [112], last [0], total 913, code c5aaac9037",
+ "1. Total registrations by month, Category = Animal Husbandry Graduates": "12 values, first [], last [], total 0, code 3c68a0ccfb",
+ "2. Male vs Female by month": [
+  "bar Male: 12 values, first [92.0], last [283.0], total 1159, code 43b97e8d3d",
+  "bar Female: 12 values, first [9.0], last [51.0], total 165, code 9257b0ea75"
+ ],
+ "2. Male vs Female by month, Year = 2023": "24 values, first [210], last [0], total 926, code 810f5b92fc",
+ "2. Male vs Female by month, Year = 2024": "24 values, first [212.0], last [23.0], total 1325, code afa2604c54",
+ "2. Male vs Female by month, Year = 2025": "24 values, first [89.0], last [22.0], total 816, code 33a160ddec",
+ "2. Male vs Female by month, Category = Animal Husbandry Graduates": "24 values, first [], last [], total 0, code 588302fbb6",
+ "3. Qualification breakdown (annual total)": [
+  "bar: 6 values, first [1159.0], last [41.0], total 2648, code aefedef157"
+ ],
+ "3. Qualification breakdown (annual total), Year = 2023": "6 values, first [799.0], last [18.0], total 1850, code 9ad10f602d",
+ "3. Qualification breakdown (annual total), Year = 2024": "6 values, first [1116.0], last [65.0], total 2650, code 66f712804f",
+ "3. Qualification breakdown (annual total), Year = 2025": "6 values, first [656.0], last [43.0], total 1729, code 750d3a42cc",
+ "3. Qualification breakdown (annual total), Category = Animal Husbandry Graduates": "0 values, first [], last [], total 0, code a683096011",
+ "4. Gender share (annual)": [
+  "pie: 2 values, first [1159.0], last [165.0], total 1324, code 7c5761aea3"
+ ],
+ "4. Gender share (annual), Year = 2023": "2 values, first [799], last [127], total 926, code 1eb05a41b9",
+ "4. Gender share (annual), Year = 2024": "2 values, first [1116.0], last [209.0], total 1325, code 3fa7578850",
+ "4. Gender share (annual), Year = 2025": "2 values, first [656.0], last [160.0], total 816, code 69ed4f3e7b",
+ "4. Gender share (annual), Category = Animal Husbandry Graduates": "0 values, first [], last [], total 0, code a683096011",
+ "5. Cumulative registrations through the year": [
+  "scatter: 12 values, first [101], last [1324], total 7209, code c73df42cb6"
+ ],
+ "5. Cumulative registrations through the year, Year = 2023": "12 values, first [237], last [924], total 6968, code 5ee73a05c1",
+ "5. Cumulative registrations through the year, Year = 2024": "12 values, first [0.0], last [1325.0], total 7196, code 3501c96a7e",
+ "5. Cumulative registrations through the year, Year = 2025": "12 values, first [112], last [913], total 8382, code adc93c1ad7",
+ "5. Cumulative registrations through the year, Category = Animal Husbandry Graduates": "12 values, first [0.0], last [0.0], total 0, code 71fef16ed7",
+ "6. Qualification mix by month": [
+  "bar Male: 12 values, first [92.0], last [283.0], total 1159, code 43b97e8d3d",
+  "bar Female: 12 values, first [9.0], last [51.0], total 165, code 9257b0ea75",
+  "bar D.V.M.: 12 values, first [79.0], last [288.0], total 989, code 45161094e7",
+  "bar M.Sc.: 12 values, first [1.0], last [7.0], total 67, code c60d4f11c2",
+  "bar M.Phil.: 12 values, first [18.0], last [33.0], total 227, code 62316ce40f",
+  "bar Ph.D.: 12 values, first [3.0], last [6.0], total 41, code 293b899e44"
+ ],
+ "6. Qualification mix by month, Year = 2023": "72 values, first [210.0], last [0.0], total 1850, code 3bde9b577f",
+ "6. Qualification mix by month, Year = 2024": "72 values, first [212.0], last [18.0], total 2650, code c24adbef33",
+ "6. Qualification mix by month, Year = 2025": "72 values, first [89.0], last [4.0], total 1729, code 828c5ff1ce",
+ "6. Qualification mix by month, Category = Animal Husbandry Graduates": "0 values, first [], last [], total 0, code a683096011",
+ "7. Compare Veterinary vs Animal Husbandry (this year)": [
+  "bar Veterinary Practitioners: 12 values, first [101.0], last [334.0], total 1324, code 7d8336ebbc",
+  "bar Animal Husbandry Graduates: 12 values, first [0.0], last [0.0], total 0, code 4d4d01a670"
+ ],
+ "7. Compare Veterinary vs Animal Husbandry (this year), Year = 2023": "24 values, first [237.0], last [0.0], total 924, code 33c2a81a92",
+ "7. Compare Veterinary vs Animal Husbandry (this year), Year = 2024": "24 values, first [0.0], last [1.0], total 1327, code 1f8042c742",
+ "7. Compare Veterinary vs Animal Husbandry (this year), Year = 2025": "24 values, first [112.0], last [0.0], total 913, code 1f6f256a7e",
+ "8. Months with zero registrations": [],
+ "8. Months with zero registrations, Year = 2023": "0 values, first [], last [], total 0, code a683096011",
+ "8. Months with zero registrations, Year = 2024": "0 values, first [], last [], total 0, code a683096011",
+ "8. Months with zero registrations, Year = 2025": "0 values, first [], last [], total 0, code a683096011",
+ "8. Months with zero registrations, Category = Animal Husbandry Graduates": "0 values, first [], last [], total 0, code a683096011",
+ "9. Highest single month": [
+  "bar: 6 values, first [283.0], last [6.0], total 668, code c98e2117a8"
+ ],
+ "9. Highest single month, Year = 2023": "6 values, first [194.0], last [1.0], total 486, code 39d70fa8da",
+ "9. Highest single month, Year = 2024": "6 values, first [212.0], last [5.0], total 504, code 8122447be0",
+ "9. Highest single month, Year = 2025": "6 values, first [160.0], last [9.0], total 451, code f3e74b3ad0",
+ "9. Highest single month, Category = Animal Husbandry Graduates": "0 values, first [], last [], total 0, code a683096011",
+ "10. Full data table": [
+  "table 12 by 8: 96 values, first [92.0], last [334], total 3972, code deafb312e7"
+ ],
+ "10. Full data table, Year = 2023": "96 values, first [210], last [0], total 2774, code d289fc7b87",
+ "10. Full data table, Year = 2024": "96 values, first [212.0], last [162.0], total 3975, code 8902103b60",
+ "10. Full data table, Year = 2025": "96 values, first [89.0], last [0], total 2642, code 7929c092a8",
+ "10. Full data table, Category = Animal Husbandry Graduates": "84 values, first [], last [], total 0, code ccf328b159"
+}

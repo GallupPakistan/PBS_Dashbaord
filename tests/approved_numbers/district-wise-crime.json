@@ -1,0 +1,10 @@
+{
+ "key numbers": {},
+ "1. District-wise crime": [
+  "bar: 15 values, first [23950], last [13654], total 47900, code 046470feda",
+  "table 1 by 16: 16 values, first [23950], last [13654], total 47900, code 51c3e0d080"
+ ],
+ "1. District-wise crime, Province / territory = Balochistan": "10 values, first [6092], last [297], total 10711, code acda7c717f",
+ "1. District-wise crime, Province / territory = Punjab": "10 values, first [303259], last [31004], total 754557, code 2d603b7201",
+ "1. District-wise crime, Province / territory = Sindh": "10 values, first [9231], last [2452], total 47826, code 8c69f3a606"
+}

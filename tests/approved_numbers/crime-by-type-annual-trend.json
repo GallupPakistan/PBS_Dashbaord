@@ -1,0 +1,59 @@
+{
+ "key numbers": {
+  "Total reported": "1,511,238",
+  "Change on previous year": "+3.0%",
+  "Average growth per year": "5.8%/yr",
+  "Peak year": "2024",
+  "Most common category": "Others"
+ },
+ "1. Total reported crimes over time": [
+  "scatter: 25 values, first [388909], last [1511238], total 17492463, code ef15f200d2",
+  "scatter 3-yr avg: 25 values, first [388947.67], last [1366086.7], total 15610508, code d4123b210a"
+ ],
+ "2. Yearly change (%)": [
+  "bar: 25 values, first [-2.7109169], last [3.0011484], total 146.42064, code 45a6f6a4c4"
+ ],
+ "3. Share of each crime type over time": [
+  "scatter Murder: 25 values, first [2.2899959], last [0.7327767], total 42.652183, code b987be05b3",
+  "scatter Attempted Murder: 25 values, first [2.8860222], last [1.1282141], total 52.689969, code fc580417ea",
+  "scatter Kidnapping/Abduction: 25 values, first [1.8323052], last [2.2953367], total 60.958817, code d134584655",
+  "scatter Dacoity: 25 values, first [0.33349704], last [0.08899988], total 10.35053, code e3fa4228b6",
+  "scatter Robbery: 25 values, first [1.9318144], last [4.8275652], total 69.896639, code 745f987d09",
+  "scatter Burglary: 25 values, first [3.7111509], last [2.6451823], total 64.513544, code 0187ebc738",
+  "scatter Cattle theft: 25 values, first [1.7016834], last [1.5852566], total 35.302036, code 468ba1bc53",
+  "scatter Other theft: 25 values, first [7.1124608], last [26.07531], total 208.55063, code 8b3b49a022",
+  "scatter Others: 25 values, first [78.20107], last [60.621358], total 1955.0857, code 2439556aec"
+ ],
+ "4. Share of total: 2024": [
+  "pie: 9 values, first [11074], last [916133], total 1511238, code b93edc3838"
+ ],
+ "5. Compare crime types over time": [
+  "scatter Murder: 25 values, first [8906], last [11074], total 262223, code b0f0e58c99",
+  "scatter Robbery: 25 values, first [7513], last [72956], total 536358, code 895f99ced5",
+  "scatter Burglary: 25 values, first [14433], last [39975], total 435457, code e67f8436fa",
+  "scatter Cattle theft: 25 values, first [6618], last [23957], total 238833, code 2f6227dab2"
+ ],
+ "6. Crime type by year": [
+  "heatmap 0: 225 values, first [8906], last [916133], total 17492463, code e46af68393"
+ ],
+ "7. Growth since 2000 (2000 = 100)": [
+  "scatter Murder: 25 values, first [100.0], last [124.34314], total 2944.3409, code 246bff0a8d",
+  "scatter Attempted Murder: 25 values, first [100.0], last [151.90663], total 2934.0075, code 99836c605f",
+  "scatter Kidnapping/Abduction: 25 values, first [100.0], last [486.7808], total 6051.698, code 0e10a40500",
+  "scatter Dacoity: 25 values, first [100.0], last [103.70085], total 4830.2236, code 4eec4f302a",
+  "scatter Robbery: 25 values, first [100.0], last [971.06349], total 7139.0656, code d0ef2d8db2",
+  "scatter Burglary: 25 values, first [100.0], last [276.96945], total 3017.0928, code fdcac7e440",
+  "scatter Cattle theft: 25 values, first [100.0], last [361.99758], total 3608.8395, code d87d6b5119",
+  "scatter Other theft: 25 values, first [100.0], last [1424.605], total 6668.6635, code bb4a62f8bd",
+  "scatter Others: 25 values, first [100.0], last [301.22973], total 4390.1371, code 88bfc2e407"
+ ],
+ "8. Growth by type, first to latest year": [
+  "bar: 9 values, first [3.7008481], last [1324.605], total 3302.5967, code 34a551bd27"
+ ],
+ "9. Average yearly share by type": [
+  "bar: 9 values, first [76.328691], last [0.35814282], total 100, code adfb2da16c"
+ ],
+ "10. Full data table": [
+  "table 25 by 12: 300 values, first [2000], last [3.0], total 35035373, code 7cd4b2b74f"
+ ]
+}

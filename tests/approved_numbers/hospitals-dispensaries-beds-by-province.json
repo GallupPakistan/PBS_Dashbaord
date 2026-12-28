@@ -1,0 +1,65 @@
+{
+ "key numbers": {
+  "Hospitals": "103",
+  "Dispensaries": "81",
+  "Beds": "8,693",
+  "Hospitals growth": "+1371.4%",
+  "Beds growth": "+280.1%"
+ },
+ "1. Hospitals over time": [
+  "scatter: 12 values, first [7], last [103], total 293, code 56c6c83ef0",
+  "scatter Trend: 12 values, first [-12.333333], last [61.166667], total 293, code 49d84eb0ab"
+ ],
+ "1. Hospitals over time, Province = Punjab": "24 values, first [357], last [735.78205], total 11560, code fca631939c",
+ "1. Hospitals over time, Province = KP / FATA": "24 values, first [217], last [233.05128], total 5896, code c1e7b3a8e8",
+ "1. Hospitals over time, Province = Balochistan": "24 values, first [124], last [92.358974], total 2866, code 91584e2a95",
+ "2. Dispensaries over time": [
+  "scatter: 12 values, first [41], last [81], total 930, code 7b0c31e8fd",
+  "scatter Trend: 12 values, first [69.076923], last [85.923077], total 930, code c8dadc5160"
+ ],
+ "2. Dispensaries over time, Province = Punjab": "24 values, first [1304], last [1230.7564], total 30914, code 25765ddbee",
+ "2. Dispensaries over time, Province = KP / FATA": "24 values, first [865], last [1124.2821], total 23410, code 501fbd2ac3",
+ "2. Dispensaries over time, Province = Balochistan": "24 values, first [585], last [512.5641], total 13202, code 8045da25e7",
+ "3. Beds over time": [
+  "scatter: 12 values, first [2287], last [8693], total 42837, code 4cd825e171",
+  "scatter Trend: 12 values, first [1086.4231], last [6053.0769], total 42837, code bab33b342b"
+ ],
+ "3. Beds over time, Province = Punjab": "24 values, first [57092], last [80138.487], total 1582502, code 4461a74aeb",
+ "3. Beds over time, Province = KP / FATA": "24 values, first [20462], last [25280.154], total 541662, code ff1825eab4",
+ "3. Beds over time, Province = Balochistan": "24 values, first [6980], last [7945.9231], total 184392, code 34b36b8c10",
+ "4. Maternity & Child Centres over time": [
+  "scatter: 12 values, first [3], last [41], total 117, code 4ec944c336",
+  "scatter Trend: 12 values, first [-5.2692308], last [24.769231], total 117, code eafee2247a"
+ ],
+ "4. Maternity & Child Centres over time, Province = Punjab": "24 values, first [282], last [278.32051], total 6724, code d801c05e23",
+ "4. Maternity & Child Centres over time, Province = KP / FATA": "24 values, first [144], last [183.80769], total 3642, code 8bdb39c7c1",
+ "4. Maternity & Child Centres over time, Province = Balochistan": "24 values, first [94], last [93.24359], total 2254, code b6c6edfd3f",
+ "5. Compare all provinces: hospitals (latest year)": [
+  "bar: 5 values, first [1109], last [51], total 1934, code 639068b17f"
+ ],
+ "6. Compare all provinces: beds (latest year)": [
+  "bar: 5 values, first [82884], last [7620], total 173971, code cae8c198db"
+ ],
+ "7. Beds per hospital": [
+  "scatter: 12 values, first [326.7], last [84.4], total 3103.5, code 80170a7416",
+  "scatter Trend: 12 values, first [343.0], last [174.25], total 3103.5, code 95095345c7"
+ ],
+ "7. Beds per hospital, Province = Punjab": "24 values, first [159.9], last [130.54487], total 3627.8, code 075c2ddaa2",
+ "7. Beds per hospital, Province = KP / FATA": "24 values, first [94.3], last [113.71282], total 2255.2, code b9a3c8b336",
+ "7. Beds per hospital, Province = Balochistan": "24 values, first [56.3], last [108.53974], total 1754.8, code db483ab359",
+ "8. Yearly change in hospitals (%)": [
+  "bar: 12 values, first [14.285714], last [0.0], total 1071.2302, code 9c95e93248"
+ ],
+ "8. Yearly change in hospitals (%), Province = Punjab": "12 values, first [1.6806723], last [26.887872], total 157.15358, code 9e338ce7eb",
+ "8. Yearly change in hospitals (%), Province = KP / FATA": "12 values, first [2.764977], last [0.0], total -10.057032, code 76f4913456",
+ "8. Yearly change in hospitals (%), Province = Balochistan": "12 values, first [12.903226], last [0.0], total -50.024146, code 6a839635f2",
+ "9. Share of national beds by province (latest year)": [
+  "pie: 5 values, first [8693], last [7620], total 173971, code b18f98977a"
+ ],
+ "10. Full data table": [
+  "table 12 by 6: 72 values, first [2013], last [84.4], total 71502.5, code af4c6e4987"
+ ],
+ "10. Full data table, Province = Punjab": "72 values, first [2013], last [74.7], total 841885.9, code 1532af87bf",
+ "10. Full data table, Province = KP / FATA": "72 values, first [2013], last [154.2], total 312654.6, code 07a0efb0db",
+ "10. Full data table, Province = Balochistan": "72 values, first [2013], last [149.4], total 126456.4, code a76d451e24"
+}
