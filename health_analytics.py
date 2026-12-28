@@ -392,8 +392,10 @@ def render_traffic_monthly():
     c1, c2 = st.columns(2)
     with c1:
         section("5. Compare all regions — total accidents")
-        comp = pd.DataFrame({r: d["Total"].values for r, d in regions.items() if len(d) == len(df)})
-        comp["Month"] = df["Month"].values
+        # The sheet of the current year has empty rows for the months still to come.
+        comp = pd.DataFrame({r: d["Total"].values for r, d in regions.items()})
+        comp["Month"] = regions[region]["Month"].values
+        comp = comp[comp[list(regions)].sum(axis=1) > 0]
         melt = comp.melt(id_vars="Month", var_name="Region", value_name="Total")
         fig = px.line(melt, x="Month", y="Total", color="Region", markers=True, color_discrete_sequence=PALETTE)
         for _tr in fig.data:

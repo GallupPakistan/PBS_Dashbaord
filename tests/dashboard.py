@@ -14,10 +14,6 @@ sys.path.insert(0, str(ROOT))
 # Says how many months, with no chart or table.
 ONLY_WORDS = {"Months with zero registrations"}
 
-# Charts that are empty for one choice, as they were in the original dashboard. The 2025 sheet
-# holds January to June, and the code compares only regions with all 12 months of the year.
-KNOWN_EMPTY = {("Compare all regions: total accidents", "2025")}
-
 
 def topics():
     """[(category, topic)] as listed in app.py."""
@@ -66,8 +62,7 @@ class Dashboard:
 
     @property
     def may_be_empty(self):
-        chosen = [str(w.value) for w in self._own(self.app.selectbox).values()]
-        return self.title in ONLY_WORDS or any((self.title, choice) in KNOWN_EMPTY for choice in chosen)
+        return self.title in ONLY_WORDS
 
     def show(self, number):
         self.app.session_state[f"chart|{self.topic}"] = number

@@ -95,3 +95,15 @@ def test_national_tb_total_equals_the_provinces(year):
         assert national.sum() == 1, f"{quarter}: the Pakistan row was not read"
         for column in ("TB Cases B+", "Male", "Female", "Total"):
             assert table.loc[national, column].iloc[0] == table.loc[~national, column].sum(), f"{quarter}, {column}"
+
+
+def test_accidents_in_an_unfinished_year_are_compared():
+    """The 2025 sheet ends in June, and the chart that compares the regions was empty."""
+    import loaders
+    topic = "Traffic accidents, monthly (Islamabad)"
+    page = Dashboard("Health", topic)
+    page.choose(f"{topic}|tm_year", 3)
+    page.show(page.charts.index("Compare all regions: total accidents"))
+    sheet = {region: [n for n in table["Total"].tolist() if n > 0]
+             for region, table in loaders.load_traffic_monthly(2025).items()}
+    assert {what.removeprefix("scatter "): numbers for what, _, numbers in on_screen(page)} == sheet

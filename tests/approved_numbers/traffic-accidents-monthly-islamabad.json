@@ -56,7 +56,7 @@
  ],
  "5. Compare all regions: total accidents, Year = 2023": "72 values, first [19], last [878], total 19068, code 5dff672caa",
  "5. Compare all regions: total accidents, Year = 2024": "72 values, first [30], last [936], total 20060, code 89c91b12fc",
- "5. Compare all regions: total accidents, Year = 2025": "0 values, first [], last [], total 0, code a683096011",
+ "5. Compare all regions: total accidents, Year = 2025": "36 values, first [30], last [1099], total 11590, code ae29a12cd2",
  "6. Vehicles involved by month": [
   "bar: 12 values, first [24], last [27], total 258, code f34d66b095"
  ],
