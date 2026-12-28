@@ -224,6 +224,14 @@ def _fit_phone(fig, beside_switch):
             fig.update_layout(coloraxis_showscale=False)
 
 
+def _keep_all_years(fig):
+    """Plotly reads years such as 2004-05 as dates (May 2004) and then leaves out
+    2012-13 and later, which are not valid dates. Show them as plain names instead."""
+    values = [v for t in fig.data if getattr(t, "x", None) is not None for v in t.x if isinstance(v, str)]
+    if fig.layout.xaxis.type is None and any(re.match(r"\d{4}-\d\d(?!\d|-)", v) for v in values):
+        fig.update_xaxes(type="category", categoryorder="category ascending")
+
+
 def _plain(text):
     return re.sub(r"[^a-z0-9]+", " ", (text or "").lower()).strip()
 
@@ -444,6 +452,7 @@ class ChartPage:
         if self._visible():
             wording.chart(fig)
             chart_colours.apply(fig)
+            _keep_all_years(fig)
             if _on_phone():
                 unit = (fig.layout.xaxis if _categories(fig, "y") else fig.layout.yaxis).title.text or ""
                 titled = bool(fig.layout.title.text)
