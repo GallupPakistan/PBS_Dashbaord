@@ -47,6 +47,7 @@ chart_page = load_layout()
 
 CH.reset_counter()
 chart_page.install(CA, TA, HR, HA, HX, AP, MA, EA, CH)
+HA.L = chart_page.wording.DoseNames(L)
 
 st.set_page_config(page_title="PBS Social Statistics Dashboard", layout="wide")
 

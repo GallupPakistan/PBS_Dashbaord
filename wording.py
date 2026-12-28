@@ -172,3 +172,23 @@ def chart(fig):
         if getattr(trace, "hovertemplate", None):
             tip = re.sub(r"(^|<br>|<extra>)(?:_x|_y|x|y|value|variable|index|v|label)=", r"\1", trace.hovertemplate)
             trace.hovertemplate = tip.replace("YoY %", "Yearly change (%)")
+
+
+# The sheet heads five columns with one merged name and puts TT1 to TT5 underneath,
+# which the loader reads as "Pregnant Women", "Pregnant Women-1" and so on.
+DOSES = {f"{who}{f'-{n - 1}' if n > 1 else ''}": f"{said}, TT{n}"
+         for who, said in (("Pregnant Women", "Pregnant women"), ("Childbearing age women", "Women of childbearing age"))
+         for n in range(1, 6)}
+
+
+class DoseNames:
+    """The loaders, with the tetanus (TT) doses named as in the Excel sheet."""
+
+    def __init__(self, loaders):
+        self._loaders = loaders
+
+    def __getattr__(self, name):
+        return getattr(self._loaders, name)
+
+    def load_immunization_monthly(self, *args):
+        return self._loaders.load_immunization_monthly(*args).rename(columns=DOSES)
