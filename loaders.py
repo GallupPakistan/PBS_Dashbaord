@@ -119,10 +119,10 @@ def load_district_crime(province):
         data.insert(0, "District", "Islamabad")
         data = data.drop(columns=["Year"])
     else:
-        data = df.iloc[5:].copy()
-        data = data.iloc[:, 1:17]
+        data = df.iloc[4:, 1:17].copy()  # KP has its first district, Peshawar, where the others number their columns
         data.columns = DISTRICT_COLS
         data = data.dropna(subset=["District"])
+        data = data[~data["District"].astype(str).str.strip().str.isdigit()]
         data = data[~data["All Reported"].isna()]
         total_labels = {"total", "grand total", "g total"}
         data = data[~data["District"].astype(str).str.strip().str.lower().isin(total_labels)]

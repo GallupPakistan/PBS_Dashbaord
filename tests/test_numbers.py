@@ -97,6 +97,13 @@ def test_national_tb_total_equals_the_provinces(year):
             assert table.loc[national, column].iloc[0] == table.loc[~national, column].sum(), f"{quarter}, {column}"
 
 
+@pytest.mark.parametrize("province, printed", [
+    ("Punjab", 1132901), ("Sindh", 72532), ("KP", 217340), ("Balochistan", 13843)])
+def test_districts_add_up_to_the_province(province, printed):
+    import loaders
+    assert loaders.load_district_crime(province)["All Reported"].sum() == printed
+
+
 def test_accidents_in_an_unfinished_year_are_compared():
     """The 2025 sheet ends in June, and the chart that compares the regions was empty."""
     import loaders
