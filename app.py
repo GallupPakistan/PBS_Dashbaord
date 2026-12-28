@@ -43,6 +43,8 @@ st.markdown("""
   [data-testid="stMarkdownContainer"]:has(h4) {margin-bottom: 0 !important;}
   .st-key-chart_main, .st-key-chart_body {gap: 0.7rem;}
 
+  .st-key-numbers [data-testid="stColumn"] [data-testid="stVerticalBlock"] {gap: 0 !important;}
+  .st-key-numbers [data-testid="stCaptionContainer"] {padding-left: 15px;}
   /* Key numbers: one quiet row, not a set of cards */
   [data-testid="stMetric"] {border-left: 1px solid var(--line); padding: 0 0 0 14px;}
   [data-testid="stMetricLabel"] p {font-size: 13px; color: var(--muted);}
@@ -92,6 +94,9 @@ st.markdown("""
     h4 {font-size: 19px !important; line-height: 1.3 !important;}
     [data-testid="stCaptionContainer"] p, [data-testid="stAlert"] p {font-size: 15px;}
 
+    /* The chart toolbar would cover the chart's title on a narrow screen */
+    [data-testid="stPlotlyChart"] .modebar-container, [data-testid="stPlotlyChart"] .modebar {display: none !important;}
+
     /* Key numbers go below the chart, two to a row */
     [data-testid="stLayoutWrapper"]:has(> .st-key-numbers) {order: 5; margin-top: 10px;}
     [data-testid="stLayoutWrapper"]:has(> .st-key-notes) {order: 6;}
@@ -106,36 +111,36 @@ st.markdown("""
 
 st.markdown("""
 <div class="pbs-header">
-  <h1>Pakistan Bureau of Statistics — Social Statistics Dashboard</h1>
-  <p>Source: pbs.gov.pk/social-statistics-2 · data cleaned & consolidated across 31 published files</p>
+  <h1>Pakistan Bureau of Statistics: Social Statistics Dashboard</h1>
+  <p>Source: Pakistan Bureau of Statistics (pbs.gov.pk/social-statistics-2), compiled from 31 published files</p>
 </div>
 """, unsafe_allow_html=True)
 
 CATEGORIES = {
     "Crime": [
-        "Crime by type — annual trend",
+        "Crime by type, annual trend",
         "Crime by type & province",
         "Cyber crime",
         "Month-wise crime",
         "District-wise crime",
-        "Traffic accidents — yearly",
+        "Traffic accidents, yearly",
         "Appeals & petitions (High Courts)",
     ],
     "Tourism & Heritage": [
         "Museum visitors 2015–2025",
         "Heritage site visitors 2015–2025",
-        "Museums & heritage — monthly (2022–2025)",
+        "Museums & heritage, monthly (2022–2025)",
         "Zoo statistics",
         "Tourist arrivals by region",
         "Tourist arrivals by mode",
     ],
     "Health": [
         "Health institutes & beds",
-        "Immunization — yearly",
-        "Immunization — monthly",
+        "Immunization, yearly",
+        "Immunization, monthly",
         "HIV/AIDS treatment centres",
-        "Traffic accidents — monthly (Islamabad)",
-        "Veterinary registrations — monthly",
+        "Traffic accidents, monthly (Islamabad)",
+        "Veterinary registrations, monthly",
         "TB by province",
         "Dental doctors (registered, PMDC)",
         "Hospitals, dispensaries & beds by province",
@@ -144,7 +149,7 @@ CATEGORIES = {
         "Documentary films",
         "Dramas & plays",
         "TV sets by province",
-        "Telecom subscribers — monthly",
+        "Telecom subscribers, monthly",
     ],
     "Education": [
         "Schools",
@@ -174,7 +179,7 @@ def pie(df=None, names=None, values=None, title="", hole=0.45):
 
 def render_dataset(dataset):
     # ============ CRIME ============
-    if dataset == "Crime by type — annual trend":
+    if dataset == "Crime by type, annual trend":
         CA.render_crime_annual()
     elif dataset == "Crime by type & province":
         CA.render_crime_province()
@@ -184,7 +189,7 @@ def render_dataset(dataset):
         CA.render_month_wise()
     elif dataset == "District-wise crime":
         CA.render_district()
-    elif dataset == "Traffic accidents — yearly":
+    elif dataset == "Traffic accidents, yearly":
         CA.render_traffic_yearly()
     elif dataset == "Appeals & petitions (High Courts)":
         AP.render_appeals()
@@ -196,7 +201,7 @@ def render_dataset(dataset):
     elif dataset == "Heritage site visitors 2015–2025":
         HR.render_heritage()
 
-    elif dataset == "Museums & heritage — monthly (2022–2025)":
+    elif dataset == "Museums & heritage, monthly (2022–2025)":
         HR.render_monthly()
 
     elif dataset == "Zoo statistics":
@@ -212,19 +217,19 @@ def render_dataset(dataset):
     elif dataset == "Health institutes & beds":
         HA.render_health_institutes()
 
-    elif dataset == "Immunization — yearly":
+    elif dataset == "Immunization, yearly":
         HA.render_immunization_yearly()
 
-    elif dataset == "Immunization — monthly":
+    elif dataset == "Immunization, monthly":
         HA.render_immunization_monthly()
 
     elif dataset == "HIV/AIDS treatment centres":
         HA.render_hiv()
 
-    elif dataset == "Traffic accidents — monthly (Islamabad)":
+    elif dataset == "Traffic accidents, monthly (Islamabad)":
         HA.render_traffic_monthly()
 
-    elif dataset == "Veterinary registrations — monthly":
+    elif dataset == "Veterinary registrations, monthly":
         HA.render_veterinary_monthly()
 
     elif dataset == "TB by province":
@@ -245,7 +250,7 @@ def render_dataset(dataset):
     elif dataset == "TV sets by province":
         MA.render_tv_sets()
 
-    elif dataset == "Telecom subscribers — monthly":
+    elif dataset == "Telecom subscribers, monthly":
         MA.render_telecom_monthly()
 
     # ============ EDUCATION ============
@@ -298,5 +303,5 @@ with st.container(key="phone_topics"):
 chart_page.show(dataset, lambda: render_dataset(dataset))
 
 st.divider()
-st.caption("Built for internal use — data cleaned from PBS published Excel files. Some files had inconsistent "
-           "formats, single-year snapshots, or mislabeled content; see notes on individual tabs where relevant.")
+st.caption("Data from Excel files published by the Pakistan Bureau of Statistics. Some files cover a single year or use "
+           "different formats; notes appear with the topics they affect.")
