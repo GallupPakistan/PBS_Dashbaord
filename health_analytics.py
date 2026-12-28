@@ -533,7 +533,7 @@ def render_tb():
     kpi_row([
         ("Total TB cases (B+)", f"{int(pak['TB Cases B+'].iloc[0]):,}" if len(pak) else "N/A", quarter),
         ("Total cases (all types)", f"{int(pak['Total'].iloc[0]):,}" if len(pak) else "N/A", None),
-        ("Avg treatment success", f"{df['% Treatment Success'].mean()*100:.1f}%", None),
+        ("Avg treatment success", f"{no_pak['% Treatment Success'].mean()*100:.1f}%", None),
         ("Highest-burden province", no_pak.set_index('Province/Region')['Total'].idxmax(), None),
         ("Provinces/regions", str(len(no_pak)), None),
     ])

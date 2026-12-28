@@ -258,6 +258,15 @@ def _plain(text):
     return re.sub(r"[^a-z0-9]+", " ", (text or "").lower()).strip()
 
 
+def _short_quarters(fig):
+    """"1st Quarter, 2022 January to March" is too long under a point: write Q1 there.
+    The full name still shows when a point is tapped."""
+    names = list(dict.fromkeys(v for t in fig.data if getattr(t, "x", None) is not None for v in t.x if isinstance(v, str)))
+    short = [re.sub(r"^\s*(\d)\w*\s+Quarter\b.*", r"Q\1", n) for n in names]
+    if names and all(re.fullmatch(r"Q\d", n) for n in short):
+        fig.update_xaxes(tickmode="array", tickvals=names, ticktext=short)
+
+
 def _without_choices(title, chosen):
     """A chart's title without the filter choices already written above it:
     "Monthly doses: 0-11 months (2022)" becomes "Monthly doses"."""
@@ -558,6 +567,9 @@ class ChartPage:
         if self._visible():
             wording.chart(fig)
             chart_colours.apply(fig)
+            _short_quarters(fig)
+            # A figure written at the edge of the plot is not cut off
+            fig.update_traces(cliponaxis=False, selector=lambda t: t.type == "scatter" and "text" in (t.mode or ""))
             title = _without_choices(fig.layout.title.text or "", self.chosen)
             fig.update_layout(title_text=title)
             if _on_phone():

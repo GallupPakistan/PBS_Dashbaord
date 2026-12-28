@@ -11,16 +11,6 @@ import warnings
 import xlrd  # noqa: F401  Loaded here once, because pandas fails if two first visitors make it load at the same moment
 
 warnings.filterwarnings("ignore")
-import loaders as L
-import crime_analytics as CA
-import tourism_analytics as TA
-import heritage_analytics as HR
-import health_analytics as HA
-import health_extra as HX
-import appeals_analytics as AP
-import media_analytics as MA
-import education_analytics as EA
-import chart_helpers as CH
 
 
 @st.cache_resource(show_spinner=False)
@@ -30,9 +20,9 @@ def loading_lock():
 
 def load_layout():
     """When this repository is updated, the server that is already running re-reads
-    app.py but keeps the other files as they were. The layout files change together
-    with app.py, so load them again whenever one of them is newer than its copy in memory."""
-    names = ("wording", "chart_colours", "chart_page")
+    app.py but keeps the other files as they were. So load the files that change together
+    with app.py again whenever one of them is newer than its copy in memory."""
+    names = ("loaders", "health_analytics", "wording", "chart_colours", "chart_page")
     files = {name: os.stat(os.path.join(os.path.dirname(os.path.abspath(__file__)), name + ".py")).st_mtime_ns for name in names}
     with loading_lock():
         if any(name in sys.modules and getattr(sys.modules[name], "file_time", None) != files[name] for name in names):
@@ -44,6 +34,18 @@ def load_layout():
 
 
 chart_page = load_layout()
+
+# After load_layout, so that nobody imports a file while it is being loaded again
+import loaders as L
+import crime_analytics as CA
+import tourism_analytics as TA
+import heritage_analytics as HR
+import health_analytics as HA
+import health_extra as HX
+import appeals_analytics as AP
+import media_analytics as MA
+import education_analytics as EA
+import chart_helpers as CH
 
 CH.reset_counter()
 chart_page.install(CA, TA, HR, HA, HX, AP, MA, EA, CH)

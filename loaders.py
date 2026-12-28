@@ -572,7 +572,7 @@ def load_tb_by_province(year):
     for i in range(len(marker_rows) - 1):
         h, next_h = marker_rows[i], marker_rows[i + 1]
         label = str(df.iloc[h, 0]).replace("Period:", "").strip()
-        block = df.iloc[h + 3:h + 11].copy()
+        block = df.iloc[h + 3:h + 12].copy()  # a header row, seven provinces/regions, then Pakistan
         block.columns = cols
         block = block.dropna(subset=["Province/Region"])
         for c in cols[1:]:
