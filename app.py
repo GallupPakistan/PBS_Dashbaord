@@ -361,6 +361,7 @@ with st.container(key="topics"):
              on_change=open_dataset)
 
 chart_page.show(dataset, lambda: render_dataset(dataset))
+chart_page.watch_screen()
 
 st.divider()
 st.caption("Source: Pakistan Bureau of Statistics (pbs.gov.pk/social-statistics-2), compiled from 31 published Excel files. "

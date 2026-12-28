@@ -26,6 +26,8 @@ SHARED_CONTROLS = {"museum_rank_metric": 3, "heritage_rank_metric": 3, "mon_year
 # More value labels than this on a line chart overlap at phone width.
 MAX_PHONE_LABELS = 6
 MAX_PHONE_NAMES = 16
+# Up to this many sideways bars, each name sits above its bar, in full.
+MAX_NAMES_ABOVE = 12
 # Axis names that add nothing next to labels such as 2019 or March.
 PLAIN_AXES = {None, "", "Year", "Month", "Quarter"}
 
@@ -52,7 +54,32 @@ _NOTES = {"info", "warning", "caption", "write", "markdown", "dataframe"}
 
 
 def _on_phone():
-    return "Mobi" in (st.context.headers.get("User-Agent") or "")
+    """The page switches to its phone layout below 768px, so the charts follow the
+    width the browser reports. Until it has, the kind of browser decides."""
+    narrow = (st.session_state.get("screen") or {}).get("narrow")
+    return "Mobi" in (st.context.headers.get("User-Agent") or "") if narrow is None else narrow
+
+
+_screen = st.components.v2.component("gallup_screen_width", js="""
+export default function({setStateValue, data}) {
+  let known = data.phone;
+  const check = () => {
+    const narrow = window.innerWidth < 768;
+    if (narrow === known) return;
+    known = narrow;
+    setStateValue("narrow", narrow);
+  };
+  let timer;
+  const later = () => { clearTimeout(timer); timer = setTimeout(check, 300); };
+  check();
+  window.addEventListener("resize", later);
+  return () => { clearTimeout(timer); window.removeEventListener("resize", later); };
+}""")
+
+
+def watch_screen():
+    """Redraw the charts when the browser turns out narrower or wider than thought."""
+    _screen(key="screen", data={"phone": _on_phone()}, height=1, on_narrow_change=lambda: None)
 
 
 def _wrap(text, width):
@@ -95,6 +122,21 @@ def _short(name, room=22):
     return name if len(name) <= room else name[:room - 1].rstrip() + "…"
 
 
+def _names_above(fig):
+    """Write each name above its sideways bar instead of beside it, so the bars
+    can use the whole width. Returns the chart height, or 0 if it doesn't apply."""
+    names = _categories(fig, "y")
+    if len(fig.data) != 1 or fig.data[0].type != "bar" or not 0 < len(names) <= MAX_NAMES_ABOVE:
+        return 0
+    slot = 42
+    for name in names:
+        fig.add_annotation(x=0, xref="paper", xanchor="left", y=name, yanchor="middle", yshift=slot * 0.42,
+                           text=_short(name, 44), showarrow=False, font=dict(size=13), align="left")
+    fig.update_yaxes(showticklabels=False, ticks="")
+    fig.update_layout(bargap=0.55)
+    return slot * len(names) + 18
+
+
 def _fit_names(fig):
     """Shorten long names beside the bars and give the chart the height they
     need. The full name still shows on tap."""
@@ -120,13 +162,20 @@ def _fit_phone(fig, beside_switch):
     and the unit above it instead of at the sides, a height that suits a narrow
     screen, and no words running into each other. The values, chart type and
     colours stay the same, and tapping a point shows its value."""
-    # What the vertical axis measures reads across the top, not up the side
-    unit = "" if _categories(fig, "y") else (fig.layout.yaxis.title.text or "").replace("<br>", " ")
+    # What the chart measures reads across the top, not along its sides. Names such
+    # as Punjab or Murder explain themselves, so their side needs no title at all.
+    sideways = bool(_categories(fig, "y")) and all(t.type == "bar" for t in fig.data)
+    unit = (fig.layout.xaxis.title.text if sideways else "" if _categories(fig, "y") else fig.layout.yaxis.title.text) or ""
+    unit = "<br>".join(textwrap.wrap(unit.replace("<br>", " "), 23 if beside_switch else 48))
+    if sideways:  # every bar carries its value, so the numbers underneath only repeat it
+        fig.update_xaxes(title_text="", showticklabels=False)
+    elif _categories(fig, "x"):
+        fig.update_xaxes(title_text="")
     lines = textwrap.wrap(fig.layout.title.text or "", 23 if beside_switch else 36)
     title = [f"<b>{line}</b>" for line in lines] + ([f'<span style="font-weight:400;color:#526079">{unit}</span>'] if unit else [])
     fig.update_layout(title=dict(text="<br>".join(title), font=dict(size=14, weight="normal"), x=0, xanchor="left", xref="container",
                                  y=1, yanchor="top", yref="container", pad=dict(l=0, t=11, b=0)))
-    top = max(14 + 19 * len(title), 46 if beside_switch else 0)
+    top = max(14 + 19 * (len(title) + unit.count("<br>")), 46 if beside_switch else 0)
     fig.for_each_yaxis(lambda a: a.update(title_text="", tickfont_size=13))
     fig.for_each_xaxis(lambda a: a.update(
         title_text="" if a.title.text in PLAIN_AXES else _wrap(a.title.text, 26), title_font_size=14, tickfont_size=13))
@@ -140,8 +189,7 @@ def _fit_phone(fig, beside_switch):
     fig.update_xaxes(automargin=True)
     fig.update_yaxes(automargin=True)
 
-    height = 330 if (fig.layout.height or 0) < 500 else 480
-    height += _fit_names(fig)
+    height = _names_above(fig) or (330 if (fig.layout.height or 0) < 500 else 480) + _fit_names(fig)
 
     labelled = [t for t in fig.data if t.type == "scatter" and "text" in (t.mode or "")]
     if sum(len(t.x) if t.x is not None else 0 for t in labelled) > MAX_PHONE_LABELS:
@@ -158,9 +206,13 @@ def _fit_phone(fig, beside_switch):
     round_or_boxes = all(t.type in ("pie", "treemap") for t in fig.data)
     words_below = bool(_categories(fig, "x")) or any(
         isinstance(v, str) for t in fig.data if getattr(t, "x", None) is not None for v in list(t.x)[:1])
-    below = 4 if round_or_boxes else (80 if words_below else 34) + (22 if fig.layout.xaxis.title.text else 0)
+    below = 4 if round_or_boxes or sideways else (80 if words_below else 34) + (22 if fig.layout.xaxis.title.text else 0)
     # Sideways bars need room for the value written after the longest one
     right = 54 if any(t.type == "bar" and t.orientation == "h" for t in fig.data) else 8
+    if sideways and not fig.layout.yaxis.showticklabels and fig.layout.annotations:
+        # Nothing is written beside or under these bars, so they need no margin there
+        fig.update_xaxes(automargin=False, ticks="")
+        fig.update_yaxes(automargin=False)
     fig.update_layout(height=height + top - 14 + 24 * rows,
                       margin=dict(l=0, r=right, t=top, b=below + 24 * rows if rows else 4))
     if rows:
@@ -327,7 +379,7 @@ class ChartPage:
         if self._visible():
             wording.chart(fig)
             if _on_phone():
-                unit = fig.layout.yaxis.title.text or ""
+                unit = (fig.layout.xaxis if _categories(fig, "y") else fig.layout.yaxis).title.text or ""
                 titled = bool(fig.layout.title.text)
                 # Room for the unit, and any title, to the left of the switch?
                 beside = 0 < self.switch <= 6 or bool(self.switch) and not titled and len(unit) + self.switch < 28
