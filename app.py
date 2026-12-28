@@ -39,7 +39,7 @@ st.markdown("""
   .pbs-header h1 {font-size: 24px !important; font-weight: 800; letter-spacing: -0.01em; color: var(--navy); margin: 0; padding: 0;}
   .pbs-header p {font-size: 14px; margin: 0; color: var(--muted);}
 
-  [data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] p {color: var(--muted) !important;}
+  [data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] p {color: var(--muted) !important; opacity: 1 !important;}
   h4 {font-size: 21px !important; font-weight: 700 !important; color: var(--navy); padding: 0 !important; margin: 0 !important;}
   [data-testid="stMarkdownContainer"]:has(h4) {margin-bottom: 0 !important;}
   .st-key-chart_main, .st-key-chart_body {gap: 0.7rem;}
@@ -80,9 +80,9 @@ st.markdown("""
 
   /* List of charts beside the chart */
   .st-key-laptop_charts, .st-key-laptop_charts [data-testid="stElementContainer"], .st-key-laptop_charts [data-testid="stRadio"] {width: 100% !important;}
-  .st-key-laptop_charts [role="radiogroup"] {flex-direction: column; gap: 0 !important;}
+  .st-key-laptop_charts [role="radiogroup"] {flex-direction: column; align-items: stretch; gap: 0 !important; width: 100% !important;}
   .st-key-laptop_charts [role="radiogroup"] label {border: 0 !important; border-left: 3px solid var(--line) !important;
-      border-radius: 0 !important; background: none !important; padding: 7px 14px !important; width: 100%;}
+      border-radius: 0 !important; background: none !important; padding: 7px 14px !important; width: 100% !important; max-width: none !important; box-sizing: border-box;}
   .st-key-laptop_charts [role="radiogroup"] label:has(input:checked) {border-left-color: var(--amber) !important; background: var(--wash) !important;}
   .st-key-laptop_charts [role="radiogroup"] label:has(input:checked) p {font-weight: 600; color: var(--navy);}
 
