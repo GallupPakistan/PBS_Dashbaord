@@ -150,18 +150,9 @@ st.markdown("""
   .st-key-filter_bar [data-testid="stPopover"] button:is(:hover, [aria-expanded="true"]) {border-color: var(--navy) !important;}
   .st-key-filter_bar [data-testid="stPopover"] button p {font-size: 14px !important; font-weight: 600 !important; color: var(--navy); white-space: nowrap;}
   .st-key-filter_bar [data-testid="stPopover"] button [data-testid="stIconMaterial"] {color: var(--navy);}
-  .st-key-chart_main:has([class*="st-key-filters_on_"]:not(.st-key-filters_on_0)) .st-key-filter_bar [data-testid="stPopover"] button {background: var(--navy) !important; border-color: var(--navy) !important;}
-  .st-key-chart_main:has([class*="st-key-filters_on_"]:not(.st-key-filters_on_0)) .st-key-filter_bar [data-testid="stPopover"] button :is(p, [data-testid="stIconMaterial"]) {color: #FFFFFF !important;}
-  .st-key-chart_main:has([class*="st-key-filters_on_"]:not(.st-key-filters_on_0)) .st-key-filter_bar [data-testid="stPopover"] button p::after {display: inline-block; min-width: 18px; margin-left: 7px; border-radius: 9px; background: var(--amber); color: var(--navy); font-size: 12px; line-height: 18px; font-weight: 700; text-align: center;}
-  .st-key-chart_main:has(.st-key-filters_on_1) .st-key-filter_bar [data-testid="stPopover"] button p::after {content: "1";}
-  .st-key-chart_main:has(.st-key-filters_on_2) .st-key-filter_bar [data-testid="stPopover"] button p::after {content: "2";}
-  .st-key-chart_main:has(.st-key-filters_on_3) .st-key-filter_bar [data-testid="stPopover"] button p::after {content: "3";}
-  .st-key-chart_main:has(.st-key-filters_on_4) .st-key-filter_bar [data-testid="stPopover"] button p::after {content: "4";}
-  .st-key-chart_main:has(.st-key-filters_on_5) .st-key-filter_bar [data-testid="stPopover"] button p::after {content: "5";}
-  .st-key-chart_main:has(.st-key-filters_on_6) .st-key-filter_bar [data-testid="stPopover"] button p::after {content: "6";}
-  .st-key-chart_main:has(.st-key-filters_on_7) .st-key-filter_bar [data-testid="stPopover"] button p::after {content: "7";}
-  .st-key-chart_main:has(.st-key-filters_on_8) .st-key-filter_bar [data-testid="stPopover"] button p::after {content: "8";}
-  .st-key-chart_main:has(.st-key-filters_on_9) .st-key-filter_bar [data-testid="stPopover"] button p::after {content: "9";}
+  .st-key-chart_main:has([class*="st-key-filters_on_"]) .st-key-filter_bar [data-testid="stPopover"] button {background: var(--navy) !important; border-color: var(--navy) !important;}
+  .st-key-chart_main:has([class*="st-key-filters_on_"]) .st-key-filter_bar [data-testid="stPopover"] button :is(p, [data-testid="stIconMaterial"]) {color: #FFFFFF !important;}
+  .st-key-chart_main:has([class*="st-key-filters_on_"]) .st-key-filter_bar [data-testid="stPopover"] button p::after {display: inline-block; min-width: 18px; padding: 0 5px; box-sizing: border-box; margin-left: 7px; border-radius: 9px; background: var(--amber); color: var(--navy); font-size: 12px; line-height: 18px; font-weight: 700; text-align: center;}
 
   /* Its panel: a box for each filter, with its name above what is chosen */
   [data-testid="stPopoverBody"]:has(.st-key-filter_sheet) {padding: 14px !important; width: 380px; border-radius: 10px !important;}
@@ -338,6 +329,10 @@ st.markdown("""
     .st-key-numbers [data-testid="stHorizontalBlock"] {flex-flow: row wrap; gap: 12px 10px;}
     .st-key-numbers [data-testid="stColumn"] {min-width: calc(50% - 5px); flex: 1 1 calc(50% - 5px); width: auto;}
   }
+</style>
+<style>
+""" + "\n".join(f'.st-key-chart_main:has(.st-key-filters_on_{n}) .st-key-filter_bar [data-testid="stPopover"] button p::after {{content: "{n}";}}'
+                for n in range(1, chart_page.MOST_COUNTED + 1)) + """
 </style>
 """, unsafe_allow_html=True)
 

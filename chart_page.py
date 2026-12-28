@@ -44,6 +44,9 @@ NO_EFFECT = {
 # In the Filters panel, a filter with longer names than this takes a whole row.
 MAX_HALF_ROW = 15
 
+# The highest number the Filters button can show.
+MOST_COUNTED = 60
+
 # A list of choices longer than this can be searched by typing.
 MAX_LIST_WITHOUT_SEARCH = 15
 
@@ -343,7 +346,7 @@ class ChartPage:
         self.places, self.body, self.notes, self.phone = places, body, notes, phone
         self.titles, self.numbers, self.boxes = [], [], []
         self.sheet, self.chosen = None, []  # the panel that the Filters button opens
-        self.changed = 0  # filters set to something other than what the chart opens with
+        self.applied = None  # how many choices differ from what the chart opens with; None = untouched
         self.numbers_for = []  # filter choices that only the key numbers follow here
         self.switch = 0  # length of the words on the Count / % switch just drawn
         self.current = -1  # -1 = before the first chart
@@ -430,7 +433,9 @@ class ChartPage:
             return
         self.sheet.button("Show chart", key="show_chart", type="primary", width="stretch", on_click=_close_lists)
         if self.chosen:
-            self.places["said"].container(key=f"filters_on_{min(self.changed, 9)}").caption(", ".join(self.chosen))
+            # "on_0": changed, but every name was cleared, so there is no number to show
+            state = "off" if self.applied is None else f"on_{min(self.applied, MOST_COUNTED)}"
+            self.places["said"].container(key=f"filters_{state}").caption(", ".join(self.chosen))
 
     def _filter(self, kind, label, options, kwargs):
         """One box for each filter, showing its name and what is chosen now, in the panel
@@ -516,7 +521,11 @@ class ChartPage:
         if kind == "multiselect" and not value:
             self.body.info(f"Nothing is chosen. Open Filters and tick at least one.")
         if label != "View as":
-            self.changed += sorted(value, key=str) != sorted(usual, key=str) if kind == "multiselect" else value != usual
+            if kind == "multiselect":
+                if set(value) != set(usual):  # every ticked name counts
+                    self.applied = (self.applied or 0) + len(value)
+            elif value != usual:
+                self.applied = (self.applied or 0) + 1
             words = kwargs.get("format_func", str)
             if kind == "multiselect":
                 self.chosen.append(f"{len(value)} of {len(options)} chosen")
