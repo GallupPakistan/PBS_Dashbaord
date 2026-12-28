@@ -24,8 +24,9 @@ import wording
 # {widget key: how many of the following charts it affects}
 SHARED_CONTROLS = {"museum_rank_metric": 3, "heritage_rank_metric": 3, "mon_year": 2}
 
-# More value labels than this on a line chart overlap at phone width.
+# More value labels than this on a line chart run into each other.
 MAX_PHONE_LABELS = 6
+MAX_LAPTOP_LABELS = 14
 MAX_PHONE_NAMES = 16
 # Up to this many sideways bars, each name sits above its bar, in full.
 MAX_NAMES_ABOVE = 12
@@ -192,10 +193,7 @@ def _fit_phone(fig, beside_switch):
 
     height = _names_above(fig) or (330 if (fig.layout.height or 0) < 500 else 480) + _fit_names(fig)
 
-    labelled = [t for t in fig.data if t.type == "scatter" and "text" in (t.mode or "")]
-    if sum(len(t.x) if t.x is not None else 0 for t in labelled) > MAX_PHONE_LABELS:
-        for t in labelled:
-            t.mode = "+".join(m for m in t.mode.split("+") if m != "text") or "markers"
+    _drop_labels(fig, MAX_PHONE_LABELS)
     for t in fig.data:
         if t.type == "heatmap" and t.texttemplate and len(_categories(fig, "x")) > 6:
             t.texttemplate = None  # the figures don't fit inside the squares
@@ -230,6 +228,15 @@ def _plain(text):
     return re.sub(r"[^a-z0-9]+", " ", (text or "").lower()).strip()
 
 
+def _drop_labels(fig, most):
+    """Take the figures off a line chart that has too many to read. Each one still
+    shows when its point is pointed at or tapped."""
+    labelled = [t for t in fig.data if t.type == "scatter" and "text" in (t.mode or "")]
+    if sum(len(t.x) if t.x is not None else 0 for t in labelled) > most:
+        for t in labelled:
+            t.mode = "+".join(m for m in t.mode.split("+") if m != "text") or "markers"
+
+
 def _fit_laptop(fig, heading):
     """Use the space at the top of a chart: its title becomes a quiet line under the
     heading, dropped if it only repeats the heading, and a short legend sits on one
@@ -245,6 +252,8 @@ def _fit_laptop(fig, heading):
         title=dict(text=title and f'<span style="font-weight:400">{title}</span>', x=0, xanchor="left", xref="container", y=1, yanchor="top", yref="container",
                    pad=dict(l=0, t=4, b=0), font=dict(size=14, weight="normal", color="#526079", family="Plus Jakarta Sans, Source Sans, sans-serif")),
         margin_t=top)
+    _drop_labels(fig, MAX_LAPTOP_LABELS)
+    fig.for_each_yaxis(lambda a: a.update(nticks=6) if a.type != "category" and not _categories(fig, "y") else None)
     if above:
         fig.update_layout(legend=dict(orientation="h", x=0, xanchor="left", y=1, yanchor="top", yref="container",
                                       title_text="", font_size=13))
@@ -289,14 +298,12 @@ class _Box:
 
 
 class ChartPage:
-    def __init__(self, topic, selected, filters, head, chart_filters, body, notes, filter_bar=None):
+    def __init__(self, topic, selected, places, body, notes, phone):
         self.topic, self.selected = topic, selected
-        # Filters for the whole topic, and those for the chart on show
-        self.filters, self.chart_filters = filters, chart_filters
-        self.body, self.notes = body, notes
-        self.head = head  # the row with the chart's heading and its Count / % switch
+        # places: heading, filter_bar, choices and switch
+        self.places, self.body, self.notes, self.phone = places, body, notes, phone
         self.titles, self.numbers, self.boxes = [], [], []
-        self.filter_bar, self.sheet, self.chosen = filter_bar, None, []  # phones only
+        self.sheet, self.chosen, self.chart_title = None, [], ""
         self.switch = 0  # length of the words on the Count / % switch just drawn
         self.current = -1  # -1 = before the first chart
         self._kept = st.session_state.setdefault("kept_choices", {})
@@ -326,7 +333,7 @@ class ChartPage:
                 return made[i]
             return make
 
-        parent = self._parent(self.filters)
+        parent = self._parent(self.places["choices"])
         count = spec if isinstance(spec, int) else len(spec)
         return [_Box(self, column(i), parent) for i in range(count)]
 
@@ -353,7 +360,7 @@ class ChartPage:
             self.titles.append(wording.title(re.sub(r"^\d+[.] *", "", text[5:].strip())))
             self.current += 1
             if self._visible():
-                self.head.markdown(f"#### {self.titles[-1]}")
+                self.places["heading"].markdown(f"#### {self.titles[-1]}")
             return None
         return self._draw("markdown", text, *args, **kwargs)
 
@@ -366,11 +373,11 @@ class ChartPage:
             self._draw("metric", wording.number_label(label), value, delta, **kwargs)
 
     def _filter_sheet(self):
-        """On phones the filters live in a panel that opens over the chart."""
+        """The filters live in a panel that opens over the chart from one button."""
         if self.sheet is None:
             closed = st.session_state.setdefault("filters_closed", 0)
             # A new key each time "Show chart" is tapped, which closes the panel
-            self.sheet = self.filter_bar.popover("Filters", icon=":material/tune:", width="content",
+            self.sheet = self.places["filter_bar"].popover("Filters", icon=":material/tune:", width="content",
                                                  key=f"filters|{self.topic}|{self.selected}|{closed}").container(key="filter_sheet")
         return self.sheet
 
@@ -378,8 +385,11 @@ class ChartPage:
         if self.sheet is None:
             return
         self.sheet.button("Show chart", key="show_chart", type="primary", width="stretch", on_click=_close_filters)
-        if self.chosen:
-            self.filter_bar.caption(", ".join(self.chosen))
+        # What is chosen now, leaving out anything the chart's own title already says
+        said = "" if self.phone else f" {_plain(self.chart_title)} "
+        chosen = [c for c in self.chosen if f" {_plain(c)} " not in said]
+        if chosen:
+            self.places["choices"].caption(", ".join(chosen))
 
     def _widget(self, kind, label, options, kwargs):
         name = kwargs.get("key") or label
@@ -398,20 +408,15 @@ class ChartPage:
                 st.session_state[key] = kept
                 for arg in ("index", "default", "value"):
                     kwargs.pop(arg, None)
-        if self.current >= 0:
-            area = self.chart_filters
-        else:
-            area = self._area() if self._box() else self.filters
         if label == "View as" and self._visible():
-            phone = self.filter_bar is not None
-            area = (self.body if phone else self.head).container(key="view_as", width="stretch" if phone else "content")
+            area = self.places["switch"] or self.body.container(key="view_as")
             self.switch = sum(len(str(o)) for o in options)
-        elif self.filter_bar is not None:
+        else:
             area = self._filter_sheet()
         draw = getattr(area, kind)
         value = draw(label, **kwargs) if options is None else draw(label, options, **kwargs)
         self._kept[key] = value
-        if self.filter_bar is not None and label != "View as":
+        if label != "View as":
             words = kwargs.get("format_func", str)
             if kind == "multiselect":
                 self.chosen.append(", ".join(map(words, value)) if len(value) < 3 else f"{len(value)} selected")
@@ -426,7 +431,7 @@ class ChartPage:
         if box and box._fixed:
             area = box._area()
         elif self.current < 0:
-            area = self.notes if name in _NOTES else self.filters
+            area = self.notes if name in _NOTES else self.places["choices"]
         elif self._visible():
             area = self._area()
         else:
@@ -450,6 +455,7 @@ class ChartPage:
                     return self._area().container(key="chart_beside_switch").plotly_chart(fig, *args, **kwargs)
             else:
                 _fit_laptop(fig, self.titles[-1] if self.titles else "")
+                self.chart_title = f"{self.titles[-1] if self.titles else ''} {fig.layout.title.text or ''}"
         return self._draw("plotly_chart", fig, *args, **kwargs)
 
     def __getattr__(self, name):
@@ -477,28 +483,37 @@ def _picked(key, widget_key):
         st.session_state[key] = st.session_state[widget_key]
 
 
-def show(topic, render):
-    """Run `render` and show only the chart the visitor picked."""
+def show(topic, render, topic_menu):
+    """Run `render` and show only the chart the visitor picked. `topic_menu` draws
+    the list of topics that sits above the list of charts on wider screens."""
     key = f"chart|{topic}"
     selected = st.session_state.setdefault(key, 0)
 
     with st.container(key="chart_page"):
         side, main = st.columns([1, 3.2], gap="medium")
         with side:
-            chart_list = st.container(key="laptop_charts")
+            with st.container(key="laptop_charts"):
+                topic_menu()
+                chart_list = st.container(key="chart_list")
         with main:
             with st.container(key="chart_main"):
-                filters = st.container(key="filters", horizontal=True)
-                numbers = st.container(key="numbers")
                 phone_picker = st.container(key="phone_charts")
-                filter_bar = st.container(key="filter_bar") if _on_phone() else None
                 head = st.container(key="chart_head", horizontal=True, vertical_alignment="center")
-                chart_filters = st.container(key="chart_filters", horizontal=True)
+                heading = head.container(key="heading")
+                if _on_phone():
+                    filter_bar = choices = st.container(key="filter_bar")
+                    switch = None  # it goes beside the chart's unit
+                else:
+                    filter_bar = head.container(key="filter_bar", width="content")
+                    switch = head.container(key="view_as", width="content")
+                    choices = st.container(key="choices")
                 body = st.container(key="chart_body")
                 buttons = st.container(key="phone_buttons")
+                numbers = st.container(key="numbers")
                 notes = st.container(key="notes")
 
-    page = ChartPage(topic, selected, filters, head, chart_filters, body, notes, filter_bar)
+    places = dict(heading=heading, filter_bar=filter_bar, choices=choices, switch=switch)
+    page = ChartPage(topic, selected, places, body, notes, _on_phone())
     _active.page = page
     try:
         render()
