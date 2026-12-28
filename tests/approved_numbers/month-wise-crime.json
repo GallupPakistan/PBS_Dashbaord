@@ -1,17 +1,17 @@
 {
  "key numbers": {
-  "Total crimes": "207,658",
+  "Total crimes": "1,511,238",
   "Peak month": "August",
-  "Quietest month": "December",
-  "Top crime type": "Robbery"
+  "Quietest month": "February",
+  "Top crime type": "Miscellaneous"
  },
  "1. Total crimes by month": [
-  "bar: 12 values, first [17907], last [15583], total 207658, code a7b7344d5f"
+  "bar: 12 values, first [128299], last [123478], total 1511238, code 673d5a260c"
  ],
  "1. Total crimes by month, Year = 2023": "12 values, first [86840], last [151924], total 1467205, code 2d0b3edb8e",
  "1. Total crimes by month, Year = 2022": "12 values, first [87708], last [92478], total 1119817, code 88370a48d9",
  "2. Cumulative crimes through the year": [
-  "scatter: 12 values, first [17907], last [207658], total 1355289, code f7a94d5b38"
+  "scatter: 12 values, first [128299], last [1511238], total 9655158, code ee37d59031"
  ],
  "2. Cumulative crimes through the year, Year = 2023": "12 values, first [86840], last [1467205], total 8976902, code 7dd952179f",
  "2. Cumulative crimes through the year, Year = 2022": "12 values, first [87708], last [1119817], total 7200846, code beb4c0c38c",
@@ -23,37 +23,37 @@
  "3. Compare specific crime types across months, Year = 2023": "24 values, first [729], last [1161], total 27446, code 57d1360294",
  "3. Compare specific crime types across months, Year = 2022": "24 values, first [612], last [1144], total 25103, code b3285be736",
  "4. Crime type by month": [
-  "heatmap 0: 108 values, first [718], last [1988], total 207658, code b56d4d96d7"
+  "heatmap 0: 132 values, first [718], last [87272], total 1511238, code b294ff781a"
  ],
  "4. Crime type by month, Year = 2023": "108 values, first [729], last [113709], total 1467205, code 37be0f9316",
  "4. Crime type by month, Year = 2022": "108 values, first [612], last [69674], total 1119817, code c0eebeb63b",
  "5. Total for the year by crime type": [
-  "bar: 9 values, first [72955], last [1345], total 207658, code f1088ccf11"
+  "bar: 11 values, first [1040374], last [1345], total 1511238, code 12820dd85f"
  ],
  "5. Total for the year by crime type, Year = 2023": "9 values, first [1006481], last [1653], total 1467205, code bbb38faff8",
  "5. Total for the year by crime type, Year = 2022": "9 values, first [841686], last [1370], total 1119817, code 9ee25b71c1",
  "6. Share of annual total by month": [
-  "pie: 12 values, first [17907], last [15583], total 207658, code a7b7344d5f"
+  "pie: 12 values, first [128299], last [123478], total 1511238, code 673d5a260c"
  ],
  "6. Share of annual total by month, Year = 2023": "12 values, first [86840], last [151924], total 1467205, code 21362bd49f",
  "6. Share of annual total by month, Year = 2022": "12 values, first [87708], last [92478], total 1119817, code 5026a511eb",
  "7. Each month compared with the average month": [
-  "bar: 12 values, first [103.5], last [90.0], total 1200, code c9fe4e1353"
+  "bar: 12 values, first [101.9], last [98.0], total 1200, code 267e5352eb"
  ],
  "7. Each month compared with the average month, Year = 2023": "12 values, first [71.0], last [124.3], total 1200, code ef14c36fd1",
  "7. Each month compared with the average month, Year = 2022": "12 values, first [94.0], last [99.1], total 1200, code 05a803c38e",
  "8. Crime types that change most from month to month": [
-  "bar: 9 values, first [673.44318], last [18.583758], total 2340.7292, code e725b3fe7d"
+  "bar: 11 values, first [10125.415], last [18.583758], total 14626.76, code f9f8d640d2"
  ],
  "8. Crime types that change most from month to month, Year = 2023": "9 values, first [16654.039], last [35.537752], total 23443.349, code 2543d50462",
  "8. Crime types that change most from month to month, Year = 2022": "9 values, first [4015.8515], last [33.465948], total 9565.7009, code 63b39a87fe",
  "9. Peak month per crime type": [
-  "table 9 by 2: 18 values, first [], last [], total 0, code 2a55fb28eb"
+  "table 11 by 2: 22 values, first [], last [], total 0, code 2e42857cc4"
  ],
  "9. Peak month per crime type, Year = 2023": "18 values, first [], last [], total 0, code 6a8a6c130a",
  "9. Peak month per crime type, Year = 2022": "18 values, first [], last [], total 0, code f270e95e2c",
  "10. Full data table": [
-  "table 9 by 14: 126 values, first [718], last [23957], total 415316, code 0a3bff10cd"
+  "table 11 by 14: 154 values, first [718], last [1040374], total 3022476, code 32b94ef376"
  ],
  "10. Full data table, Year = 2023": "126 values, first [729], last [1006481], total 2934410, code 667ba6eccb",
  "10. Full data table, Year = 2022": "126 values, first [612], last [841686], total 2239634, code db3eddc7d8"

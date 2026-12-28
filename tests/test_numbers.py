@@ -107,3 +107,12 @@ def test_accidents_in_an_unfinished_year_are_compared():
     sheet = {region: [n for n in table["Total"].tolist() if n > 0]
              for region, table in loaders.load_traffic_monthly(2025).items()}
     assert {what.removeprefix("scatter "): numbers for what, _, numbers in on_screen(page)} == sheet
+
+
+def test_monthly_crime_adds_up_to_the_yearly_total():
+    """The last two crime types of 2024 were left out, so its total was far too low."""
+    import loaders
+    yearly = loaders.load_crime_annual().set_index("Year")["All Reported"]
+    for year, table in loaders.load_month_wise_crime().items():
+        assert table["Total"].sum() == yearly[year], year
+        assert table.drop(columns=["Crime Type", "Total"]).sum().sum() == yearly[year], f"{year}, by month"

@@ -85,7 +85,9 @@ def load_month_wise_crime():
     years = [2022, 2023, 2024]
     out = {}
     for h, yr in zip(header_rows, years):
-        block = df.iloc[h + 1: h + 10].copy()
+        # Up to the sheet's own total: 2024 lists two crime types more than the other years
+        end = next(r for r in range(h + 1, len(df)) if str(df.iloc[r, 1]).strip() == "Total")
+        block = df.iloc[h + 1: end].copy()
         block = block.iloc[:, 1:]
         block.columns = ["Crime Type"] + months
         for c in months:
