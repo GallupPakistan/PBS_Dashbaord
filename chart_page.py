@@ -26,6 +26,8 @@ SHARED_CONTROLS = {"museum_rank_metric": 3, "heritage_rank_metric": 3, "mon_year
 # More value labels than this on a line chart overlap at phone width.
 MAX_PHONE_LABELS = 6
 MAX_PHONE_NAMES = 16
+# Axis names that add nothing next to labels such as 2019 or March.
+PLAIN_AXES = {None, "", "Year", "Month", "Quarter"}
 
 _active = threading.local()
 
@@ -105,37 +107,41 @@ def _fit_names(fig):
             shown = names[::-(-len(names) // MAX_PHONE_NAMES)]
             update(tickmode="array", tickvals=shown, ticktext=[_short(n) for n in shown])
         if side == "y":
-            extra = max(extra, 24 * len(names) - 260)
+            extra = max(extra, 24 * len(names) - 250)
             if len(names) > 8 or max(map(len, names)) > 22:
                 update(tickmode="array", tickvals=names, ticktext=[_short(n) for n in names])
         elif len(names) > 5:
             extra = max(extra, 7 * min(22, max(map(len, names))) - 50)
-    if extra > 0:
-        fig.update_layout(height=(fig.layout.height or 450) + extra)
+    return extra
 
 
-def _fit_phone(fig):
+def _fit_phone(fig, beside_switch):
     """Make a chart readable on a phone: bigger text, the legend under the chart
-    instead of beside it, and no words running into each other. The values,
-    chart type and colours stay the same, and tapping a point shows its value."""
-    if fig.layout.title.text:
-        lines = textwrap.wrap(fig.layout.title.text, 36)
-        fig.update_layout(title_text="<br>".join(lines), title_font_size=17)
-        fig.update_layout(margin_t=max(fig.layout.margin.t or 0, 26 + 24 * len(lines)))
-    else:
-        top = fig.layout.margin.t
-        fig.update_layout(margin_t=30 if top is None else min(top, 30))
-    axis_text = dict(tickfont_size=14, title_font_size=15)
-    fig.for_each_xaxis(lambda a: a.update(title_text=_wrap(a.title.text, 34), **axis_text))
-    fig.for_each_yaxis(lambda a: a.update(title_text=_wrap(a.title.text, 30), **axis_text))
+    and the unit above it instead of at the sides, a height that suits a narrow
+    screen, and no words running into each other. The values, chart type and
+    colours stay the same, and tapping a point shows its value."""
+    # What the vertical axis measures reads across the top, not up the side
+    unit = "" if _categories(fig, "y") else (fig.layout.yaxis.title.text or "").replace("<br>", " ")
+    lines = textwrap.wrap(fig.layout.title.text or "", 23 if beside_switch else 36)
+    title = [f"<b>{line}</b>" for line in lines] + ([f'<span style="font-weight:400;color:#526079">{unit}</span>'] if unit else [])
+    fig.update_layout(title=dict(text="<br>".join(title), font=dict(size=14, weight="normal"), x=0, xanchor="left", xref="container",
+                                 y=1, yanchor="top", yref="container", pad=dict(l=0, t=11, b=0)))
+    top = max(14 + 19 * len(title), 46 if beside_switch else 0)
+    fig.for_each_yaxis(lambda a: a.update(title_text="", tickfont_size=13))
+    fig.for_each_xaxis(lambda a: a.update(
+        title_text="" if a.title.text in PLAIN_AXES else _wrap(a.title.text, 26), title_font_size=14, tickfont_size=13))
     # Slanted or forced-flat labels collide when narrow: stand them up, or let
     # Plotly turn them if they don't fit.
     fig.for_each_xaxis(lambda a: a.update(tickangle=None if a.tickangle == 0 else -90)
                        if a.tickangle is not None else None)
+    longest = max((len(t.x) for t in fig.data if getattr(t, "x", None) is not None), default=0)
+    if longest > 11 and fig.layout.xaxis.dtick == 1:  # a label for every year
+        fig.update_xaxes(tickangle=-90)
     fig.update_xaxes(automargin=True)
     fig.update_yaxes(automargin=True)
 
-    _fit_names(fig)
+    height = 330 if (fig.layout.height or 0) < 500 else 480
+    height += _fit_names(fig)
 
     labelled = [t for t in fig.data if t.type == "scatter" and "text" in (t.mode or "")]
     if sum(len(t.x) if t.x is not None else 0 for t in labelled) > MAX_PHONE_LABELS:
@@ -149,13 +155,22 @@ def _fit_phone(fig):
     fig.update_layout(uniformtext_minsize=11, uniformtext_mode="hide", hoverlabel_font_size=15)
 
     rows = _legend_rows(fig)
+    round_or_boxes = all(t.type in ("pie", "treemap") for t in fig.data)
+    words_below = bool(_categories(fig, "x")) or any(
+        isinstance(v, str) for t in fig.data if getattr(t, "x", None) is not None for v in list(t.x)[:1])
+    below = 4 if round_or_boxes else (80 if words_below else 34) + (22 if fig.layout.xaxis.title.text else 0)
+    # Sideways bars need room for the value written after the longest one
+    right = 54 if any(t.type == "bar" and t.orientation == "h" for t in fig.data) else 8
+    fig.update_layout(height=height + top - 14 + 24 * rows,
+                      margin=dict(l=0, r=right, t=top, b=below + 24 * rows if rows else 4))
     if rows:
-        fig.update_layout(height=(fig.layout.height or 450) + 24 * rows, legend=dict(
+        fig.update_layout(legend=dict(
             orientation="h", x=0, xanchor="left", y=0, yanchor="bottom", yref="container",
             font_size=14, title_text=""))
-        fig.update_layout(margin_b=24 * rows + (90 if any(t.type != "pie" for t in fig.data) else 20))
     if fig.layout.coloraxis.colorbar.title.text or fig.layout.coloraxis.colorscale:
         fig.update_layout(coloraxis_colorbar=dict(thickness=12, tickfont_size=13, title_text=""))
+        if all(t.type == "bar" for t in fig.data):  # the bars' own length already shows the value
+            fig.update_layout(coloraxis_showscale=False)
 
 
 def _default(kind, options, kwargs):
@@ -200,6 +215,7 @@ class ChartPage:
         self.topic, self.selected = topic, selected
         self.filters, self.body, self.notes = filters, body, notes
         self.titles, self.numbers, self.boxes = [], [], []
+        self.switch = 0  # length of the words on the Count / % switch just drawn
         self.current = -1  # -1 = before the first chart
         self._kept = st.session_state.setdefault("kept_choices", {})
 
@@ -285,6 +301,9 @@ class ChartPage:
                 for arg in ("index", "default", "value"):
                     kwargs.pop(arg, None)
         area = self.filters if shared or (self.current < 0 and not self._box()) else self._area()
+        if label == "View as" and self._visible():
+            area = area.container(key="view_as")
+            self.switch = sum(len(str(o)) for o in options)
         draw = getattr(area, kind)
         value = draw(label, **kwargs) if options is None else draw(label, options, **kwargs)
         self._kept[key] = value
@@ -308,7 +327,14 @@ class ChartPage:
         if self._visible():
             wording.chart(fig)
             if _on_phone():
-                _fit_phone(fig)
+                unit = fig.layout.yaxis.title.text or ""
+                titled = bool(fig.layout.title.text)
+                # Room for the unit, and any title, to the left of the switch?
+                beside = 0 < self.switch <= 6 or bool(self.switch) and not titled and len(unit) + self.switch < 28
+                self.switch = 0
+                _fit_phone(fig, beside)
+                if beside:
+                    return self._area().container(key="chart_beside_switch").plotly_chart(fig, *args, **kwargs)
         return self._draw("plotly_chart", fig, *args, **kwargs)
 
     def __getattr__(self, name):
@@ -367,15 +393,17 @@ def show(topic, render):
 
     if count > 1:
         options = list(range(count))
-        for area, kind, wkey, label in (
-            (chart_list, "radio", f"list|{topic}", "Choose a chart"),
-            (phone_picker, "selectbox", f"drop|{topic}", f"Chart {selected + 1} of {count}"),
-        ):
+        # A new key for each chart, so the list closes once a chart is picked
+        chart_menu = phone_picker.popover(page.titles[selected], key=f"menu|{topic}|{selected}", width="stretch")
+        for area, wkey in ((chart_list, f"list|{topic}"), (chart_menu, f"drop|{topic}")):
             st.session_state[wkey] = selected
-            getattr(area, kind)(label, options, format_func=lambda i: page.titles[i], key=wkey,
-                                on_change=_picked, args=(key, wkey))
-        before, after = buttons.columns(2)
+            area.radio("Choose a chart", options, format_func=lambda i: page.titles[i], key=wkey, on_change=_picked, args=(key, wkey),
+                       label_visibility="visible" if area is chart_list else "collapsed")
+        before, place, after = buttons.columns(3)
+        place.caption(f"{selected + 1} of {count}")
         before.button("‹ Previous", key="previous_chart", disabled=selected == 0,
-                      on_click=_go, args=(key, selected - 1), use_container_width=True)
-        after.button("Next chart ›", key="next_chart", disabled=selected == count - 1, type="primary",
-                     on_click=_go, args=(key, selected + 1), use_container_width=True)
+                      on_click=_go, args=(key, selected - 1), width="stretch")
+        after.button("Next ›", key="next_chart", disabled=selected == count - 1, type="primary",
+                     on_click=_go, args=(key, selected + 1), width="stretch")
+    elif count:
+        phone_picker.markdown(f"**{page.titles[0]}**")

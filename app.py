@@ -28,7 +28,7 @@ st.markdown("""
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
 
-  .stApp {--navy: #0B1F3A; --ink: #1B2A41; --muted: #526079; --line: #D9DFEA; --wash: #F3F6FA; --amber: #F2A900;}
+  :root {--navy: #0B1F3A; --ink: #1B2A41; --muted: #526079; --line: #D9DFEA; --wash: #F3F6FA; --amber: #F2A900;}
   #MainMenu, footer {visibility: hidden;}
   .stMainBlockContainer {max-width: 1320px; padding-top: 1rem !important; padding-bottom: 2rem;}
   .stApp h1, .stApp h4, .stApp label p, .stApp button p, [data-testid="stMetric"] *, [data-testid="stSelectbox"] *,
@@ -68,8 +68,8 @@ st.markdown("""
   /* Categories, then topics */
   .st-key-nav_dataset [role="radiogroup"] label:has(input:checked) {background: var(--navy) !important;}
   .st-key-nav_dataset [role="radiogroup"] label:has(input:checked) p {color: #FFFFFF !important;}
-  .st-key-laptop_topics {gap: 0.6rem;}
-  .st-key-laptop_topics [role="radiogroup"] label [data-testid="stMarkdownContainer"] p {font-size: 14px;}
+  .st-key-topics {gap: 0.6rem;}
+  .st-key-topics [role="radiogroup"] label [data-testid="stMarkdownContainer"] p {font-size: 14px;}
   .st-key-nav_category, .st-key-nav_category [data-testid="stRadio"] {width: 100% !important;}
   .st-key-nav_category [role="radiogroup"] {gap: 26px !important; border-bottom: 1px solid var(--line); width: 100%;}
   .st-key-nav_category [role="radiogroup"] label {border: 0 !important; border-bottom: 3px solid transparent !important; border-radius: 0 !important;
@@ -86,7 +86,7 @@ st.markdown("""
   .st-key-laptop_charts [role="radiogroup"] label:has(input:checked) {border-left-color: var(--amber) !important; background: var(--wash) !important;}
   .st-key-laptop_charts [role="radiogroup"] label:has(input:checked) p {font-weight: 600; color: var(--navy);}
 
-  .st-key-phone_topics, .st-key-phone_charts, .st-key-phone_buttons {display: none;}
+  .st-key-phone_charts, .st-key-phone_buttons {display: none;}
 
   @media (min-width: 768px) and (max-width: 1050px) {
     /* Tablets: three key numbers to a row, so that no figure breaks in two */
@@ -100,32 +100,88 @@ st.markdown("""
   }
 
   @media (max-width: 767px) {
-    .pbs-header, .st-key-laptop_topics, .st-key-laptop_charts {display: none;}
-    [data-testid="stColumn"]:has(.st-key-laptop_charts) {display: none;}
-    .st-key-phone_topics, .st-key-phone_charts, .st-key-phone_buttons {display: flex;}
-    .stMainBlockContainer {padding: 0.5rem 0.75rem 1.5rem 0.75rem !important;}
-    .stMainBlockContainer > [data-testid="stVerticalBlock"], .st-key-chart_page {gap: 0.6rem;}
+    .pbs-header, .st-key-laptop_charts, .st-key-chart_body h4 {display: none;}
+    [data-testid="stColumn"]:has(.st-key-laptop_charts), [data-testid="stElementContainer"]:has(h4) {display: none;}
+    .st-key-phone_charts, .st-key-phone_buttons {display: flex;}
+    .stMainBlockContainer {padding: 0.25rem 0.75rem 1.5rem 0.75rem !important;}
+    .stMainBlockContainer > [data-testid="stVerticalBlock"], .st-key-chart_page, .st-key-chart_main, .st-key-chart_body {gap: 0.5rem;}
     [data-testid="stLayoutWrapper"]:empty, [data-testid="stElementContainer"]:has(.pbs-header), [data-testid="stElementContainer"]:has(> [data-testid="stMarkdown"] style) {display: none;}
 
-    /* Easy to read and to tap */
-    .stButton button {min-height: 48px;}
-    .stButton button p, [data-testid="stSelectbox"] input {font-size: 16px !important; font-weight: 600;}
-    [data-testid="stWidgetLabel"] p {font-size: 14px;}
-    div[data-testid="stRadio"] [role="radiogroup"] label {min-height: 44px; padding: 10px 18px;}
-    h4 {font-size: 19px !important; line-height: 1.3 !important;}
-    [data-testid="stCaptionContainer"] p, [data-testid="stAlert"] p {font-size: 15px;}
+    /* Categories and topics: two rows that swipe sideways */
+    .st-key-topics {overflow: hidden; gap: 0.5rem; margin: 0 -0.75rem; width: calc(100% + 1.5rem) !important; max-width: none !important;}
+    .st-key-topics [data-testid="stElementContainer"], .st-key-topics [data-testid="stRadio"] {width: 100% !important; min-width: 0;}
+    .st-key-topics [data-testid="stRadio"] [role="radiogroup"] {flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none;
+        padding: 0 0.75rem; box-sizing: border-box; width: 100%; scroll-padding: 0 40px;}
+    .st-key-topics [role="radiogroup"]::-webkit-scrollbar {display: none;}
+    .st-key-topics [role="radiogroup"] label {flex: none; min-height: 40px; align-items: center;}
+    .st-key-topics [role="radiogroup"] label p {white-space: nowrap;}
+    .st-key-topics [data-testid="stRadio"] [role="radiogroup"] label:has(input:focus-visible) {outline-offset: -3px;}
+    .st-key-nav_category [role="radiogroup"] {gap: 20px !important;}
+    .st-key-nav_category [role="radiogroup"] label [data-testid="stMarkdownContainer"] p {font-size: 15px;}
+    .st-key-nav_dataset [role="radiogroup"] label {border-radius: 20px !important; min-height: 38px; padding: 6px 15px !important;}
+
+    /* The chart's title opens the list of charts */
+    .st-key-phone_charts [data-testid="stPopover"], .st-key-phone_charts [data-testid="stPopover"] > div {width: 100%;}
+    .st-key-phone_charts button {border: 0 !important; background: none !important; box-shadow: none !important; padding: 4px 0 !important;
+        min-height: 44px; height: auto; width: 100%; justify-content: flex-start; text-align: left;}
+    .st-key-phone_charts button div {justify-content: flex-start; text-align: left; margin-left: 0;}
+    .st-key-phone_charts button > div {width: 100%; gap: 6px;}
+    .st-key-phone_charts button [data-testid="stMarkdownContainer"] {flex: 0 1 auto; width: auto;}
+    .st-key-phone_charts button p {font-size: 19px !important; line-height: 1.25 !important; font-weight: 700 !important; color: var(--navy); white-space: normal !important; text-align: left;}
+    .st-key-phone_charts button [data-testid="stIconMaterial"] {color: var(--navy); font-size: 24px;}
+    .st-key-phone_charts button:focus-visible {outline: 3px solid var(--amber) !important; outline-offset: 1px;}
+    [data-testid="stPopoverBody"] {width: calc(100vw - 1.5rem) !important; max-width: none !important; padding: 6px 0 !important;}
+    [data-testid="stPopoverBody"] [data-testid="stRadio"], [data-testid="stPopoverBody"] [data-testid="stElementContainer"] {width: 100% !important;}
+    [data-testid="stPopoverBody"] [role="radiogroup"] {flex-direction: column; align-items: stretch; gap: 0 !important; width: 100% !important;}
+    [data-testid="stPopoverBody"] [data-testid="stRadio"] [role="radiogroup"] label {border: 0 !important; border-left: 3px solid transparent !important;
+        border-radius: 0 !important; min-height: 44px; padding: 10px 14px !important; align-items: center; max-width: none !important; width: 100% !important;}
+    [data-testid="stPopoverBody"] [role="radiogroup"] label p {font-size: 16px;}
+    [data-testid="stPopoverBody"] [data-testid="stRadio"] [role="radiogroup"] label:has(input:checked) {border-left-color: var(--amber) !important; background: var(--wash) !important;}
+
+    /* Filters: two to a row */
+    .st-key-filters {flex-flow: row wrap; gap: 8px 10px;}
+    .st-key-filters > * {flex: 1 1 100%; min-width: 0;}
+    .st-key-filters:not(:has([data-testid="stColumn"])) > [data-testid="stElementContainer"]:has([data-testid="stSelectbox"]) {flex: 1 1 calc(66% - 10px); width: auto !important;}
+    .st-key-filters:not(:has([data-testid="stColumn"])) > [data-testid="stElementContainer"]:has([data-testid="stSelectbox"]):has(~ [data-testid="stElementContainer"] [data-testid="stSelectbox"]) {flex: 0 0 34%;}
+    .st-key-filters [data-testid="stHorizontalBlock"] {flex-flow: row wrap; gap: 8px 10px;}
+    .st-key-filters [data-testid="stColumn"]:has([data-testid="stSelectbox"]) {min-width: calc(50% - 5px); flex: 1 1 calc(50% - 5px); width: auto;}
+    [data-testid="stWidgetLabel"] {min-height: 0; margin-bottom: 2px;}
+    [data-testid="stWidgetLabel"] p {font-size: 13px; color: var(--muted);}
+    [data-testid="stSelectbox"] input {font-size: 16px !important; font-weight: 600;}
+    .st-key-chart_main [data-testid="stRadio"] [role="radiogroup"] label {min-height: 36px; padding: 5px 13px; align-items: center;}
+
+    .st-key-chart_main :not(.st-key-view_as) > [data-testid="stElementContainer"]:has(> [data-testid="stRadio"]), .st-key-chart_main :not(.st-key-view_as) > [data-testid="stElementContainer"] > [data-testid="stRadio"] {width: 100% !important;}
+
+    .st-key-chart_main [data-testid="stBaseButton-primary"]:is(:hover, :focus, :active) {background: var(--navy); border-color: var(--navy);}
+
+    /* Count / %: one small switch at the right, level with the chart's unit */
+    .st-key-view_as {align-items: flex-end; position: relative; z-index: 2;}
+    .st-key-chart_main .st-key-view_as [data-testid="stElementContainer"], .st-key-chart_main .st-key-view_as [data-testid="stRadio"] {width: auto !important;}
+    .st-key-view_as [data-testid="stRadio"] [role="radiogroup"] {gap: 0 !important; background: var(--wash); border: 1px solid var(--line); border-radius: 8px; padding: 2px; flex-wrap: nowrap;}
+    .st-key-view_as [data-testid="stRadio"] [role="radiogroup"] label {border: 0 !important; min-height: 32px; padding: 3px 13px; border-radius: 6px; background: none;}
+    .st-key-view_as [data-testid="stRadio"] [role="radiogroup"] label:has(input:checked) {background: var(--navy) !important;}
+    .st-key-view_as [role="radiogroup"] label p {font-size: 14px; white-space: nowrap;}
+    .st-key-view_as [role="radiogroup"] label:has(input:checked) p {color: #FFFFFF !important;}
+    .st-key-chart_beside_switch {margin-top: calc(-38px - 0.5rem);}
 
     /* The chart toolbar would cover the chart's title on a narrow screen */
     [data-testid="stPlotlyChart"] .modebar-container, [data-testid="stPlotlyChart"] .modebar {display: none !important;}
+    [data-testid="stCaptionContainer"] p, [data-testid="stAlert"] p {font-size: 15px;}
+
+    /* Previous, place in the list, next */
+    .st-key-phone_buttons [data-testid="stHorizontalBlock"] {flex-flow: row nowrap; align-items: center; gap: 10px;}
+    .st-key-phone_buttons [data-testid="stColumn"] {min-width: 0; flex: 1 1 0; width: auto;}
+    .st-key-phone_buttons [data-testid="stColumn"]:nth-child(2) {flex: 0 0 62px;}
+    .st-key-phone_buttons button {padding: 0 8px; min-height: 44px;}
+    .st-key-phone_buttons button p {font-size: 15px !important; font-weight: 600;}
+    .st-key-phone_buttons [data-testid="stCaptionContainer"] p {text-align: center; font-size: 14px; margin: 0; line-height: 44px;}
+    .st-key-phone_buttons [data-testid="stCaptionContainer"] {margin: 0 !important;}
 
     /* Key numbers go below the chart, two to a row */
-    [data-testid="stLayoutWrapper"]:has(> .st-key-numbers) {order: 5; margin-top: 10px;}
+    [data-testid="stLayoutWrapper"]:has(> .st-key-numbers) {order: 5; margin-top: 6px;}
     [data-testid="stLayoutWrapper"]:has(> .st-key-notes) {order: 6;}
-    .st-key-numbers [data-testid="stHorizontalBlock"], .st-key-phone_buttons [data-testid="stHorizontalBlock"] {
-        flex-flow: row wrap; gap: 14px 10px;}
-    .st-key-numbers [data-testid="stColumn"], .st-key-phone_buttons [data-testid="stColumn"] {
-        min-width: calc(50% - 5px); flex: 1 1 calc(50% - 5px); width: auto;}
-    [data-testid="stMetricLabel"] p {font-size: 14px;}
+    .st-key-numbers [data-testid="stHorizontalBlock"] {flex-flow: row wrap; gap: 12px 10px;}
+    .st-key-numbers [data-testid="stColumn"] {min-width: calc(50% - 5px); flex: 1 1 calc(50% - 5px); width: auto;}
   }
 </style>
 """, unsafe_allow_html=True)
@@ -283,14 +339,6 @@ def render_dataset(dataset):
         EA.render_universities()
 
 
-TOPICS = [(category, dataset) for category in CATEGORIES for dataset in CATEGORIES[category]]
-
-
-def topic_label(topic):
-    category, dataset = topic
-    return dataset if dataset.startswith(category) else f"{category}: {dataset}"
-
-
 def open_category():
     category = st.session_state["nav_category"]
     st.session_state["topic"] = (category, st.session_state.get(f"last_{category}", CATEGORIES[category][0]))
@@ -300,24 +348,15 @@ def open_dataset():
     st.session_state["topic"] = (st.session_state["topic"][0], st.session_state["nav_dataset"])
 
 
-def open_topic():
-    st.session_state["topic"] = st.session_state["nav_topic"]
-
-
-# The same choice is offered as buttons on wide screens and as a dropdown on
-# phones; the styles above show one or the other.
-category, dataset = st.session_state.setdefault("topic", TOPICS[0])
+category, dataset = st.session_state.setdefault("topic", ("Crime", CATEGORIES["Crime"][0]))
 st.session_state[f"last_{category}"] = dataset
 st.session_state["nav_category"] = category
 st.session_state["nav_dataset"] = dataset
-st.session_state["nav_topic"] = (category, dataset)
 
-with st.container(key="laptop_topics"):
+with st.container(key="topics"):
     st.radio("Category", list(CATEGORIES), horizontal=True, key="nav_category", label_visibility="collapsed", on_change=open_category)
     st.radio("Topic", CATEGORIES[category], horizontal=True, key="nav_dataset", label_visibility="collapsed",
              on_change=open_dataset)
-with st.container(key="phone_topics"):
-    st.selectbox("Topic", TOPICS, format_func=topic_label, key="nav_topic", on_change=open_topic)
 
 chart_page.show(dataset, lambda: render_dataset(dataset))
 
