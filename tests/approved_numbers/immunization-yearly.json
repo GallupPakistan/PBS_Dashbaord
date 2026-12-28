@@ -8,17 +8,17 @@
  },
  "1. Core vaccines over time": [
   "scatter Polio (0+1): 15 values, first [9625667], last [14447465], total 1.7576455e+08, code f676abbc13",
-  "scatter Measles: 15 values, first [8099364], last [13422995], total 1.5528314e+08, code 6719c20cbe",
+  "scatter Measles: 15 values, first [8099364], last [13422995], total 1.5528315e+08, code 6719c20cbe",
   "scatter BCG: 15 values, first [5924868], last [7669663], total 99572973, code 98132866f0",
-  "scatter Polio (0+1) trend: 15 values, first [9211954.6], last [14223319.0], total 1.7576455e+08, code 3075b46ed0",
-  "scatter Measles trend: 15 values, first [7779768.1], last [12924651.0], total 1.5528314e+08, code 50c4b864b1",
-  "scatter BCG trend: 15 values, first [5615314.4], last [7661082.0], total 99572973, code d427497cbd"
+  "scatter Polio (0+1) trend: 15 values, first [9211954.6], last [14223319.0], total 1.7576455e+08, code cadb57af0f",
+  "scatter Measles trend: 15 values, first [7779768.1], last [12924651.0], total 1.5528315e+08, code 50c4b864b1",
+  "scatter BCG trend: 15 values, first [5615314.5], last [7661082.0], total 99572973, code 609a8a2ed8"
  ],
  "2. Polio doses (0+1, II, III)": [
   "scatter Polio (0+1): 15 values, first [9625667], last [14447465], total 1.7576455e+08, code f676abbc13",
   "scatter Polio II: 15 values, first [5526671], last [6716869], total 88573596, code d8cc3574bb",
   "scatter Polio III: 15 values, first [5422439], last [6760922], total 86750266, code dc07c2e182",
-  "scatter Polio (0+1) trend: 15 values, first [9211954.6], last [14223319.0], total 1.7576455e+08, code 3075b46ed0",
+  "scatter Polio (0+1) trend: 15 values, first [9211954.6], last [14223319.0], total 1.7576455e+08, code cadb57af0f",
   "scatter Polio II trend: 15 values, first [5196856.1], last [6612956.7], total 88573596, code 62cef94352",
   "scatter Polio III trend: 15 values, first [5016378.0], last [6550324.1], total 86750266, code ff6255fd45"
  ],
@@ -43,7 +43,7 @@
   "scatter TT II: 15 values, first [4065119], last [4432133], total 62874483, code f94d6730a2",
   "scatter TT III: 15 values, first [897008], last [464728], total 7607603, code 842dad3a91",
   "scatter TT I trend: 15 values, first [4995778.9], last [4970566.4], total 74747590, code 37782616de",
-  "scatter TT II trend: 15 values, first [3998220.3], last [4385044.1], total 62874483, code 3623a825ba",
+  "scatter TT II trend: 15 values, first [3998220.4], last [4385044.1], total 62874483, code e124d36ec0",
   "scatter TT III trend: 15 values, first [752161.11], last [262185.96], total 7607603, code 132b0e40b0"
  ],
  "6. Vaccine mix: 2024": [

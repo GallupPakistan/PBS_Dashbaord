@@ -30,7 +30,7 @@
  "3. Income vs Expenditure, Zoo = Lahore Zoo": "48 values, first [82142052], last [63784143.0], total 4.7415787e+09, code 90d100922a",
  "3. Income vs Expenditure, Zoo = Islamabad Zoo": "36 values, first [3700000.0], last [32722244.0], total 6.08664e+08, code 07f515632a",
  "4. Profit margin % over time": [
-  "scatter: 12 values, first [0.8], last [17.2], total 17.2, code 7a1d0b55c7",
+  "scatter: 12 values, first [0.8], last [17.2], total 17.2, code ed231580b4",
   "scatter Trend: 12 values, first [-13.712821], last [16.579487], total 17.2, code ad1257b1d8"
  ],
  "4. Profit margin % over time, Zoo = Bahawalpur Zoo": "26 values, first [21.3], last [-41.852747], total -768.8, code b2183c5556",
@@ -56,7 +56,7 @@
  ],
  "7. Yearly change in visitors (%), Zoo = Bahawalpur Zoo": "13 values, first [-35.808741], last [14.023759], total -17.321399, code a09cb22ac6",
  "7. Yearly change in visitors (%), Zoo = Lahore Zoo": "12 values, first [5.6095394], last [-55.582764], total -73.025583, code bdac066679",
- "7. Yearly change in visitors (%), Zoo = Islamabad Zoo": "9 values, first [55.725191], last [0.0], total -43.319787, code b933b46e32",
+ "7. Yearly change in visitors (%), Zoo = Islamabad Zoo": "9 values, first [55.725191], last [0], total -43.319787, code 7e79dfef0d",
  "8. Revenue per visitor": [
   "scatter: 12 values, first [12.1], last [169.4], total 614.5, code b7af72e608",
   "scatter Trend: 12 values, first [-15.982051], last [118.39872], total 614.5, code 8bc1b652cb"
@@ -71,7 +71,7 @@
   "scatter Islamabad Zoo: 9 values, first [1637500.0], last [655000.0], total 10857500, code e82fd1c8c4"
  ],
  "10. Full data table": [
-  "table 12 by 11: 132 values, first [1103334], last [169.4], total 1.0277661e+09, code 3e27956b1c"
+  "table 12 by 11: 132 values, first [1103334], last [169.4], total 1.0277661e+09, code ebb919606b"
  ],
  "10. Full data table, Zoo = Bahawalpur Zoo": "143 values, first [982000], last [66.6], total 6.043138e+08, code 1f9cda81d8",
  "10. Full data table, Zoo = Lahore Zoo": "132 values, first [2799293], last [153.9], total 3.77232e+09, code 15220a4c78",

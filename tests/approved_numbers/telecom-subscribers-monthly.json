@@ -44,9 +44,9 @@
   "scatter CM Pak: 12 values, first [22.5516], last [23.566101], total 274.99255, code 0a68c323db",
   "scatter PTML Ufone: 12 values, first [11.966211], last [12.220249], total 144.31063, code 348869f66e",
   "scatter Telenor: 12 values, first [26.139165], last [25.114436], total 306.75306, code fda17bf9d7",
-  "scatter SCO: 12 values, first [0.86043424], last [0.87097571], total 10.27432, code 18b36ca749"
+  "scatter SCO: 12 values, first [0.86043424], last [0.87097571], total 10.27432, code 510c75f317"
  ],
- "6. Share of each operator over time, Year = 2023": "60 values, first [38.09202], last [0.91639148], total 1200, code d63f757fc3",
+ "6. Share of each operator over time, Year = 2023": "60 values, first [38.09202], last [0.91639148], total 1200, code 3c0c99a382",
  "6. Share of each operator over time, Year = 2024": "60 values, first [37.311578], last [0.98764326], total 1200, code 12e01b59c3",
  "6. Share of each operator over time, Year = 2025": "60 values, first [37.036957], last [0.99940975], total 700, code c4d9625a8d",
  "7. Growth since January (%) by operator": [

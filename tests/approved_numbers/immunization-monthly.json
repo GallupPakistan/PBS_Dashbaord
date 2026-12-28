@@ -14,7 +14,7 @@
  ],
  "1. Monthly trend: select vaccines/doses, Year = 2023": "72 values, first [667752], last [554702.86], total 43267478, code f1e3534990",
  "1. Monthly trend: select vaccines/doses, Year = 2024": "72 values, first [630340], last [633060.04], total 44234256, code 6da1721639",
- "1. Monthly trend: select vaccines/doses, Year = 2025": "72 values, first [677285.0], last [589778.55], total 32259704, code e9cbe46bc1",
+ "1. Monthly trend: select vaccines/doses, Year = 2025": "72 values, first [677285.0], last [589778.56], total 32259704, code c90c5e8a41",
  "1. Monthly trend: select vaccines/doses, Age group = 12-23 months": "24 values, first [468106], last [506652.24], total 11753860, code 23d615ce56",
  "1. Monthly trend: select vaccines/doses, Age group = TT (women)": "72 values, first [387554], last [39880.692], total 19563232, code bbfa027b71",
  "2. Total doses by month (all selected vaccines)": [
@@ -22,7 +22,7 @@
  ],
  "2. Total doses by month (all selected vaccines), Year = 2023": "12 values, first [1877913], last [1765855], total 21633739, code 9b786d0c50",
  "2. Total doses by month (all selected vaccines), Year = 2024": "12 values, first [1806671], last [1820073], total 22117128, code bc87c4f71a",
- "2. Total doses by month (all selected vaccines), Year = 2025": "12 values, first [1867223.0], last [0.0], total 11885154, code 8ecb69a135",
+ "2. Total doses by month (all selected vaccines), Year = 2025": "12 values, first [1867223.0], last [0], total 11885154, code b95e630b47",
  "2. Total doses by month (all selected vaccines), Age group = 12-23 months": "12 values, first [468106], last [537881], total 5876930, code 97769c2b05",
  "2. Total doses by month (all selected vaccines), Age group = TT (women)": "12 values, first [754351], last [843908], total 9781616, code 8dc95f43a6",
  "3. Share by vaccine (annual total)": [
@@ -68,7 +68,7 @@
  "8. Vaccines that change most from month to month": [
   "bar: 8 values, first [103385.66], last [46335.794], total 632184.71, code d414b74be6"
  ],
- "8. Vaccines that change most from month to month, Year = 2023": "8 values, first [86714.412], last [66227.156], total 594901.28, code b67a11beb9",
+ "8. Vaccines that change most from month to month, Year = 2023": "8 values, first [86714.413], last [66227.156], total 594901.28, code a830e023b9",
  "8. Vaccines that change most from month to month, Year = 2024": "8 values, first [213113.14], last [39272.848], total 625877.75, code 239c727aa3",
  "8. Vaccines that change most from month to month, Year = 2025": "8 values, first [101958.61], last [54212.726], total 569364.81, code 4cf7aaca88",
  "8. Vaccines that change most from month to month, Age group = 12-23 months": "1 values, first [33656.16], last [33656.16], total 33656.16, code bdfd1055d7",

@@ -36,17 +36,17 @@
  "4. Share of each offence by province": [
   "bar Murder: 8 values, first [0.43810046], last [0.75980144], total 12.338369, code cbc1e810e4",
   "bar Attempt to Murder: 8 values, first [0.82112594], last [1.9248303], total 17.346245, code ec486f7aaa",
-  "bar Kidnapping /Abduction: 8 values, first [2.5620129], last [3.7483538], total 16.899766, code e4f64b62be",
+  "bar Kidnapping /Abduction: 8 values, first [2.5620129], last [3.7483538], total 16.899766, code 2510d4ae47",
   "bar Dacocity: 8 values, first [0.048915862], last [0.020261372], total 1.8223107, code 956edd1796",
   "bar Robbery: 8 values, first [5.8059022], last [0.95228447], total 23.292074, code 8a3322681f",
-  "bar Burglary: 8 values, first [3.0471547], last [3.8192686], total 23.281805, code 68f57291be",
-  "bar Cattle Theft: 8 values, first [2.052681], last [0.78006281], total 5.8889006, code af860168a5",
+  "bar Burglary: 8 values, first [3.0471547], last [3.8192686], total 23.281805, code 5cc29522ad",
+  "bar Cattle Theft: 8 values, first [2.052681], last [0.78006281], total 5.8889006, code beb37e8578",
   "bar M.V. Theft/ Snatching: 8 values, first [8.9471396], last [4.3764563], total 73.996975, code 46274f5839",
   "bar Other Theft: 8 values, first [22.616892], last [2.1375747], total 71.724913, code e116a8270d",
   "bar Miscellaneous: 8 values, first [53.660076], last [81.481106], total 553.40864, code 727a2b31bf"
  ],
- "4. Share of each offence by province, Year = 2023": "80 values, first [0.4379566], last [82.50855], total 800, code 2c580ef021",
- "4. Share of each offence by province, Year = 2022": "80 values, first [0.58645777], last [82.484794], total 800, code cd4fc20c17",
+ "4. Share of each offence by province, Year = 2023": "80 values, first [0.4379566], last [82.50855], total 800, code f3076587ac",
+ "4. Share of each offence by province, Year = 2022": "80 values, first [0.58645777], last [82.484794], total 800, code 1190ed7847",
  "5. Offence type by province": [
   "heatmap 0: 80 values, first [4908], last [8043], total 1511238, code f9f9878bf5"
  ],

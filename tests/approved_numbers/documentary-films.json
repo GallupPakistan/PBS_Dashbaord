@@ -16,10 +16,10 @@
  ],
  "3. Release rate over time (%)": [
   "scatter: 14 values, first [85.7], last [100.0], total 1333.1, code 16cad26512",
-  "scatter Trend: 14 values, first [89.331429], last [101.11143], total 1333.1, code 7c3e252625"
+  "scatter Trend: 14 values, first [89.331429], last [101.11143], total 1333.1, code 969a78c3a2"
  ],
  "4. Yearly change in production (%)": [
-  "bar: 14 values, first [0.0], last [21.73913], total 757.70085, code c9d002ab4c"
+  "bar: 14 values, first [0], last [21.73913], total 757.70085, code 8b28300c29"
  ],
  "5. Cumulative films produced": [
   "scatter: 14 values, first [7], last [152], total 798, code 078338174e"

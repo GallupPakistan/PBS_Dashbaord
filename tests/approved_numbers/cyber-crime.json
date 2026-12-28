@@ -17,9 +17,9 @@
   "bar Transgender: 45 values, first [0], last [0], total 44, code c2e3fe28d6"
  ],
  "4. Share of men, women and transgender people": [
-  "bar Male: 45 values, first [82.211021], last [100.0], total 3892.6045, code e6c74f15ee",
-  "bar Female: 45 values, first [17.788979], last [0.0], total 607.26463, code 410c38c47e",
-  "bar Transgender: 45 values, first [0.0], last [0.0], total 0.13087761, code 218b7ae0eb"
+  "bar Male: 45 values, first [82.211021], last [100.0], total 3892.6045, code 82c56f9114",
+  "bar Female: 45 values, first [17.788979], last [0], total 607.26463, code 6b8f700792",
+  "bar Transgender: 45 values, first [0], last [0], total 0.13087761, code c204b855e4"
  ],
  "5. Male vs Female: direct comparison": [
   "bar Male: 45 values, first [155088], last [1], total 709179, code 8f836b8c90",
@@ -30,7 +30,7 @@
  ],
  "7. How much the top 5 types add up to": [
   "bar Total: 8 values, first [207626], last [39613], total 696589, code e35314e419",
-  "scatter Cumulative %: 8 values, first [23.497869], last [78.835779], total 463.77141, code a0eb922ad2"
+  "scatter Cumulative %: 8 values, first [23.49787], last [78.835779], total 463.77141, code 6e080030c5"
  ],
  "8. Men for every woman, by type": [
   "bar: 45 values, first [117.0], last [1.6], total 446.5, code 32384eaae3"

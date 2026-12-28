@@ -14,6 +14,11 @@ concurrency:
 
 jobs:
   tests:
+    name: ${{ matrix.part }}
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [charts, filters, numbers]
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -24,4 +29,4 @@ jobs:
           cache: pip
           cache-dependency-path: "**/requirements*.txt"
       - run: pip install -r requirements.txt -r tests/requirements.txt
-      - run: python -m pytest -n auto --tb=short
+      - run: python -m pytest tests/test_${{ matrix.part }}.py -n auto --tb=short

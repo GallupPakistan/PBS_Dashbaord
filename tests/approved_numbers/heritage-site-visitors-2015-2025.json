@@ -30,7 +30,7 @@
  "6. Province view": [
   "bar: 10 values, first [1728788.0], last [900495.0], total 31792730, code ae619a065f"
  ],
- "6. Province view, Province = Balochistan": "10 values, first [0.0], last [39057.0], total 66746, code 9c9659af0a",
+ "6. Province view, Province = Balochistan": "10 values, first [0], last [39057.0], total 66746, code a7e067a8d5",
  "6. Province view, Province = Khyber Pakhtunkhwa": "10 values, first [176460.0], last [220517.0], total 1666478, code a962eb41d7",
  "6. Province view, Province = Sindh": "10 values, first [98534.0], last [221328.0], total 1607480, code 26a9a8ec7c",
  "7. Top 10: pick any year": [
@@ -80,6 +80,6 @@
  "10. Biggest risers and fallers between two years, To = 2018": "13 values, first [-2], last [2], total -8, code 56e676f630",
  "10. Biggest risers and fallers between two years, To = 2021": "13 values, first [-3], last [1], total -7, code 55929a5707",
  "11. Full data table": [
-  "table 194 by 8: 1552 values, first [2025], last [12], total 72104709, code 2b9638cf1d"
+  "table 194 by 8: 1552 values, first [2025], last [12], total 72104709, code 11dfbc9697"
  ]
 }

@@ -46,7 +46,7 @@
  ],
  "6. Enrolment growth rate (yearly %), Education level = Middle Schools": "20 values, first [15.394623], last [14.695667], total 88.722953, code 4140e4cc2b",
  "6. Enrolment growth rate (yearly %), Education level = High Schools": "20 values, first [13.016529], last [3.7512481], total 96.23866, code 3438d14b90",
- "6. Enrolment growth rate (yearly %), Education level = Secondary  Schools": "20 values, first [14.271938], last [3.8637473], total 95.759276, code 01a5f2de75",
+ "6. Enrolment growth rate (yearly %), Education level = Secondary  Schools": "20 values, first [14.271938], last [3.8637473], total 95.759276, code 981b2bbd41",
  "7. Enrolment comparison across all levels: latest year": [
   "bar: 4 values, first [35982.728], last [4892.0], total 56914.664, code 6626fbd4d5"
  ],
@@ -57,11 +57,11 @@
   "scatter Enrolment: 20 values, first [100.0], last [156.10051], total 2663.6556, code 0066013ecd",
   "scatter Teachers: 20 values, first [100.0], last [97.697178], total 2038.4823, code 40a7106472"
  ],
- "9. Enrolment and teacher growth (first year = 100), Education level = Middle Schools": "40 values, first [100.0], last [176.1212], total 6063.9571, code 494603146f",
+ "9. Enrolment and teacher growth (first year = 100), Education level = Middle Schools": "40 values, first [100.0], last [176.1212], total 6063.9571, code e96ed2e04d",
  "9. Enrolment and teacher growth (first year = 100), Education level = High Schools": "40 values, first [100.0], last [275.1861], total 7099.08, code 25d85e29de",
  "9. Enrolment and teacher growth (first year = 100), Education level = Secondary  Schools": "40 values, first [100.0], last [271.83631], total 7055.3198, code 6f0a44cfe9",
  "10. Full data table": [
-  "table 220 by 5: 1100 values, first [157.16], last [52.012235], total 912003.66, code efad103503"
+  "table 220 by 5: 1100 values, first [157.16], last [52.012235], total 912003.66, code 444c5f8fa5"
  ],
  "10. Full data table, Education level = Middle Schools": "1100 values, first [30.4], last [69.147577], total 216448.28, code 7a546e6f95",
  "10. Full data table, Education level = High Schools": "1100 values, first [16.6], last [65.28404], total 116826.3, code 2626ec592a",

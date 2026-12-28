@@ -36,7 +36,7 @@
   "bar Female Total: 10 values, first [398], last [304], total 5542, code 8f6a155262"
  ],
  "5. Male vs Female patients (top 10), Month = September, 2023": "20 values, first [5247.0], last [324.0], total 37325, code e0aa386ef1",
- "5. Male vs Female patients (top 10), Month = April, 2024": "20 values, first [348.0], last [703.0], total 7702, code fbdd798f5b",
+ "5. Male vs Female patients (top 10), Month = April, 2024": "20 values, first [348.0], last [703.0], total 7702, code 956f6124aa",
  "5. Male vs Female patients (top 10), Month = December 2024": "20 values, first [395], last [279], total 4682, code 735f00b9b5",
  "6. Trend across months: total patients (national)": [
   "scatter Total: 24 values, first [68969.0], last [1927.0], total 874554, code efce011052",
@@ -46,25 +46,25 @@
   "bar Children Total: 10 values, first [0], last [44], total 403, code 34155794c9",
   "bar Transgender Total: 10 values, first [101], last [144], total 922, code 8e0c548f3c"
  ],
- "7. Children & Transgender patients (centres with any), Month = September, 2023": "20 values, first [0.0], last [161.0], total 1488, code d5995a1bb9",
- "7. Children & Transgender patients (centres with any), Month = April, 2024": "20 values, first [4.0], last [56.0], total 2373, code a0a06c3fed",
+ "7. Children & Transgender patients (centres with any), Month = September, 2023": "20 values, first [0], last [161.0], total 1488, code dc5fed4ade",
+ "7. Children & Transgender patients (centres with any), Month = April, 2024": "20 values, first [4.0], last [56.0], total 2373, code ccb2018696",
  "7. Children & Transgender patients (centres with any), Month = December 2024": "20 values, first [5], last [38], total 2267, code 2a2e1372e1",
  "8. Distribution of centre sizes": [
   "histogram: 0 values, first [], last [], total 0, code 1215d94587"
  ],
  "8. Distribution of centre sizes, Month = September, 2023": "0 values, first [], last [], total 0, code 2229f4b8df",
- "8. Distribution of centre sizes, Month = April, 2024": "0 values, first [], last [], total 0, code a8cc265866",
+ "8. Distribution of centre sizes, Month = April, 2024": "0 values, first [], last [], total 0, code 643ad3f0a9",
  "8. Distribution of centre sizes, Month = December 2024": "0 values, first [], last [], total 0, code b58ce9cfe8",
  "9. Bottom 10 centres by total patients": [
   "bar: 10 values, first [2], last [30], total 157, code 774034241c"
  ],
  "9. Bottom 10 centres by total patients, Month = September, 2023": "10 values, first [0], last [35], total 112, code 997c2bc6b3",
- "9. Bottom 10 centres by total patients, Month = April, 2024": "10 values, first [0.0], last [0.0], total 0, code 272d22fc6e",
+ "9. Bottom 10 centres by total patients, Month = April, 2024": "10 values, first [0], last [0], total 0, code 683820250d",
  "9. Bottom 10 centres by total patients, Month = December 2024": "10 values, first [0], last [0], total 0, code 4c085598eb",
  "10. Full data table": [
   "table 72 by 11: 792 values, first [3264], last [9], total 260260, code fe93c3cb69"
  ],
- "10. Full data table, Month = September, 2023": "869 values, first [3458.0], last [35], total 296016, code 9f2d07977b",
- "10. Full data table, Month = April, 2024": "792 values, first [2687.0], last [0.0], total 109498, code 6d95119d94",
+ "10. Full data table, Month = September, 2023": "869 values, first [3458.0], last [35], total 296016, code 3bed826ef0",
+ "10. Full data table, Month = April, 2024": "792 values, first [2687.0], last [0], total 109498, code 12e093f699",
  "10. Full data table, Month = December 2024": "1001 values, first [2765], last [0], total 126384, code 245960d8e0"
 }

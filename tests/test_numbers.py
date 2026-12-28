@@ -21,7 +21,9 @@ def rounded(value):
     if isinstance(value, list):
         return [rounded(v) for v in value]
     if isinstance(value, float):
-        return None if value != value else float(f"{value:.8g}")
+        # Computers differ in the 16th digit. The tiny push keeps that from turning a number
+        # that lies exactly between two roundings up on one computer and down on another.
+        return None if value != value else 0 if abs(value) < 1e-9 else float(f"{value * (1 + 1e-10):.8g}")
     return value
 
 
@@ -29,7 +31,7 @@ def summary(names, numbers):
     """A line that a person can compare, and a code that changes if any single value does."""
     flat = [v for v in numbers if isinstance(v, (int, float)) and v == v]
     code = hashlib.sha256(json.dumps(rounded([names, numbers]), default=str).encode()).hexdigest()[:10]
-    return f"{len(numbers)} values, first {rounded(flat[:1])}, last {rounded(flat[-1:])}, total {sum(flat):.8g}, code {code}"
+    return f"{len(numbers)} values, first {rounded(flat[:1])}, last {rounded(flat[-1:])}, total {rounded(float(sum(flat))):.8g}, code {code}"
 
 
 def on_screen(page):

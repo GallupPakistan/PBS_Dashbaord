@@ -33,9 +33,9 @@
   "bar Backlog grew: 9 values, first [9.4], last [4.5], total 88.3, code 45f2f1d643",
   "bar Backlog shrank: 3 values, first [-13.7], last [-74.4], total -89.4, code 5cff33f872"
  ],
- "4. Yearly change in pending cases (%), Court = Punjab (Lahore HC)": "9 values, first [15.5], last [-21.5], total 88.9, code 2087000d67",
+ "4. Yearly change in pending cases (%), Court = Punjab (Lahore HC)": "9 values, first [15.5], last [-21.5], total 88.9, code 3596cd1df2",
  "4. Yearly change in pending cases (%), Court = Sindh": "12 values, first [10.0], last [-0.4], total 25.6, code 9f141d376d",
- "4. Yearly change in pending cases (%), Court = Balochistan": "12 values, first [6.5], last [-51.2], total 120.1, code 03bbf53847",
+ "4. Yearly change in pending cases (%), Court = Balochistan": "12 values, first [6.5], last [-51.2], total 120.1, code 1bfe2b9223",
  "4. Yearly change in pending cases (%), Case type = Petitions": "12 values, first [25.6], last [-2.8], total -40.6, code e9e175ee64",
  "5. Court comparison: pending appeals in a chosen year": [
   "bar: 4 values, first [10992], last [1692], total 28630, code ce4a91ebde"
@@ -48,7 +48,7 @@
   "table 13 by 12: 156 values, first [52917], last [0.91], total 3801124.9, code e6ce4aab03"
  ],
  "6. Full data table, Court = Punjab (Lahore HC)": "120 values, first [32256], last [0.92], total 2655918.3, code 87f3335caa",
- "6. Full data table, Court = Sindh": "156 values, first [8665], last [0.92], total 548527.01, code 08ad57da50",
+ "6. Full data table, Court = Sindh": "156 values, first [8665], last [0.92], total 548527.01, code 9fea5e8c6c",
  "6. Full data table, Court = Balochistan": "156 values, first [1627], last [0.84], total 139049.08, code 5c30666bbc",
  "6. Full data table, Case type = Petitions": "156 values, first [128302], last [1.04], total 10429911, code ba73258c9b"
 }

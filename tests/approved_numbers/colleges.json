@@ -22,13 +22,13 @@
   "scatter: 20 values, first [1174.0], last [2530.0], total 36241, code d9f6a41844",
   "scatter Trend: 20 values, first [1055.8143], last [2568.2857], total 36241, code b0c864bf5a"
  ],
- "3. Number of institutions over time, Education level = Professional Colleges": "40 values, first [408.0], last [760.48571], total 23848, code 3460daa6ab",
+ "3. Number of institutions over time, Education level = Professional Colleges": "40 values, first [408.0], last [760.48571], total 23848, code 9444ee5cde",
  "3. Number of institutions over time, Education level = Secondary Vocational Institutions": "40 values, first [643.0], last [1222.1286], total 35462, code a49705389a",
  "4. Students per teacher": [
   "scatter: 20 values, first [32.560538], last [40.302901], total 669.13452, code 85e7c19b05",
-  "scatter Trend: 20 values, first [31.802711], last [35.110741], total 669.13452, code 980611c86a"
+  "scatter Trend: 20 values, first [31.802711], last [35.110741], total 669.13452, code 3adf17cad7"
  ],
- "4. Students per teacher, Education level = Professional Colleges": "40 values, first [18.753338], last [11.974928], total 601.68038, code 558455de6d",
+ "4. Students per teacher, Education level = Professional Colleges": "40 values, first [18.753338], last [11.974928], total 601.68038, code 8d94c125fc",
  "4. Students per teacher, Education level = Secondary Vocational Institutions": "40 values, first [15.942086], last [22.886432], total 823.02682, code a11c2ed741",
  "5. Female teacher share over time (%)": [
   "scatter: 20 values, first [41.871794], last [43.84173], total 845.23873, code 0e1be5d124",
@@ -49,13 +49,13 @@
  ],
  "9. Enrolment and teacher growth (first year = 100)": [
   "scatter Enrolment: 20 values, first [100.0], last [254.12161], total 3220.9264, code 7da425c62c",
-  "scatter Teachers: 20 values, first [100.0], last [205.30374], total 3115.2854, code f69ace5750"
+  "scatter Teachers: 20 values, first [100.0], last [205.30374], total 3115.2854, code 0b282c68b3"
  ],
  "9. Enrolment and teacher growth (first year = 100), Education level = Professional Colleges": "40 values, first [100.0], last [210.15962], total 5810.2843, code 652ec6e58c",
  "9. Enrolment and teacher growth (first year = 100), Education level = Secondary Vocational Institutions": "40 values, first [100.0], last [164.10937], total 5849.3723, code 8158d23449",
  "10. Full data table": [
   "table 220 by 5: 1100 values, first [1174.0], last [43.84173], total 49517844, code a89634bb37"
  ],
- "10. Full data table, Education level = Professional Colleges": "1100 values, first [408.0], last [35.3683], total 6637925, code e687c15a95",
+ "10. Full data table, Education level = Professional Colleges": "1100 values, first [408.0], last [35.3683], total 6637925, code 89648e9aca",
  "10. Full data table, Education level = Secondary Vocational Institutions": "1100 values, first [643.0], last [20.260105], total 5763806.4, code 615321ce31"
 }

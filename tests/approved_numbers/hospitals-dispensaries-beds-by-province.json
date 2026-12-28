@@ -11,7 +11,7 @@
   "scatter Trend: 12 values, first [-12.333333], last [61.166667], total 293, code 49d84eb0ab"
  ],
  "1. Hospitals over time, Province = Punjab": "24 values, first [357], last [735.78205], total 11560, code fca631939c",
- "1. Hospitals over time, Province = KP / FATA": "24 values, first [217], last [233.05128], total 5896, code c1e7b3a8e8",
+ "1. Hospitals over time, Province = KP / FATA": "24 values, first [217], last [233.05128], total 5896, code 0ca128d822",
  "1. Hospitals over time, Province = Balochistan": "24 values, first [124], last [92.358974], total 2866, code 91584e2a95",
  "2. Dispensaries over time": [
   "scatter: 12 values, first [41], last [81], total 930, code 7b0c31e8fd",
@@ -48,11 +48,11 @@
  "7. Beds per hospital, Province = KP / FATA": "24 values, first [94.3], last [113.71282], total 2255.2, code b9a3c8b336",
  "7. Beds per hospital, Province = Balochistan": "24 values, first [56.3], last [108.53974], total 1754.8, code db483ab359",
  "8. Yearly change in hospitals (%)": [
-  "bar: 12 values, first [14.285714], last [0.0], total 1071.2302, code 9c95e93248"
+  "bar: 12 values, first [14.285714], last [0], total 1071.2302, code 296456da7e"
  ],
  "8. Yearly change in hospitals (%), Province = Punjab": "12 values, first [1.6806723], last [26.887872], total 157.15358, code 9e338ce7eb",
- "8. Yearly change in hospitals (%), Province = KP / FATA": "12 values, first [2.764977], last [0.0], total -10.057032, code 76f4913456",
- "8. Yearly change in hospitals (%), Province = Balochistan": "12 values, first [12.903226], last [0.0], total -50.024146, code 6a839635f2",
+ "8. Yearly change in hospitals (%), Province = KP / FATA": "12 values, first [2.764977], last [0], total -10.057032, code b3b39f9623",
+ "8. Yearly change in hospitals (%), Province = Balochistan": "12 values, first [12.903226], last [0], total -50.024146, code 79a86764c3",
  "9. Share of national beds by province (latest year)": [
   "pie: 5 values, first [8693], last [7620], total 173971, code b18f98977a"
  ],
