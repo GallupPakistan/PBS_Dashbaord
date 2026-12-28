@@ -15,69 +15,101 @@ import appeals_analytics as AP
 import media_analytics as MA
 import education_analytics as EA
 import chart_helpers as CH
+import chart_page
 
 CH.reset_counter()
+chart_page.install(CA, TA, HR, HA, HX, AP, MA, EA, CH)
 
-st.set_page_config(page_title="PBS Social Statistics Dashboard", layout="wide", page_icon="📊")
+st.set_page_config(page_title="PBS Social Statistics Dashboard", layout="wide")
 
+# Colours and typeface follow galluppakistandigitalanalytics.com: navy, white and
+# one amber accent that marks what is selected. Chart styling is not touched here.
 st.markdown("""
 <style>
+  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+
+  .stApp {--navy: #0B1F3A; --ink: #1B2A41; --muted: #526079; --line: #D9DFEA; --wash: #F3F6FA; --amber: #F2A900;}
   #MainMenu, footer {visibility: hidden;}
-  .block-container {padding-top: 1.2rem; padding-bottom: 2rem; max-width: 1320px;}
+  .stMainBlockContainer {max-width: 1320px; padding-top: 1rem !important; padding-bottom: 2rem;}
+  .stApp h1, .stApp h4, .stApp label p, .stApp button p, [data-testid="stMetric"] *, [data-testid="stSelectbox"] *,
+  [data-testid="stAlert"] p, [data-testid="stCaptionContainer"] p, .pbs-header p {
+      font-family: 'Plus Jakarta Sans', 'Source Sans', sans-serif;}
 
-  .pbs-header {
-      background: linear-gradient(120deg, #14532d 0%, #1d6b3f 55%, #2c7a4d 100%);
-      border-radius: 14px; padding: 22px 28px; margin-bottom: 1.2rem;
-      color: #f5f7f3; box-shadow: 0 2px 10px rgba(20,83,45,0.18);
-  }
-  .pbs-header h1 {font-size: 22px; margin: 0 0 4px 0; font-weight: 650; color: #ffffff;}
-  .pbs-header p {font-size: 13px; margin: 0; color: #dfe9dd; opacity: 0.9;}
+  .pbs-header {display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 20px; margin-bottom: 0.6rem;}
+  .pbs-header h1 {font-size: 24px !important; font-weight: 800; letter-spacing: -0.01em; color: var(--navy); margin: 0; padding: 0;}
+  .pbs-header p {font-size: 14px; margin: 0; color: var(--muted);}
 
-  [data-testid="stMetric"] {
-      background: #ffffff; border: 1px solid #e5e4e0; border-left: 4px solid #2c7a4d;
-      border-radius: 8px; padding: 12px 14px 8px 14px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-  }
-  [data-testid="stMetricLabel"] {font-size: 12.5px; color: #6b6b66;}
-  [data-testid="stMetricValue"] {font-size: 21px; color: #1d3a2a;}
-  h4 {margin-top: 0.3rem !important; margin-bottom: 0.6rem !important; color: #26362c;
-      border-left: 3px solid #2c7a4d; padding-left: 8px;}
+  h4 {font-size: 21px !important; font-weight: 700 !important; color: var(--navy); padding: 0 !important; margin: 0 !important;}
+  [data-testid="stMarkdownContainer"]:has(h4) {margin-bottom: 0 !important;}
+  .st-key-chart_main, .st-key-chart_body {gap: 0.7rem;}
 
-  /* Top-level category tabs */
-  .stTabs [data-baseweb="tab-list"] {gap: 4px; border-bottom: 2px solid #e5e4e0;}
-  .stTabs [data-baseweb="tab"] {
-      height: 42px; padding: 0 18px; border-radius: 8px 8px 0 0; font-size: 14.5px; font-weight: 550;
-      background: #f1efe8; color: #55534c;
-  }
-  .stTabs [aria-selected="true"] {background: #2c7a4d !important; color: #ffffff !important;}
+  /* Key numbers: one quiet row, not a set of cards */
+  [data-testid="stMetric"] {border-left: 1px solid var(--line); padding: 0 0 0 14px;}
+  [data-testid="stMetricLabel"] p {font-size: 13px; color: var(--muted);}
+  [data-testid="stMetricLabel"], [data-testid="stMetricLabel"] * {white-space: normal !important; overflow: visible !important;}
+  [data-testid="stMetricValue"], [data-testid="stMetricValue"] * {font-size: 20px; font-weight: 700; color: var(--navy);
+      white-space: normal !important; line-height: 1.25;}
 
-  /* Dataset pill selector (radio, horizontal) */
+  /* Small choices, such as Count / % */
   div[data-testid="stRadio"] > div[role="radiogroup"] {gap: 6px; flex-wrap: wrap;}
-  div[data-testid="stRadio"] label {
-      background: #f6f7f4; border: 1px solid #dfe0da; border-radius: 20px;
-      padding: 5px 14px 5px 10px; font-size: 13px;
-  }
-  div[data-testid="stRadio"] label:has(input:checked) {
-      background: #e4efe6; border-color: #2c7a4d; font-weight: 600;
-  }
+  div[data-testid="stRadio"] [role="radiogroup"] label {border: 1px solid var(--line); border-radius: 6px; padding: 5px 12px 5px 8px;}
+  div[data-testid="stRadio"] [role="radiogroup"] label:has(input:checked) {border-color: var(--navy); background: var(--wash);}
+  div[data-testid="stRadio"] [role="radiogroup"] label:has(input:focus-visible) {outline: 3px solid var(--amber); outline-offset: 1px;}
 
-  .pbs-pagetitle {font-size: 18px; font-weight: 650; color: #1d3a2a; margin: 0.6rem 0 0.8rem 0;}
+  /* Categories, then topics */
+  .st-key-laptop_topics {gap: 0.6rem;}
+  .st-key-laptop_topics [role="radiogroup"] label [data-testid="stMarkdownContainer"] p {font-size: 14px;}
+  .st-key-nav_category, .st-key-nav_category [data-testid="stRadio"] {width: 100% !important;}
+  .st-key-nav_category [role="radiogroup"] {gap: 26px !important; border-bottom: 1px solid var(--line); width: 100%;}
+  .st-key-nav_category [role="radiogroup"] label {border: 0 !important; border-bottom: 3px solid transparent !important; border-radius: 0 !important;
+      background: none !important; padding: 6px 0 8px 0 !important;}
+  .st-key-nav_category [role="radiogroup"] label [data-testid="stMarkdownContainer"] p {font-size: 16px; font-weight: 600; color: var(--muted);}
+  .st-key-nav_category [role="radiogroup"] label:has(input:checked) {border-bottom-color: var(--amber) !important;}
+  .st-key-nav_category [role="radiogroup"] label:has(input:checked) p {color: var(--navy) !important;}
+
+  /* List of charts beside the chart */
+  .st-key-laptop_charts [role="radiogroup"] {flex-direction: column; gap: 0 !important;}
+  .st-key-laptop_charts [role="radiogroup"] label {border: 0 !important; border-left: 3px solid var(--line) !important;
+      border-radius: 0 !important; background: none !important; padding: 7px 10px !important; width: 100%;}
+  .st-key-laptop_charts [role="radiogroup"] label:has(input:checked) {border-left-color: var(--amber) !important; background: var(--wash) !important;}
+  .st-key-laptop_charts [role="radiogroup"] label:has(input:checked) p {font-weight: 600; color: var(--navy);}
+
+  .st-key-phone_topics, .st-key-phone_charts, .st-key-phone_buttons {display: none;}
+
+  @media (max-width: 767px) {
+    .pbs-header, .st-key-laptop_topics, .st-key-laptop_charts {display: none;}
+    [data-testid="stColumn"]:has(.st-key-laptop_charts) {display: none;}
+    .st-key-phone_topics, .st-key-phone_charts, .st-key-phone_buttons {display: flex;}
+    .stMainBlockContainer {padding: 0.5rem 0.75rem 1.5rem 0.75rem !important;}
+    .stMainBlockContainer > [data-testid="stVerticalBlock"], .st-key-chart_page {gap: 0.6rem;}
+    [data-testid="stLayoutWrapper"]:empty, [data-testid="stElementContainer"]:has(.pbs-header), [data-testid="stElementContainer"]:has(> [data-testid="stMarkdown"] style) {display: none;}
+
+    /* Easy to read and to tap */
+    .stButton button {min-height: 48px;}
+    .stButton button p, [data-testid="stSelectbox"] input {font-size: 16px !important; font-weight: 600;}
+    [data-testid="stWidgetLabel"] p {font-size: 14px;}
+    div[data-testid="stRadio"] [role="radiogroup"] label {min-height: 44px; padding: 10px 16px 10px 12px;}
+    h4 {font-size: 19px !important; line-height: 1.3 !important;}
+    [data-testid="stCaptionContainer"] p, [data-testid="stAlert"] p {font-size: 15px;}
+
+    /* Key numbers go below the chart, two to a row */
+    [data-testid="stLayoutWrapper"]:has(> .st-key-numbers) {order: 5; margin-top: 10px;}
+    [data-testid="stLayoutWrapper"]:has(> .st-key-notes) {order: 6;}
+    .st-key-numbers [data-testid="stHorizontalBlock"], .st-key-phone_buttons [data-testid="stHorizontalBlock"] {
+        flex-flow: row wrap; gap: 14px 10px;}
+    .st-key-numbers [data-testid="stColumn"], .st-key-phone_buttons [data-testid="stColumn"] {
+        min-width: calc(50% - 5px); flex: 1 1 calc(50% - 5px); width: auto;}
+    [data-testid="stMetricLabel"] p {font-size: 14px;}
+  }
 </style>
 """, unsafe_allow_html=True)
 
 st.markdown("""
 <div class="pbs-header">
-  <h1>📊 Pakistan Bureau of Statistics — Social Statistics Dashboard</h1>
+  <h1>Pakistan Bureau of Statistics — Social Statistics Dashboard</h1>
   <p>Source: pbs.gov.pk/social-statistics-2 · data cleaned & consolidated across 31 published files</p>
 </div>
 """, unsafe_allow_html=True)
-
-CATEGORY_ICONS = {
-    "Crime": "🔴",
-    "Tourism & Heritage": "🏛️",
-    "Health": "🏥",
-    "Media & Telecom": "📺",
-    "Education": "🎓",
-}
 
 CATEGORIES = {
     "Crime": [
@@ -227,15 +259,43 @@ def render_dataset(dataset):
         EA.render_universities()
 
 
-tabs = st.tabs([f"{CATEGORY_ICONS[c]}  {c}" for c in CATEGORIES])
-for tab, category in zip(tabs, CATEGORIES.keys()):
-    with tab:
-        dataset = st.radio(
-            f"nav_{category}", CATEGORIES[category],
-            horizontal=True, label_visibility="collapsed", key=f"radio_{category}",
-        )
-        st.markdown(f'<div class="pbs-pagetitle">{dataset}</div>', unsafe_allow_html=True)
-        render_dataset(dataset)
+TOPICS = [(category, dataset) for category in CATEGORIES for dataset in CATEGORIES[category]]
+
+
+def topic_label(topic):
+    category, dataset = topic
+    return dataset if dataset.startswith(category) else f"{category}: {dataset}"
+
+
+def open_category():
+    category = st.session_state["nav_category"]
+    st.session_state["topic"] = (category, st.session_state.get(f"last_{category}", CATEGORIES[category][0]))
+
+
+def open_dataset():
+    st.session_state["topic"] = (st.session_state["topic"][0], st.session_state["nav_dataset"])
+
+
+def open_topic():
+    st.session_state["topic"] = st.session_state["nav_topic"]
+
+
+# The same choice is offered as buttons on wide screens and as a dropdown on
+# phones; the styles above show one or the other.
+category, dataset = st.session_state.setdefault("topic", TOPICS[0])
+st.session_state[f"last_{category}"] = dataset
+st.session_state["nav_category"] = category
+st.session_state["nav_dataset"] = dataset
+st.session_state["nav_topic"] = (category, dataset)
+
+with st.container(key="laptop_topics"):
+    st.radio("Category", list(CATEGORIES), horizontal=True, key="nav_category", label_visibility="collapsed", on_change=open_category)
+    st.radio("Topic", CATEGORIES[category], horizontal=True, key="nav_dataset", label_visibility="collapsed",
+             on_change=open_dataset)
+with st.container(key="phone_topics"):
+    st.selectbox("Topic", TOPICS, format_func=topic_label, key="nav_topic", on_change=open_topic)
+
+chart_page.show(dataset, lambda: render_dataset(dataset))
 
 st.divider()
 st.caption("Built for internal use — data cleaned from PBS published Excel files. Some files had inconsistent "
