@@ -371,7 +371,17 @@ if st.context.is_embedded:
 <script>
   const page = window.parent.document;
   let last = 0;
+  // Streamlit's hosting page shrinks the dashboard to a 150px strip on screens
+  // 768 to 1024 wide (tablets). This gives it the full height it has elsewhere.
+  function fillTablet() {
+    try {
+      const host = window.parent.frameElement;
+      const holder = host && host.closest('[class*="_streamlitAppContainer_"]');
+      if (holder && !holder.style.minHeight) holder.style.minHeight = "100svh";
+    } catch (e) {}
+  }
   function report() {
+    fillTablet();
     const content = page.querySelector('[data-testid="stMainBlockContainer"]');
     if (!content) return;
     const height = Math.ceil(content.getBoundingClientRect().height) + 4;
