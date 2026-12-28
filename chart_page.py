@@ -499,6 +499,9 @@ class ChartPage:
     def _widget(self, kind, label, options, kwargs):
         name = kwargs.get("key") or label
         key = f"{self.topic}|{name}"
+        if kind != "checkbox":
+            as_in_sheet = kwargs.get("format_func", str)
+            kwargs = {**kwargs, "format_func": lambda option: wording.spelled(as_in_sheet(option))}
         shared = 0 < self.selected - self.current <= SHARED_CONTROLS.get(name, 0)
         if self.current >= 0 and not self._visible() and not shared:
             return self._last(key, kind, options, kwargs)
@@ -559,8 +562,10 @@ class ChartPage:
             area = self._area()
         else:
             return None
-        if args and name in ("info", "warning", "caption", "markdown"):
+        if args and name in ("info", "warning", "caption", "markdown", "write"):
             args = (wording.note(args[0]), *args[1:])
+        elif args and name == "dataframe":
+            args = (wording.table(args[0]), *args[1:])
         return getattr(area, name)(*args, **kwargs)
 
     def plotly_chart(self, fig, *args, **kwargs):
@@ -671,7 +676,8 @@ def show(topic, render, topic_menu):
         if page.numbers_for:
             numbers.caption(f"Key numbers for {', '.join(page.numbers_for)}")
         for col, (label, value, delta) in zip(numbers.columns(len(page.numbers)), page.numbers):
-            label, detail = wording.split_label(wording.number_label(label))
+            label, detail = wording.split_label(wording.number_label(wording.spelled(label)))
+            value = wording.spelled(value)
             (col.container(key="long_" + _plain(label)) if len(str(value)) > 12 else col).metric(label, value)
             # Plain text: most of these are context, not a rise or fall
             context = ", ".join(t for t in (detail, wording.note(delta)) if t)

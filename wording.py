@@ -5,6 +5,9 @@ through here on the way to the screen. Only words change, never values.
 """
 import re
 
+import numpy as np
+import pandas as pd
+
 TITLES = {
     "Composition over time — % of total (stacked area)": "Share of each crime type over time",
     "Individual crime type trends (select to compare)": "Compare crime types over time",
@@ -98,8 +101,76 @@ NOTES = {
     "Data notes — how": "Data notes: how",
 }
 
+# Misspelled words in the Excel sheets. They are corrected only on the way to the screen,
+# because the code finds rows and columns by the words in the sheet.
+SPELLING = {
+    # months
+    "Feburary": "February", "Septempber": "September", "Apri": "April",
+    # crime
+    "Dacocity": "Dacoity", "Kidnapping /Abduction": "Kidnapping/Abduction",
+    "IrrelevantComplaint": "Irrelevant Complaint", "Harasment": "Harassment", "Blackmalling": "Blackmailing",
+    "Un-authorized": "Unauthorized", "Juidiciary": "Judiciary", "Stakling": "Stalking", "Prgram": "Program",
+    "ffequuesncies": "frequencies",
+    # districts, towns and sites
+    "Muree": "Murree", "Bhakar": "Bhakkar", "Bahawanagar": "Bahawalnagar", "Charsada": "Charsadda",
+    "Bunir": "Buner", "Orkzai": "Orakzai", "Hernai": "Harnai", "THARPARKR": "THARPARKAR",
+    "Jirgha": "Jirga", "Shehbaz Garhi": "Shahbaz Garhi",
+    # hospitals
+    "Abbotabad": "Abbottabad", "Bahaodin": "Bahauddin", "Bedd": "Bed", "Kjushab": "Khushab",
+    "Jahurabad": "Jauharabad", "Sawabi": "Swabi", "Sawat": "Swat", "Sayd": "Syed", "Raheem Yar": "Rahim Yar",
+    "People Medical College": "Peoples Medical College", "Bahawalpur.Victoria.Hospital": "Bahawalpur Victoria Hospital",
+    # vaccines
+    "Penta-valent": "Pentavalent", "Pentav-alent": "Pentavalent",
+    # education
+    "Atrs": "Arts", "Arts& Science": "Arts & Science", "Arts Science Colleges": "Arts & Science Colleges",
+    "private Universities": "Private Universities", "Univeersity": "University", "SecondarySchool": "Secondary School",
+}
+_MISSPELLED = re.compile(r"(?<![A-Za-z])(?:" + "|".join(map(re.escape, SPELLING)) + r")(?![A-Za-z])")
+
 # Names from the code that can end up on a chart.
 CODE_NAMES = {"_x", "_y", "x", "y", "value", "variable", "index", "v", "Value"}
+
+
+def spelled(text):
+    """The text with the sheets' misspelled words corrected."""
+    if not isinstance(text, str):
+        return text
+    text = _MISSPELLED.sub(lambda m: SPELLING[m[0]], text)
+    return re.sub(r"\bAnti ?- (?=[A-Z])", "Anti-", text)
+
+
+def table(data):
+    """A copy of a table with the spelling corrected in its headings and cells."""
+    data = data.rename(columns=spelled, index=spelled)
+    for i, kind in enumerate(data.dtypes):
+        if not pd.api.types.is_numeric_dtype(kind):
+            data.isetitem(i, data.iloc[:, i].map(spelled))
+    return data
+
+
+def _spelled_names(names):
+    """The same for a list, or a list of lists, of names. None when it holds only numbers."""
+    names = np.asarray(names)
+    if names.dtype.kind not in "OUS" or not any(isinstance(v, str) for v in names.flat):
+        return None
+    return np.array([spelled(v) for v in names.flat], dtype=object).reshape(names.shape)
+
+
+def _spell_chart(fig):
+    """Correct the names on a chart: along its axes, on its parts, in its legend and when pointed at."""
+    parts = [(trace, ("x", "y", "labels", "text", "customdata", "name", "hovertemplate")) for trace in fig.data]
+    parts += [(a, ("categoryarray", "ticktext", "tickvals")) for a in (*fig.select_xaxes(), *fig.select_yaxes())]
+    parts += [(note, ("text",)) for note in fig.layout.annotations]
+    parts += [(fig.layout.title, ("text",))]
+    for part, names in parts:
+        for name in names:
+            value = getattr(part, name, None)
+            if isinstance(value, str):
+                part[name] = spelled(value)
+            elif value is not None:
+                corrected = _spelled_names(value)
+                if corrected is not None:
+                    part[name] = corrected
 
 
 def title(text):
@@ -142,6 +213,7 @@ def split_label(label):
 def note(text):
     if not isinstance(text, str):
         return text
+    text = spelled(text)
     for old, new in NOTES.items():
         text = text.replace(old, new)
     return text.replace(" → ", " to ")
@@ -155,6 +227,7 @@ def axis(text):
 
 def chart(fig):
     """Replace the words on a chart; its data is not touched."""
+    _spell_chart(fig)
     if fig.layout.title.text:
         fig.update_layout(title_text=title(fig.layout.title.text))
     fig.for_each_xaxis(lambda a: a.update(title_text=axis(a.title.text)) if a.title.text else None)

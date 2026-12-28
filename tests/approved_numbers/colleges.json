@@ -42,10 +42,10 @@
  "6. Enrolment growth rate (yearly %), Education level = Professional Colleges": "20 values, first [8.5191807], last [4.8106575], total 43.876251, code 982a184db1",
  "6. Enrolment growth rate (yearly %), Education level = Secondary Vocational Institutions": "20 values, first [31.465561], last [5.3944886], total 100.25357, code db520d3d5f",
  "7. Enrolment comparison across all levels: latest year": [
-  "bar: 3 values, first [2564796.0], last [254910.0], total 3148736, code 5eef92ce8e"
+  "bar: 3 values, first [2564796.0], last [254910.0], total 3148736, code f5c79170db"
  ],
  "8. Enrolment share across levels (latest year)": [
-  "pie: 3 values, first [2564796.0], last [329030.0], total 3148736, code e5fd1aaebe"
+  "pie: 3 values, first [2564796.0], last [329030.0], total 3148736, code 9c18929ddb"
  ],
  "9. Enrolment and teacher growth (first year = 100)": [
   "scatter Enrolment: 20 values, first [100.0], last [254.12161], total 3220.9264, code 7da425c62c",
@@ -54,7 +54,7 @@
  "9. Enrolment and teacher growth (first year = 100), Education level = Professional Colleges": "40 values, first [100.0], last [210.15962], total 5810.2843, code 652ec6e58c",
  "9. Enrolment and teacher growth (first year = 100), Education level = Secondary Vocational Institutions": "40 values, first [100.0], last [164.10937], total 5849.3723, code 8158d23449",
  "10. Full data table": [
-  "table 220 by 5: 1100 values, first [1174.0], last [43.84173], total 49517844, code a89634bb37"
+  "table 220 by 5: 1100 values, first [1174.0], last [43.84173], total 49517844, code d603608792"
  ],
  "10. Full data table, Education level = Professional Colleges": "1100 values, first [408.0], last [35.3683], total 6637925, code 89648e9aca",
  "10. Full data table, Education level = Secondary Vocational Institutions": "1100 values, first [643.0], last [20.260105], total 5763806.4, code 615321ce31"

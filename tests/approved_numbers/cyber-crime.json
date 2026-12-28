@@ -6,39 +6,39 @@
   "Female share": "20%"
  },
  "1. Complaints by type": [
-  "bar: 45 values, first [207626], last [1], total 883595, code 00a5e0d179"
+  "bar: 45 values, first [207626], last [1], total 883595, code 2d15d4a9c1"
  ],
  "2. Share of total complaints": [
-  "pie: 45 values, first [49199], last [9], total 883595, code 79c0b927d2"
+  "pie: 45 values, first [49199], last [9], total 883595, code 16e9225943"
  ],
  "3. Men, women and transgender people by type": [
-  "bar Male: 45 values, first [40447], last [9], total 709179, code 15689c2db4",
-  "bar Female: 45 values, first [8752], last [0], total 174372, code cf10f8a645",
-  "bar Transgender: 45 values, first [0], last [0], total 44, code c2e3fe28d6"
+  "bar Male: 45 values, first [40447], last [9], total 709179, code e067d235a1",
+  "bar Female: 45 values, first [8752], last [0], total 174372, code 222875e42b",
+  "bar Transgender: 45 values, first [0], last [0], total 44, code 5466acac95"
  ],
  "4. Share of men, women and transgender people": [
-  "bar Male: 45 values, first [82.211021], last [100.0], total 3892.6045, code 82c56f9114",
-  "bar Female: 45 values, first [17.788979], last [0], total 607.26463, code 6b8f700792",
-  "bar Transgender: 45 values, first [0], last [0], total 0.13087761, code c204b855e4"
+  "bar Male: 45 values, first [82.211021], last [100.0], total 3892.6045, code 07e3e2414d",
+  "bar Female: 45 values, first [17.788979], last [0], total 607.26463, code 1f57e1eb28",
+  "bar Transgender: 45 values, first [0], last [0], total 0.13087761, code 6c41675a9b"
  ],
  "5. Male vs Female: direct comparison": [
-  "bar Male: 45 values, first [155088], last [1], total 709179, code 8f836b8c90",
-  "bar Female: 45 values, first [52527], last [0], total 174372, code d965ffae3d"
+  "bar Male: 45 values, first [155088], last [1], total 709179, code 2283dbbe02",
+  "bar Female: 45 values, first [52527], last [0], total 174372, code ee02ffd04c"
  ],
  "6. All complaint types by size": [
-  "treemap: 45 values, first [49199.0], last [9.0], total 883595, code 3325f664aa"
+  "treemap: 45 values, first [49199.0], last [9.0], total 883595, code db7e566c66"
  ],
  "7. How much the top 5 types add up to": [
-  "bar Total: 8 values, first [207626], last [39613], total 696589, code e35314e419",
-  "scatter Cumulative %: 8 values, first [23.49787], last [78.835779], total 463.77141, code 6e080030c5"
+  "bar Total: 8 values, first [207626], last [39613], total 696589, code 05ce98caa5",
+  "scatter Cumulative %: 8 values, first [23.49787], last [78.835779], total 463.77141, code 3b0e9203a3"
  ],
  "8. Men for every woman, by type": [
-  "bar: 45 values, first [117.0], last [1.6], total 446.5, code 32384eaae3"
+  "bar: 45 values, first [117.0], last [1.6], total 446.5, code bdc0e669b8"
  ],
  "9. Complaints by transgender people": [
-  "bar: 10 values, first [11], last [1], total 44, code 6708492717"
+  "bar: 10 values, first [11], last [1], total 44, code 277d727760"
  ],
  "10. Full data table": [
-  "table 45 by 6: 270 values, first [1.0], last [9], total 1768225, code bbf9d53427"
+  "table 45 by 6: 270 values, first [1.0], last [9], total 1768225, code fd74b6daef"
  ]
 }

@@ -56,15 +56,15 @@
  "8. Distribution of centre sizes, Month = April, 2024": "0 values, first [], last [], total 0, code 643ad3f0a9",
  "8. Distribution of centre sizes, Month = December 2024": "0 values, first [], last [], total 0, code b58ce9cfe8",
  "9. Bottom 10 centres by total patients": [
-  "bar: 10 values, first [2], last [30], total 157, code 774034241c"
+  "bar: 10 values, first [2], last [30], total 157, code 57288f2f5d"
  ],
- "9. Bottom 10 centres by total patients, Month = September, 2023": "10 values, first [0], last [35], total 112, code 997c2bc6b3",
+ "9. Bottom 10 centres by total patients, Month = September, 2023": "10 values, first [0], last [35], total 112, code 95cdda6d45",
  "9. Bottom 10 centres by total patients, Month = April, 2024": "10 values, first [0], last [0], total 0, code 683820250d",
  "9. Bottom 10 centres by total patients, Month = December 2024": "10 values, first [0], last [0], total 0, code 4c085598eb",
  "10. Full data table": [
-  "table 72 by 11: 792 values, first [3264], last [9], total 260260, code fe93c3cb69"
+  "table 72 by 11: 792 values, first [3264], last [9], total 260260, code bf4d8bc21d"
  ],
- "10. Full data table, Month = September, 2023": "869 values, first [3458.0], last [35], total 296016, code 3bed826ef0",
- "10. Full data table, Month = April, 2024": "792 values, first [2687.0], last [0], total 109498, code 12e093f699",
- "10. Full data table, Month = December 2024": "1001 values, first [2765], last [0], total 126384, code 245960d8e0"
+ "10. Full data table, Month = September, 2023": "869 values, first [3458.0], last [35], total 296016, code fbc25b6288",
+ "10. Full data table, Month = April, 2024": "792 values, first [2687.0], last [0], total 109498, code ff39f98fdd",
+ "10. Full data table, Month = December 2024": "1001 values, first [2765], last [0], total 126384, code eaa5dff60e"
 }

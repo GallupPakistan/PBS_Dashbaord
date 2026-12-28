@@ -41,12 +41,12 @@
  "7. Top 10: pick any year, Year = 2015": "10 values, first [17745.0], last [863028.0], total 1988759, code 6190bfa15d",
  "7. Top 10: pick any year, Year = 2018": "10 values, first [40521.0], last [5024538.0], total 6741551, code cf14a83985",
  "7. Top 10: pick any year, Year = 2022": "10 values, first [73882.0], last [1645806.0], total 3429207, code 356032f584",
- "7. Top 10: pick any year, Year = 2025 (Jan–Apr)": "10 values, first [22075.0], last [178058.0], total 690398, code 7c323468cf",
+ "7. Top 10: pick any year, Year = 2025 (Jan–Apr)": "10 values, first [22075.0], last [178058.0], total 690398, code 7a82b638bc",
  "8. Top 10 of every year, side by side": [
-  "table 10 by 11: 110 values, first [], last [], total 0, code 5634234952"
+  "table 10 by 11: 110 values, first [], last [], total 0, code b0159b29d8"
  ],
- "8. Top 10 of every year, side by side, Rank by = Foreign visitors": "110 values, first [], last [], total 0, code b25edd6b1c",
- "8. Top 10 of every year, side by side, Rank by = National visitors": "110 values, first [], last [], total 0, code 93ec164a2d",
+ "8. Top 10 of every year, side by side, Rank by = Foreign visitors": "110 values, first [], last [], total 0, code be65cced62",
+ "8. Top 10 of every year, side by side, Rank by = National visitors": "110 values, first [], last [], total 0, code f467a453f7",
  "9. How the rankings moved (rank in each year)": [
   "scatter Lahore Fort (Shahi Qila): 11 values, first [1], last [1], total 9, code 7f1c48ae48",
   "scatter Shalamar Garden, Lahore: 11 values, first [2], last [4], total 22, code 2b2cc026b4",
@@ -62,10 +62,10 @@
   "scatter Mughal Garden, Wah Cantt: 11 values, first [6], last [7], total 27, code 831d35fe8c",
   "scatter Quaid Residency, Ziarat: 11 values, first [8], last [12], total 20, code 06031a9d90",
   "scatter Jamal Garhi, Mardan: 11 values, first [11], last [5], total 26, code b20a15b99c",
-  "scatter Shehbaz Garhi, Mardan: 11 values, first [3], last [3], total 3, code 7117b88892"
+  "scatter Shahbaz Garhi, Mardan: 11 values, first [3], last [3], total 3, code 7117b88892"
  ],
- "9. How the rankings moved (rank in each year), Rank by = Foreign visitors": "165 values, first [1], last [6], total 811, code 4a13e10d80",
- "9. How the rankings moved (rank in each year), Rank by = National visitors": "165 values, first [1], last [3], total 786, code 89247cf404",
+ "9. How the rankings moved (rank in each year), Rank by = Foreign visitors": "165 values, first [1], last [6], total 811, code a82496ef1a",
+ "9. How the rankings moved (rank in each year), Rank by = National visitors": "165 values, first [1], last [3], total 786, code 2c15dd68a1",
  "10. Biggest risers and fallers between two years": [
   "bar Down: 2 values, first [-7], last [-1], total -8, code 36178bf33a",
   "bar Up: 8 values, first [0], last [4], total 14, code c5a302700b"
@@ -74,12 +74,12 @@
  "10. Biggest risers and fallers between two years, Rank by = National visitors": "10 values, first [-7], last [4], total 6, code b77ee0963d",
  "10. Biggest risers and fallers between two years, From = 2015": "10 values, first [-7], last [4], total 5, code 816c4a4e08",
  "10. Biggest risers and fallers between two years, From = 2018": "11 values, first [-6], last [4], total 15, code 1234d2dc2a",
- "10. Biggest risers and fallers between two years, From = 2021": "13 values, first [-4], last [3], total 13, code e81de0b194",
+ "10. Biggest risers and fallers between two years, From = 2021": "13 values, first [-4], last [3], total 13, code b26206eabb",
  "10. Biggest risers and fallers between two years, From = 2024": "0 values, first [], last [], total 0, code a683096011",
  "10. Biggest risers and fallers between two years, To = 2015": "13 values, first [-2], last [2], total 0, code 491fc02ab8",
  "10. Biggest risers and fallers between two years, To = 2018": "13 values, first [-2], last [2], total -8, code 56e676f630",
  "10. Biggest risers and fallers between two years, To = 2021": "13 values, first [-3], last [1], total -7, code 55929a5707",
  "11. Full data table": [
-  "table 194 by 8: 1552 values, first [2025], last [12], total 72104709, code 11dfbc9697"
+  "table 194 by 8: 1552 values, first [2025], last [12], total 72104709, code d4cf65d65c"
  ]
 }
