@@ -80,6 +80,8 @@ st.markdown("""
 
   /* List of charts beside the chart */
   .st-key-laptop_charts, .st-key-laptop_charts [data-testid="stElementContainer"], .st-key-laptop_charts [data-testid="stRadio"] {width: 100% !important;}
+  .st-key-laptop_charts {transition: transform 0.12s ease-out;}
+  @media (prefers-reduced-motion: reduce) {.st-key-laptop_charts {transition: none;}}
   .st-key-laptop_charts [role="radiogroup"] {flex-direction: column; align-items: stretch; gap: 0 !important; width: 100% !important;}
   .st-key-laptop_charts [role="radiogroup"] label {border: 0 !important; border-left: 3px solid var(--line) !important;
       border-radius: 0 !important; background: none !important; padding: 7px 14px !important; width: 100% !important; max-width: none !important; box-sizing: border-box;}
@@ -365,7 +367,9 @@ st.caption("Source: Pakistan Bureau of Statistics (pbs.gov.pk/social-statistics-
            "Some files cover a single year or use different formats; notes appear with the topics they affect.")
 
 # On the Gallup site, tell the page how tall the dashboard is, so the page can
-# show all of it and only the page scrolls. Nothing else is sent.
+# show all of it and only the page scrolls. The page answers with how far it has
+# been scrolled, so the "Choose a chart" list can stay in view beside the chart.
+# Nothing else is sent.
 if st.context.is_embedded:
     st.iframe("""
 <script>
@@ -392,15 +396,41 @@ if st.context.is_embedded:
       else if (b.right > a.right - 12) row.scrollLeft += Math.min(b.right - a.right + 12, b.left - a.left - 12);
     });
   }
+  const site = "https://galluppakistandigitalanalytics.com";
+  let scrolled = null;  // {top: how much of the dashboard is hidden above, height: how much shows}
+  function keepListInView() {
+    const list = page.querySelector(".st-key-laptop_charts");
+    const column = list && list.closest('[data-testid="stColumn"]');
+    if (!scrolled || !column) return;
+    const area = column.getBoundingClientRect();
+    const size = list.offsetHeight;
+    const gap = 16;
+    const fits = size + 2 * gap <= scrolled.height;
+    const wanted = scrolled.top + gap - area.top;
+    const move = fits ? Math.round(Math.max(0, Math.min(wanted, area.height - size))) : 0;
+    const value = move ? "translateY(" + move + "px)" : "";
+    if (list.style.transform !== value) list.style.transform = value;
+  }
+  function onMessage(event) {
+    const data = event.data || {};
+    if (event.origin !== site || data.type !== "gallup-page-scroll") return;
+    scrolled = {top: Number(data.top) || 0, height: Number(data.height) || 0};
+    keepListInView();
+  }
+  const app = window.parent;
+  if (app.gallupOnMessage) app.removeEventListener("message", app.gallupOnMessage);
+  app.gallupOnMessage = onMessage;
+  app.addEventListener("message", onMessage);
   function report() {
     fillTablet();
     showChosenTabs();
+    keepListInView();
     const content = page.querySelector('[data-testid="stMainBlockContainer"]');
     if (!content) return;
     const height = Math.ceil(content.getBoundingClientRect().height) + 4;
     if (Math.abs(height - last) < 2) return;
     last = height;
-    window.top.postMessage({type: "gallup-dashboard-height", height}, "https://galluppakistandigitalanalytics.com");
+    window.top.postMessage({type: "gallup-dashboard-height", height}, site);
   }
   // On a timer, because watching for size changes from this frame missed later ones
   setInterval(report, 250);
