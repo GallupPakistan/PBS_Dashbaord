@@ -1,6 +1,7 @@
 import importlib
 import os
 import sys
+import threading
 
 import streamlit as st
 import pandas as pd
@@ -22,18 +23,24 @@ import education_analytics as EA
 import chart_helpers as CH
 
 
+@st.cache_resource(show_spinner=False)
+def loading_lock():
+    return threading.Lock()  # shared by all visitors
+
+
 def load_layout():
     """When this repository is updated, the server that is already running re-reads
     app.py but keeps the other files as they were. The layout files change together
     with app.py, so load them again whenever one of them is newer than its copy in memory."""
     names = ("wording", "chart_colours", "chart_page")
     files = {name: os.stat(os.path.join(os.path.dirname(os.path.abspath(__file__)), name + ".py")).st_mtime_ns for name in names}
-    if any(name in sys.modules and getattr(sys.modules[name], "file_time", None) != files[name] for name in names):
+    with loading_lock():
+        if any(name in sys.modules and getattr(sys.modules[name], "file_time", None) != files[name] for name in names):
+            for name in names:
+                sys.modules.pop(name, None)
         for name in names:
-            sys.modules.pop(name, None)
-    for name in names:
-        importlib.import_module(name).file_time = files[name]
-    return sys.modules["chart_page"]
+            importlib.import_module(name).file_time = files[name]
+        return sys.modules["chart_page"]
 
 
 chart_page = load_layout()
@@ -164,7 +171,7 @@ st.markdown("""
 
   @media (min-width: 768px) {
     /* The topics are in the box above the list of charts */
-    .st-key-topics > [data-testid="stElementContainer"]:has([aria-label="Topic"]), .st-key-topics .st-key-nav_dataset {display: none;}
+    .st-key-topics > [data-testid="stLayoutWrapper"]:has(.st-key-nav_dataset) {display: none;}
     .st-key-chart_page {margin-top: 14px;}
     .st-key-chart_page > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] {gap: 44px;}
     .st-key-chart_main {gap: 0.6rem;}
@@ -227,7 +234,10 @@ st.markdown("""
 
     .st-key-phone_charts button {padding-right: 52px !important;}
     .st-key-phone_charts button::after {content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 42px; background: var(--wash); border-left: 1px solid var(--line);}
-    .st-key-phone_charts button p {font-size: 16px !important;}
+    .st-key-phone_charts button {min-height: 50px; padding-top: 22px !important; padding-bottom: 7px !important;}
+    .st-key-phone_charts button::before {font-size: 11px; top: 6px;}
+    .st-key-phone_charts button p {font-size: 14px !important;}
+    .st-key-chart_options [role="radiogroup"] label p {font-size: 14px;}
 
     /* Filters: one button, with the current choices written beside it */
     .st-key-filter_bar {flex-direction: row; flex-wrap: nowrap; align-items: center; gap: 10px;}
@@ -447,27 +457,34 @@ def open_category():
     st.session_state["topic"] = (category, st.session_state.get(f"last_{category}", CATEGORIES[category][0]))
 
 
-def open_dataset(widget="nav_dataset"):
-    st.session_state["topic"] = (st.session_state["topic"][0], st.session_state[widget])
+def open_dataset(widget, category):
+    # Ignore a topic list that belongs to a category the visitor has already left
+    if category == st.session_state["topic"][0] and st.session_state[widget] in CATEGORIES[category]:
+        st.session_state["topic"] = (category, st.session_state[widget])
+
+
+def topic_radio(area, name):
+    """A list of the topics in this category. Each category has its own list: with one
+    shared list, the topic last picked came back after changing to another category."""
+    widget = f"{name}|{category}"
+    st.session_state[widget] = dataset
+    area.radio("Topic", CATEGORIES[category], horizontal=True, key=widget, label_visibility="collapsed",
+               on_change=open_dataset, args=(widget, category))
 
 
 category, dataset = st.session_state.setdefault("topic", ("Crime", CATEGORIES["Crime"][0]))
 st.session_state[f"last_{category}"] = dataset
 st.session_state["nav_category"] = category
-st.session_state["nav_dataset"] = dataset
 
 with st.container(key="topics"):
     st.radio("Category", list(CATEGORIES), horizontal=True, key="nav_category", label_visibility="collapsed", on_change=open_category)
-    st.radio("Topic", CATEGORIES[category], horizontal=True, key="nav_dataset", label_visibility="collapsed",
-             on_change=open_dataset)
-
+    topic_radio(st.container(key="nav_dataset"), "topic_tabs")
 
 
 def topic_menu():
     # A new key for each topic, so the list closes once one is picked
     menu = st.container(key="topic_menu").popover(dataset, key=f"topics|{dataset}", width="stretch").container(key="topic_options")
-    st.session_state["pick_topic"] = dataset
-    menu.radio("Topic", CATEGORIES[category], key="pick_topic", label_visibility="collapsed", on_change=open_dataset, args=("pick_topic",))
+    topic_radio(menu, "topic_list")
 
 
 chart_page.show(dataset, lambda: render_dataset(dataset), topic_menu)

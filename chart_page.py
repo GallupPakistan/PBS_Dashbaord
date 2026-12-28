@@ -24,6 +24,23 @@ import wording
 # {widget key: how many of the following charts it affects}
 SHARED_CONTROLS = {"museum_rank_metric": 3, "heritage_rank_metric": 3, "mon_year": 2}
 
+# Charts that a topic's filter cannot change, because they always show every level,
+# province and so on. The filter is left out there, so nobody picks something and
+# sees nothing happen. {widget key: places of those charts in the list, from 0}
+NO_EFFECT = {
+    "ap_court": {4},  # Court comparison
+    "zoo_sel": {8},  # Compare total visitors across all 4 zoos
+    "museum_incl_lahore": {0, 1, 2, 3, 4, 5, 10},  # everything but the rankings
+    "hiv_month": {5},  # Trend across months
+    "vt_topic": {6},  # Veterinary vs Animal Husbandry
+    "tm_region": {4, 7},  # Compare all regions, Region ranking
+    "tb_quarter": {5},  # Trend across quarters
+    "hp_province": {4, 5, 8},  # Compare all provinces, Share of national beds
+    "edu_sch_level": {6, 7},  # Enrolment across all levels
+    "edu_col_level": {6, 7},
+    "edu_uni_level": {6, 7},
+}
+
 # More value labels than this on a line chart run into each other.
 MAX_PHONE_LABELS = 6
 MAX_LAPTOP_LABELS = 14
@@ -304,6 +321,7 @@ class ChartPage:
         self.places, self.body, self.notes, self.phone = places, body, notes, phone
         self.titles, self.numbers, self.boxes = [], [], []
         self.sheet, self.chosen, self.chart_title = None, [], ""
+        self.numbers_for = []  # filter choices that only the key numbers follow here
         self.switch = 0  # length of the words on the Count / % switch just drawn
         self.current = -1  # -1 = before the first chart
         self._kept = st.session_state.setdefault("kept_choices", {})
@@ -400,6 +418,11 @@ class ChartPage:
             valid = kept is not None and (options is None or all(
                 v in options for v in (kept if kind == "multiselect" else [kept])))
             return kept if valid else _default(kind, options, kwargs)
+        if self.selected in NO_EFFECT.get(name, ()):
+            value = self._kept.get(key, _default(kind, options, kwargs))
+            if kind != "checkbox":
+                self.numbers_for.append(str(kwargs.get("format_func", str)(value)))
+            return value
 
         kwargs = {**kwargs, "key": key}
         if key not in st.session_state and key in self._kept:
@@ -527,6 +550,8 @@ def show(topic, render, topic_menu):
         st.rerun()
 
     if page.numbers:
+        if page.numbers_for:
+            numbers.caption(f"Key numbers for {', '.join(page.numbers_for)}")
         for col, (label, value, delta) in zip(numbers.columns(len(page.numbers)), page.numbers):
             label, detail = wording.split_label(wording.number_label(label))
             (col.container(key="long_" + _plain(label)) if len(str(value)) > 12 else col).metric(label, value)
