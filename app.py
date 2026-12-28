@@ -124,31 +124,49 @@ st.markdown("""
     .st-key-nav_category [role="radiogroup"] label [data-testid="stMarkdownContainer"] p {font-size: 15px;}
     .st-key-nav_dataset [role="radiogroup"] label {border-radius: 20px !important; min-height: 38px; padding: 6px 15px !important;}
 
-    /* The chart's title opens the list of charts */
+    /* The chart chooser: a labelled box with an arrow, like the other dropdowns */
     .st-key-phone_charts [data-testid="stPopover"], .st-key-phone_charts [data-testid="stPopover"] > div {width: 100%;}
-    .st-key-phone_charts button {border: 0 !important; background: none !important; box-shadow: none !important; padding: 4px 0 !important;
-        min-height: 44px; height: auto; width: 100%; justify-content: flex-start; text-align: left;}
+    .st-key-phone_charts button {position: relative; width: 100%; min-height: 56px; height: auto; padding: 24px 52px 8px 12px !important; overflow: hidden;
+        background: #fff !important; border: 1px solid #A9B4C8 !important; border-radius: 8px !important; box-shadow: none !important; justify-content: flex-start; text-align: left;}
+    .st-key-phone_charts button::before {content: "Choose a chart"; position: absolute; left: 12px; top: 7px; font-size: 12px; line-height: 16px; font-weight: 500; color: var(--muted);}
+    .st-key-phone_charts button::after {content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 42px; background: var(--wash); border-left: 1px solid var(--line);}
     .st-key-phone_charts button div {justify-content: flex-start; text-align: left; margin-left: 0;}
-    .st-key-phone_charts button > div {width: 100%; gap: 6px;}
-    .st-key-phone_charts button [data-testid="stMarkdownContainer"] {flex: 0 1 auto; width: auto;}
-    .st-key-phone_charts button p {font-size: 19px !important; line-height: 1.25 !important; font-weight: 700 !important; color: var(--navy); white-space: normal !important; text-align: left;}
-    .st-key-phone_charts button [data-testid="stIconMaterial"] {color: var(--navy); font-size: 24px;}
-    .st-key-phone_charts button:focus-visible {outline: 3px solid var(--amber) !important; outline-offset: 1px;}
-    [data-testid="stPopoverBody"] {width: calc(100vw - 1.5rem) !important; max-width: none !important; padding: 6px 0 !important;}
-    [data-testid="stPopoverBody"] [data-testid="stRadio"], [data-testid="stPopoverBody"] [data-testid="stElementContainer"] {width: 100% !important;}
-    [data-testid="stPopoverBody"] [role="radiogroup"] {flex-direction: column; align-items: stretch; gap: 0 !important; width: 100% !important;}
-    [data-testid="stPopoverBody"] [data-testid="stRadio"] [role="radiogroup"] label {border: 0 !important; border-left: 3px solid transparent !important;
-        border-radius: 0 !important; min-height: 44px; padding: 10px 14px !important; align-items: center; max-width: none !important; width: 100% !important;}
-    [data-testid="stPopoverBody"] [role="radiogroup"] label p {font-size: 16px;}
-    [data-testid="stPopoverBody"] [data-testid="stRadio"] [role="radiogroup"] label:has(input:checked) {border-left-color: var(--amber) !important; background: var(--wash) !important;}
+    .st-key-phone_charts button > div {width: 100%;}
+    .st-key-phone_charts button [data-testid="stMarkdownContainer"] {flex: 1 1 auto; width: auto;}
+    .st-key-phone_charts button p {font-size: 16px !important; line-height: 1.25 !important; font-weight: 600 !important; color: var(--navy); white-space: normal !important; text-align: left;}
+    .st-key-phone_charts button [data-testid="stIconMaterial"] {position: absolute; right: 9px; top: 50%; margin-top: -12px; z-index: 1; color: var(--navy); font-size: 24px;}
+    .st-key-phone_charts button:is(:hover, [aria-expanded="true"]) {border-color: var(--navy) !important;}
+    .st-key-phone_charts button:focus-visible, .st-key-filter_bar button:focus-visible {outline: 3px solid var(--amber) !important; outline-offset: 1px;}
 
-    /* Filters: two to a row */
-    .st-key-filters {flex-flow: row wrap; gap: 8px 10px;}
-    .st-key-filters > * {flex: 1 1 100%; min-width: 0;}
-    .st-key-filters:not(:has([data-testid="stColumn"])) > [data-testid="stElementContainer"]:has([data-testid="stSelectbox"]) {flex: 1 1 calc(66% - 10px); width: auto !important;}
-    .st-key-filters:not(:has([data-testid="stColumn"])) > [data-testid="stElementContainer"]:has([data-testid="stSelectbox"]):has(~ [data-testid="stElementContainer"] [data-testid="stSelectbox"]) {flex: 0 0 34%;}
-    .st-key-filters [data-testid="stHorizontalBlock"] {flex-flow: row wrap; gap: 8px 10px;}
-    .st-key-filters [data-testid="stColumn"]:has([data-testid="stSelectbox"]) {min-width: calc(50% - 5px); flex: 1 1 calc(50% - 5px); width: auto;}
+    /* Filters: one button, with the current choices written beside it */
+    .st-key-filter_bar {flex-direction: row; flex-wrap: nowrap; align-items: center; gap: 10px;}
+    .st-key-filter_bar > [data-testid="stElementContainer"] {width: auto !important; flex: 1 1 auto; min-width: 0;}
+    .st-key-filter_bar > :not([data-testid="stElementContainer"]), .st-key-filter_bar > :has([data-testid="stPopover"]) {flex: none; width: auto !important;}
+    .st-key-filter_bar button {min-height: 40px; padding: 0 12px !important; background: #fff; border: 1px solid #A9B4C8 !important; border-radius: 8px !important;}
+    .st-key-filter_bar button p {font-size: 15px !important; font-weight: 600 !important; color: var(--navy);}
+    .st-key-filter_bar button [data-testid="stIconMaterial"] {color: var(--navy);}
+    .st-key-filter_bar [data-testid="stCaptionContainer"] {margin: 0 !important;}
+    .st-key-filter_bar [data-testid="stCaptionContainer"] p {font-size: 14px; line-height: 1.3; margin: 0; color: var(--ink);}
+
+    .st-key-chart_body :is([data-testid="stLayoutWrapper"], [data-testid="stHorizontalBlock"]):not(:has([data-testid="stElementContainer"])) {display: none;}
+
+    /* Both open over the page, which dims behind them */
+    [data-testid="stPopoverBody"] {width: calc(100vw - 1.5rem) !important; max-width: none !important; padding: 6px 0 !important; border-radius: 10px !important;
+        box-shadow: 0 0 0 300vmax rgba(11, 31, 58, 0.45) !important;}
+    [data-testid="stPopoverBody"]:has(.st-key-filter_sheet) {padding: 16px !important;}
+    .st-key-filter_sheet {gap: 14px;}
+    .st-key-filter_sheet [data-testid="stRadio"], .st-key-filter_sheet > [data-testid="stElementContainer"] {width: 100% !important;}
+    .st-key-filter_sheet [role="radiogroup"] {flex-flow: row wrap; width: 100%;}
+    .st-key-filter_sheet [role="radiogroup"] label {min-height: 40px; padding: 6px 13px !important; align-items: center;}
+    .st-key-filter_sheet button {min-height: 46px;}
+    .st-key-filter_sheet button p {font-size: 16px !important; font-weight: 600;}
+    .st-key-chart_options [data-testid="stRadio"], .st-key-chart_options [data-testid="stElementContainer"] {width: 100% !important;}
+    .st-key-chart_options [role="radiogroup"] {flex-direction: column; align-items: stretch; gap: 0 !important; width: 100% !important;}
+    .st-key-chart_options [data-testid="stRadio"] [role="radiogroup"] label {border: 0 !important; border-left: 3px solid transparent !important;
+        border-radius: 0 !important; min-height: 44px; padding: 10px 14px !important; align-items: center; max-width: none !important; width: 100% !important;}
+    .st-key-chart_options [role="radiogroup"] label p {font-size: 15px;}
+    .st-key-chart_options [data-testid="stRadio"] [role="radiogroup"] label:has(input:checked) {border-left-color: var(--amber) !important; background: var(--wash) !important;}
+
     [data-testid="stWidgetLabel"] {min-height: 0; margin-bottom: 2px;}
     [data-testid="stWidgetLabel"] p {font-size: 13px; color: var(--muted);}
     [data-testid="stSelectbox"] input {font-size: 16px !important; font-weight: 600;}

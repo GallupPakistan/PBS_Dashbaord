@@ -16,6 +16,7 @@ import threading
 
 import streamlit as st
 
+import chart_colours
 import wording
 
 # Controls that sit in one chart but also drive later ones. They are shown
@@ -263,10 +264,11 @@ class _Box:
 
 
 class ChartPage:
-    def __init__(self, topic, selected, filters, body, notes):
+    def __init__(self, topic, selected, filters, body, notes, filter_bar=None):
         self.topic, self.selected = topic, selected
         self.filters, self.body, self.notes = filters, body, notes
         self.titles, self.numbers, self.boxes = [], [], []
+        self.filter_bar, self.sheet, self.chosen = filter_bar, None, []  # phones only
         self.switch = 0  # length of the words on the Count / % switch just drawn
         self.current = -1  # -1 = before the first chart
         self._kept = st.session_state.setdefault("kept_choices", {})
@@ -335,6 +337,22 @@ class ChartPage:
         else:
             self._draw("metric", wording.number_label(label), value, delta, **kwargs)
 
+    def _filter_sheet(self):
+        """On phones the filters live in a panel that opens over the chart."""
+        if self.sheet is None:
+            closed = st.session_state.setdefault("filters_closed", 0)
+            # A new key each time "Show chart" is tapped, which closes the panel
+            self.sheet = self.filter_bar.popover("Filters", icon=":material/tune:", width="content",
+                                                 key=f"filters|{self.topic}|{self.selected}|{closed}").container(key="filter_sheet")
+        return self.sheet
+
+    def finish_filters(self):
+        if self.sheet is None:
+            return
+        self.sheet.button("Show chart", key="show_chart", type="primary", width="stretch", on_click=_close_filters)
+        if self.chosen:
+            self.filter_bar.caption(", ".join(self.chosen))
+
     def _widget(self, kind, label, options, kwargs):
         name = kwargs.get("key") or label
         key = f"{self.topic}|{name}"
@@ -356,9 +374,19 @@ class ChartPage:
         if label == "View as" and self._visible():
             area = area.container(key="view_as")
             self.switch = sum(len(str(o)) for o in options)
+        elif self.filter_bar is not None:
+            area = self._filter_sheet()
         draw = getattr(area, kind)
         value = draw(label, **kwargs) if options is None else draw(label, options, **kwargs)
         self._kept[key] = value
+        if self.filter_bar is not None and label != "View as":
+            words = kwargs.get("format_func", str)
+            if kind == "multiselect":
+                self.chosen.append(", ".join(map(words, value)) if len(value) < 3 else f"{len(value)} selected")
+            elif kind != "checkbox":
+                self.chosen.append(str(words(value)))
+            elif value:
+                self.chosen.append(re.sub(r" *[(].*", "", label))
         return value
 
     def _draw(self, name, *args, **kwargs):
@@ -378,6 +406,7 @@ class ChartPage:
     def plotly_chart(self, fig, *args, **kwargs):
         if self._visible():
             wording.chart(fig)
+            chart_colours.apply(fig)
             if _on_phone():
                 unit = (fig.layout.xaxis if _categories(fig, "y") else fig.layout.yaxis).title.text or ""
                 titled = bool(fig.layout.title.text)
@@ -399,12 +428,19 @@ class ChartPage:
         return lambda *args, **kwargs: self._draw(name, *args, **kwargs)
 
 
+def _close_filters():
+    st.session_state["filters_closed"] += 1
+
+
 def _go(key, index):
     st.session_state[key] = index
 
 
 def _picked(key, widget_key):
-    st.session_state[key] = st.session_state[widget_key]
+    # When a filter renames a chart ("Top 10 in 2024" to "Top 10 in 2023"), the browser
+    # still sends the old name, which arrives as text. Only a real pick is a number.
+    if isinstance(st.session_state[widget_key], int):
+        st.session_state[key] = st.session_state[widget_key]
 
 
 def show(topic, render):
@@ -420,17 +456,19 @@ def show(topic, render):
             with st.container(key="chart_main"):
                 numbers = st.container(key="numbers")
                 phone_picker = st.container(key="phone_charts")
+                filter_bar = st.container(key="filter_bar") if _on_phone() else None
                 filters = st.container(key="filters")
                 body = st.container(key="chart_body")
                 buttons = st.container(key="phone_buttons")
                 notes = st.container(key="notes")
 
-    page = ChartPage(topic, selected, filters, body, notes)
+    page = ChartPage(topic, selected, filters, body, notes, filter_bar)
     _active.page = page
     try:
         render()
     finally:
         _active.page = None
+    page.finish_filters()
 
     count = len(page.titles)
     if count and selected >= count:  # a filter left this topic with fewer charts
@@ -446,7 +484,7 @@ def show(topic, render):
     if count > 1:
         options = list(range(count))
         # A new key for each chart, so the list closes once a chart is picked
-        chart_menu = phone_picker.popover(page.titles[selected], key=f"menu|{topic}|{selected}", width="stretch")
+        chart_menu = phone_picker.popover(page.titles[selected], key=f"menu|{topic}|{selected}", width="stretch").container(key="chart_options")
         for area, wkey in ((chart_list, f"list|{topic}"), (chart_menu, f"drop|{topic}")):
             st.session_state[wkey] = selected
             area.radio("Choose a chart", options, format_func=lambda i: page.titles[i], key=wkey, on_change=_picked, args=(key, wkey),
