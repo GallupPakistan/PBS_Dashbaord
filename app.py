@@ -1,3 +1,7 @@
+import importlib
+import os
+import sys
+
 import streamlit as st
 import pandas as pd
 import numpy as np
@@ -16,7 +20,23 @@ import appeals_analytics as AP
 import media_analytics as MA
 import education_analytics as EA
 import chart_helpers as CH
-import chart_page
+
+
+def load_layout():
+    """When this repository is updated, the server that is already running re-reads
+    app.py but keeps the other files as they were. The layout files change together
+    with app.py, so load them again whenever one of them is newer than its copy in memory."""
+    names = ("wording", "chart_colours", "chart_page")
+    files = {name: os.stat(os.path.join(os.path.dirname(os.path.abspath(__file__)), name + ".py")).st_mtime_ns for name in names}
+    if any(name in sys.modules and getattr(sys.modules[name], "file_time", None) != files[name] for name in names):
+        for name in names:
+            sys.modules.pop(name, None)
+    for name in names:
+        importlib.import_module(name).file_time = files[name]
+    return sys.modules["chart_page"]
+
+
+chart_page = load_layout()
 
 CH.reset_counter()
 chart_page.install(CA, TA, HR, HA, HX, AP, MA, EA, CH)
