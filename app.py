@@ -129,6 +129,11 @@ st.markdown("""
   .st-key-filter_sheet [data-testid="stWidgetLabel"] p {font-size: 13px; color: var(--muted);}
   .st-key-filter_sheet [data-testid="stBaseButton-primary"], .st-key-filter_sheet [data-testid="stBaseButton-primary"]:is(:hover, :focus, :active) {background: var(--navy); border-color: var(--navy);}
 
+  /* Notes: quiet text under the key numbers, not a coloured block */
+  .st-key-notes {margin-top: 10px; gap: 0.5rem;}
+  .st-key-notes [data-testid="stAlert"], .st-key-notes [data-testid="stAlertContainer"] {background: none !important; padding: 0 !important; border: 0; min-height: 0;}
+  .st-key-notes [data-testid="stAlert"] :is(p, li, strong, em) {color: var(--muted) !important; font-size: 13px; line-height: 1.6;}
+
   .st-key-phone_charts, .st-key-phone_buttons {display: none;}
 
   @media (min-width: 768px) and (max-width: 1050px) {
@@ -157,11 +162,6 @@ st.markdown("""
     .st-key-view_as [data-testid="stRadio"] [role="radiogroup"] label:has(input:checked) {background: #fff !important; box-shadow: 0 1px 3px rgba(11, 31, 58, 0.2);}
     .st-key-view_as [role="radiogroup"] label p {font-size: 14px; white-space: nowrap;}
     [data-testid="stPopoverBody"]:has(.st-key-filter_sheet) {width: 340px !important;}
-
-    /* Notes: quiet text under the key numbers, not a coloured block */
-    .st-key-notes {margin-top: 10px; gap: 0.5rem;}
-    .st-key-notes [data-testid="stAlert"], .st-key-notes [data-testid="stAlertContainer"] {background: none !important; padding: 0 !important; border: 0; min-height: 0;}
-    .st-key-notes [data-testid="stAlert"] :is(p, li, strong, em) {color: var(--muted) !important; font-size: 13px; line-height: 1.6;}
 
     /* Key numbers, below the chart */
     .st-key-numbers {border-top: 1px solid var(--line); padding-top: 22px; margin-top: 14px;}
@@ -248,7 +248,7 @@ st.markdown("""
 
     /* The chart toolbar would cover the chart's title on a narrow screen */
     [data-testid="stPlotlyChart"] .modebar-container, [data-testid="stPlotlyChart"] .modebar {display: none !important;}
-    [data-testid="stCaptionContainer"] p, [data-testid="stAlert"] p {font-size: 15px;}
+    [data-testid="stCaptionContainer"] p, .st-key-notes [data-testid="stAlert"] :is(p, li, strong, em) {font-size: 14px;}
 
     /* Previous, place in the list, next */
     .st-key-phone_buttons [data-testid="stHorizontalBlock"] {flex-flow: row nowrap; align-items: center; gap: 10px;}
@@ -260,6 +260,8 @@ st.markdown("""
     .st-key-phone_buttons [data-testid="stCaptionContainer"] {margin: 0 !important;}
 
     /* Key numbers, two to a row */
+    .st-key-numbers [data-testid="stMetric"] {border: 0; padding: 0;}
+    .st-key-numbers [data-testid="stCaptionContainer"] {padding: 0; margin: 0 !important;}
     [data-testid="stLayoutWrapper"]:has(> .st-key-numbers) {margin-top: 6px;}
     .st-key-numbers [data-testid="stHorizontalBlock"] {flex-flow: row wrap; gap: 12px 10px;}
     .st-key-numbers [data-testid="stColumn"] {min-width: calc(50% - 5px); flex: 1 1 calc(50% - 5px); width: auto;}
