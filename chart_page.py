@@ -41,7 +41,7 @@ NO_EFFECT = {
     "edu_uni_level": {6, 7},
 }
 
-# On phones, a filter with longer names than this takes a whole row.
+# In the Filters panel, a filter with longer names than this takes a whole row.
 MAX_HALF_ROW = 15
 
 # A list of choices longer than this can be searched by typing.
@@ -342,7 +342,7 @@ class ChartPage:
         # places: heading, filter_bar, choices and switch
         self.places, self.body, self.notes, self.phone = places, body, notes, phone
         self.titles, self.numbers, self.boxes = [], [], []
-        self.sheet, self.chosen = None, []  # the Filters panel, on phones
+        self.sheet, self.chosen = None, []  # the panel that the Filters button opens
         self.changed = 0  # filters set to something other than what the chart opens with
         self.numbers_for = []  # filter choices that only the key numbers follow here
         self.switch = 0  # length of the words on the Count / % switch just drawn
@@ -424,18 +424,18 @@ class ChartPage:
         return self.boxes_in_sheet
 
     def finish_filters(self):
-        """On phones, write what is chosen beside the Filters button. The name of the
+        """Write what is chosen near the Filters button. The name of the
         container tells the stylesheet to highlight the button, and with which number."""
         if self.sheet is None:
             return
         self.sheet.button("Show chart", key="show_chart", type="primary", width="stretch", on_click=_close_lists)
         if self.chosen:
-            self.places["filter_bar"].container(key=f"filters_on_{min(self.changed, 9)}").caption(", ".join(self.chosen))
+            self.places["said"].container(key=f"filters_on_{min(self.changed, 9)}").caption(", ".join(self.chosen))
 
     def _filter(self, kind, label, options, kwargs):
-        """One box for each filter, showing its name and what is chosen now. The boxes sit
-        above the chart, or on phones in a panel that one Filters button opens."""
-        bar = self._filter_sheet() if self.phone else self.places["filter_bar"]
+        """One box for each filter, showing its name and what is chosen now, in the panel
+        that the Filters button opens."""
+        bar = self._filter_sheet()
         words = kwargs.get("format_func", str)
         if kind == "checkbox":
             return bar.checkbox(label, **kwargs)
@@ -444,14 +444,14 @@ class ChartPage:
         if kind == "select_slider" and "value" in kwargs:
             kwargs["index"] = options.index(kwargs.pop("value"))
         kwargs.pop("horizontal", None)
-        if self.phone and max(map(len, map(words, options)), default=0) > MAX_HALF_ROW:
+        if max(map(len, map(words, options)), default=0) > MAX_HALF_ROW:
             bar = bar.container(key="whole_row_" + _plain(label).replace(" ", "_"))
         # Only a long list needs typing to find a name; without it no keyboard opens on phones
         search = {} if len(options) > MAX_LIST_WITHOUT_SEARCH else {"filter_mode": None}
-        return bar.selectbox(label, options, width=_box_width(label, map(words, options)), **search, **kwargs)
+        return bar.selectbox(label, options, **search, **kwargs)
 
     def _tick_list(self, bar, label, options, words, kwargs):
-        """Several choices at once: the box opens a list of names to tick."""
+        """Several choices at once: a list of names to tick."""
         key = kwargs["key"]
         chosen = st.session_state.get(key)
         if chosen is None:
@@ -459,17 +459,9 @@ class ChartPage:
         # Kept apart from the tick boxes, because Streamlit forgets those while another chart shows
         st.session_state[key] = chosen
         said = words(chosen[0]) if len(chosen) == 1 else f"{len(chosen)} of {len(options)} chosen"
-        if self.phone:
-            sheet = bar.container(key="tick_list")
-            sheet.markdown(f"*{label}* **{said}**")
-            self._ticks(sheet, key, options, words, chosen)
-            return chosen
-        # A new key each time "Show chart" is tapped, which closes the list
-        closed = st.session_state.setdefault("lists_closed", 0)
-        sheet = bar.popover(f"*{label}* **{said}**", key=f"ticks|{key}|{closed}",
-                            width=_box_width(label, [said, "10 of 10 chosen"])).container(key="tick_list")
+        sheet = bar.container(key="tick_list")
+        sheet.markdown(f"*{label}* **{said}**")
         self._ticks(sheet, key, options, words, chosen)
-        sheet.button("Show chart", key="show_chart", type="primary", width="stretch", on_click=_close_lists)
         return chosen
 
     def _ticks(self, sheet, key, options, words, chosen):
@@ -522,7 +514,7 @@ class ChartPage:
             value = self._filter(kind, label, options, kwargs)
         self._kept[key] = value
         if kind == "multiselect" and not value:
-            self.body.info(f"Nothing is chosen. Open {'Filters' if self.phone else f'“{label}” above the chart'} and tick at least one.")
+            self.body.info(f"Nothing is chosen. Open Filters and tick at least one.")
         if label != "View as":
             self.changed += sorted(value, key=str) != sorted(usual, key=str) if kind == "multiselect" else value != usual
             words = kwargs.get("format_func", str)
@@ -552,8 +544,9 @@ class ChartPage:
         if self._visible():
             wording.chart(fig)
             chart_colours.apply(fig)
+            title = _without_choices(fig.layout.title.text or "", self.chosen)
+            fig.update_layout(title_text=title)
             if _on_phone():
-                title = _without_choices(fig.layout.title.text or "", self.chosen)
                 if self.titles and _plain(title) == _plain(self.titles[-1]):
                     title = ""  # the box above already names the chart
                 fig.update_layout(title_text=title)
@@ -592,12 +585,6 @@ def _ticked(key, tick, option):
     st.session_state[key] = rest + [option] if st.session_state[tick] else rest
 
 
-def _box_width(label, texts):
-    """Wide enough in pixels for the longest choice, so that no name is cut."""
-    longest = max(map(len, texts), default=0)
-    return min(max(longest * 8 + 56, len(label) * 7 + 56, 120), 330)
-
-
 def _go(key, index):
     st.session_state[key] = index
 
@@ -626,16 +613,21 @@ def show(topic, render, topic_menu):
                 phone_picker = st.container(key="phone_charts")
                 head = st.container(key="chart_head", horizontal=True, vertical_alignment="center")
                 heading = head.container(key="heading")
-                # On phones the Count / % switch goes beside the chart's unit
-                switch = None if _on_phone() else head.container(key="view_as", width="content")
-                filter_bar = st.container(key="filter_bar", horizontal=True)
-                choices = st.container(key="choices")
+                # "said" is where the chosen filters are written out
+                if _on_phone():
+                    filter_bar = said = st.container(key="filter_bar", horizontal=True)
+                    switch = None  # it goes beside the chart's unit
+                    choices = st.container(key="choices")
+                else:
+                    filter_bar = head.container(key="filter_bar", width="content")
+                    switch = head.container(key="view_as", width="content")
+                    choices = said = st.container(key="choices")
                 body = st.container(key="chart_body")
                 buttons = st.container(key="phone_buttons")
                 numbers = st.container(key="numbers")
                 notes = st.container(key="notes")
 
-    places = dict(heading=heading, filter_bar=filter_bar, choices=choices, switch=switch)
+    places = dict(heading=heading, filter_bar=filter_bar, choices=choices, switch=switch, said=said)
     page = ChartPage(topic, selected, places, body, notes, _on_phone())
     _active.page = page
     try:
