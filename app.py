@@ -557,7 +557,8 @@ st.caption("Source: Pakistan Bureau of Statistics (pbs.gov.pk/social-statistics-
 # On the Gallup site, tell the page how tall the dashboard is, so the page can
 # show all of it and only the page scrolls. The page answers with how far it has
 # been scrolled, so the "Choose a chart" list (laptops and tablets) or the tabs
-# (phones) can stay in view.
+# (phones) can stay in view. It also names the topic the visitor picks, so the page
+# can change its address, title and text to match (the names are those of link_name).
 # Nothing else is sent.
 if st.context.is_embedded:
     st.iframe("""
@@ -587,6 +588,15 @@ if st.context.is_embedded:
       if (b.left < a.left + 12) row.scrollLeft += b.left - a.left - 12;
       else if (b.right > a.right - 12) row.scrollLeft += Math.min(b.right - a.right + 12, b.left - a.left - 12);
     });
+  }
+  // When the visitor picks another topic, name it, so the page can change to that
+  // topic's own page. The topic the dashboard opens on is not sent.
+  function tellTopic() {
+    const chosen = page.querySelector(".st-key-nav_dataset label:has(input:checked)");
+    if (!chosen) return;
+    const topic = chosen.textContent.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    if (app.gallupTopic && app.gallupTopic !== topic) window.top.postMessage({type: "gallup-topic", topic}, site);
+    app.gallupTopic = topic;
   }
   const site = "https://galluppakistandigitalanalytics.com";
   let scrolled = null;  // {top: how much of the dashboard is hidden above, height: how much shows}
@@ -636,6 +646,7 @@ if st.context.is_embedded:
   function report() {
     fillTablet();
     showChosenTabs();
+    tellTopic();
     keepListInView();
     keepTabsInView();
     const content = page.querySelector('[data-testid="stMainBlockContainer"]');

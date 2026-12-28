@@ -37,10 +37,23 @@ def test_any_other_link_opens_the_first_topic(link):
     assert opened(link).session_state["topic"] == FIRST
 
 
-# The addresses the website's pages use. If a topic is renamed, change its page too.
-@pytest.mark.parametrize("link", ["cyber-crime"])
-def test_links_used_by_the_website(link):
-    assert opened(link).session_state["topic"] != FIRST
+# The names the website's pages know, to open the dashboard on a topic and to change the
+# page when a visitor picks another one. If a topic is renamed or added, change the pages too.
+USED_BY_THE_WEBSITE = {
+    "crime-by-type-annual-trend", "crime-by-type-province", "month-wise-crime", "cyber-crime",
+    "district-wise-crime", "traffic-accidents-yearly", "traffic-accidents-monthly-islamabad",
+    "appeals-petitions-high-courts", "museum-visitors-2015-2025", "museums-heritage-monthly-2022-2025",
+    "heritage-site-visitors-2015-2025", "zoo-statistics", "tourist-arrivals-by-region",
+    "tourist-arrivals-by-mode", "health-institutes-beds", "hospitals-dispensaries-beds-by-province",
+    "immunization-yearly", "immunization-monthly", "hiv-aids-treatment-centres",
+    "veterinary-registrations-monthly", "tb-by-province", "dental-doctors-registered-pmdc",
+    "documentary-films", "dramas-plays", "tv-sets-by-province", "telecom-subscribers-monthly", "schools",
+    "colleges", "universities"
+}
+
+
+def test_links_used_by_the_website():
+    assert {link_name(topic) for _, topic in topics()} == USED_BY_THE_WEBSITE
 
 
 def test_visitor_can_leave_the_topic_in_the_link():
